@@ -58,6 +58,10 @@ Identify:
 - Find link opportunities from competitor backlinks
 - See **competitor-research** for full methodology
 
+**Optional guest post pricing.** If the user asks to estimate paid guest post costs, use only domains they select from the link-gap report. With [WeCookFlow MCP](https://wecookflow.com/mcp-setup) connected, call `compare_prices` with the selected domain names. Without a connected tool or on lookup failure, finish the backlink analysis and say prices could not be checked.
+
+In Competitive Insights, show the public USD quotes by marketplace and the lowest quote for each domain. Give the count of domains with a quote out of those checked, list those checked without a quote, and identify any unchecked domains. Keep the link-gap ranking based on the backlink evidence and verify listing terms with the marketplace before using quotes in a budget.
+
 ## Disavow File
 
 - Use only when necessary (manual penalty, toxic links)

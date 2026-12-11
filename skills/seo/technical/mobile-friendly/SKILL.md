@@ -1,123 +1,63 @@
 ---
 name: mobile-friendly
-description: When the user wants to optimize for mobile-first indexing or fix mobile usability. Also use when the user mentions "mobile-friendly," "mobile-first indexing," "mobile SEO," "responsive design," "mobile adaptation," "mobile viewport," "viewport meta," "touch targets," "font size mobile," "AMP," or "Accelerated Mobile Pages." For viewport meta, use page-metadata.
+description: Audits mobile-first indexing parity, responsive viewport setup, tap/readability hygiene, and intrusive interstitial compliance. Use for mobile SEO and UX audits. For LCP/INP/CLS tuning use core-web-vitals; for SSR/JS visibility use rendering-strategies.
 metadata:
-  version: 1.1.2
+  version: 2.0.0
 ---
 
-# SEO Technical: Mobile-Friendly
+# Mobile-friendly SEO
 
-Guides mobile-first indexing optimization and mobile usability. Google uses the mobile version of pages for indexing and ranking; mobile-friendliness is a ranking factor.
+> Read `.context/{project}.md` first if present to align with stack, templates, and priority acquisition routes.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope (Technical SEO)
+| Concern | Owner |
+| --- | --- |
+| Mobile-first parity, viewport config, responsive hygiene, intrusive dialogs | **mobile-friendly** |
+| LCP, INP, and CLS thresholds and field/lab tuning | **core-web-vitals** |
+| Initial-HTML delivery, SSR/RSC/hydration visibility | **rendering-strategies** |
+| Title, description, robots meta, canonical, hreflang | **page-metadata** |
+| JSON-LD structured data emission and validation | **schema-markup** |
+| Crawl directives, HTTP status codes, XML sitemaps | **site-crawlability** |
 
-- **Mobile-first indexing**: Google primarily crawls and indexes mobile version
-- **Mobile adaptation**: Responsive design, viewport, breakpoints
-- **Content parity**: Mobile and desktop content should match (or mobile preferred)
-- **Mobile usability**: Viewport, font size, touch targets, no intrusive interstitials
-- **AMP**: Accelerated Mobile Pages—status and when to consider
+Do not assume desktop DOM matches mobile output, and do not modify production CSS, templates, or modal components without explicit approval.
 
-## Initial Assessment
+## Inputs and mobile-first parity
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Google crawls, indexes, and ranks the web predominantly using `Googlebot Smartphone` (universal mobile-first indexing). Responsive web design on a single URL is strongly preferred over dynamic serving or separate `m.` subdomains.
 
-Identify:
-1. **Site type**: Responsive, separate AMP, dynamic serving
-2. **Content parity**: Does mobile show same content as desktop?
-3. **Tools**: GSC Mobile Usability report; [Mobile-Friendly Test](https://search.google.com/test/mobile-friendly)
+Verify strict parity between mobile and desktop versions across every acquisition template:
+- **Primary content**: All main copy, headings, internal links, images, and videos present on desktop must exist in the mobile DOM without requiring user taps to fetch critical text.
+- **Metadata & directives**: `<title>`, `meta description`, `meta robots`, `rel="canonical"`, and `hreflang` annotations must match across desktop and mobile responses.
+- **Structured data**: JSON-LD blocks on mobile must include identical schema types, entities, URLs, and properties as desktop.
+- **Asset crawlability**: Do not block mobile CSS, JS, or image paths in `robots.txt`; use valid `<img>` URLs and avoid lazy-loading mechanisms that fail without scroll or click events.
 
-## Mobile-First Indexing Requirements
+## Viewport, responsive hygiene, and intrusive dialogs
 
-| Requirement | Action |
-|-------------|--------|
-| **Content parity** | Mobile version must include same primary content as desktop; avoid hiding key content on mobile |
-| **Structured data** | Same schema on mobile and desktop; ensure mobile URLs in schema |
-| **Metadata** | Same title, meta description on mobile |
-| **Media** | Images should be crawlable; avoid lazy-loading above-fold images |
+1. **Viewport configuration**: Include `<meta name="viewport" content="width=device-width, initial-scale=1">` in `<head>`. Never set `user-scalable=no` or `maximum-scale=1`, which break accessibility zoom and trigger audit failures.
+2. **Layout & overflow**: Check target breakpoints (`360px`–`430px`) for unintended horizontal scrolling (`document.documentElement.scrollWidth <= window.innerWidth`), clipped tables/code blocks, or sticky headers eating vertical screen space.
+3. **Typography & tap targets**: Keep body text legible without pinch-zooming and maintain sufficient spacing between adjacent interactive links and buttons to prevent mis-taps.
+4. **Intrusive interstitials & dialogs**: Avoid full-screen pop-ups, overlays, or newsletter gates that obstruct primary content right after navigating from search results. Use compact banners (`banner` or native app-install strips); legally mandated dialogs (cookie consent, age gates) remain acceptable when dismissible and usable.
 
-## Responsive Design & Mobile Adaptation
+## Verification and deliverable
 
-**Responsive design** = Single HTML; CSS media queries adapt layout to screen size. **Preferred** for SEO: one URL, no duplicate content.
+Google retired the standalone mobile testing tool and Search Console mobile usability report. Verify mobile readiness using modern tools:
+- **Chrome DevTools Device Mode** (`375px` / `390px` viewport): inspect overflow, zoom rules, font scaling, tap target spacing, and initial pop-up coverage.
+- **Lighthouse Mobile Audit / PageSpeed Insights**: verify mobile accessibility, SEO viewport/tap checks, and page-experience diagnostics.
+- **GSC URL Inspection**: test a live URL with `Googlebot Smartphone` and inspect rendered HTML plus mobile screenshot for missing copy or blocked assets.
 
-| Principle | Practice |
-|-----------|----------|
-| **Mobile-first** | Design for mobile first; enhance for desktop |
-| **Fluid layout** | Use `%`, `vw`, `flex`, `grid`; avoid fixed pixel widths |
-| **Breakpoints** | Common: 320px, 768px, 1024px, 1280px; match device widths |
-| **Images** | Responsive images (`srcset`, `sizes`); see **image-optimization** |
+Do not rely on retired standalone mobile testing tools, legacy Search Console mobile usability reports, obsolete browser plugins, or deprecated accelerated mobile page frameworks. Deliver an audit separating **observed** mobile defects, **inferred** template causes, **proposed** fixes, and **unverified** templates or post-login states.
 
-## Viewport
+## Primary references
 
-The viewport meta tag tells browsers how to scale and size the page on mobile. **Required** for mobile-friendly pages.
-
-```html
-<meta name="viewport" content="width=device-width, initial-scale=1">
-```
-
-| Attribute | Purpose |
-|-----------|---------|
-| `width=device-width` | Match viewport to device screen width |
-| `initial-scale=1` | 1:1 scale on load; prevents zoom |
-| `maximum-scale` | Avoid disabling zoom (accessibility) |
-| `user-scalable=no` | **Avoid**—hurts accessibility |
-
-**Without viewport**: Desktop layout shrunk; horizontal scroll; fails Mobile-Friendly Test. See **page-metadata**.
-
-## Mobile Usability Checklist
-
-| Element | Guideline |
-|---------|-----------|
-| **Viewport** | See above; required for mobile-friendly |
-| **Font size** | 16px minimum for body text; avoid zooming to read |
-| **Touch targets** | Buttons/links ≥48×48px; adequate spacing between taps |
-| **Content width** | No horizontal scrolling; content fits viewport |
-| **Intrusive interstitials** | Avoid popups that block main content on mobile |
-
-## Common Issues
-
-| Issue | Fix |
-|-------|-----|
-| **Content hidden on mobile** | Show critical content; avoid accordion/tabs for primary content |
-| **Flash / unsupported** | Replace with HTML5 alternatives |
-| **Text too small** | Use base font ≥16px; avoid `font-size` in px <12 |
-| **Links too close** | Increase tap target size; add padding |
-
-## Responsive vs. Separate URLs
-
-| Approach | When | Note |
-|----------|------|-----|
-| **Responsive** | Preferred | Single URL; same HTML, CSS media queries |
-| **Dynamic serving** | Same URL, different HTML by user-agent | Ensure mobile content parity |
-| **Separate URLs** | m.example.com | Use canonical + hreflang; see **canonical-tag**, **page-metadata** |
-
-## Accelerated Mobile Pages (AMP)
-
-AMP is a web component framework for fast-loading pages. **Status (2024–2025)**: Still supported; no longer required for Top Stories or ranking.
-
-| Aspect | Note |
-|--------|------|
-| **Ranking** | No ranking advantage over well-optimized responsive pages |
-| **Top Stories** | AMP no longer required since 2021; Core Web Vitals suffice |
-| **When to consider** | News sites, ad-heavy pages, very slow hosting—but responsive + CWV usually better |
-| **Alternative** | Responsive design + **core-web-vitals** optimization; SSR/SSG; see **rendering-strategies** |
-
-**Recommendation**: For most sites, prioritize responsive design and Core Web Vitals over AMP. AMP adds maintenance (separate AMP HTML); modern optimization offers similar performance with more flexibility.
-
-## Output Format
-
-- **Mobile Usability status**: Pass/fail from GSC or Mobile-Friendly Test
-- **Responsive / viewport**: Check viewport meta; breakpoints; fluid layout
-- **Content parity**: Mobile vs desktop content check
-- **AMP**: Only if legacy or specific use case
-- **Fixes**: Prioritized by impact
+- Google Search Central — Mobile-first indexing best practices: https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
+- Google Search Central — Understanding page experience: https://developers.google.com/search/docs/appearance/page-experience
+- Google Search Central — Avoid intrusive interstitials and dialogs: https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials
 
 ## Related Skills
 
-- **page-metadata**: Viewport meta tag; required for mobile
-- **core-web-vitals**: CWV measured on mobile; replaces AMP for Top Stories; LCP, INP, CLS
-- **canonical-tag**: Separate mobile URLs; hreflang for mobile
-- **image-optimization**: Responsive images; mobile LCP
-- **rendering-strategies**: SSR/SSG for fast mobile load
-- **google-search-console**: Mobile Usability report
+- **core-web-vitals** — LCP, INP, and CLS targets and remediation
+- **rendering-strategies** — initial-HTML vs. JS hydration visibility
+- **page-metadata** — head tags, canonicals, and hreflang parity
+- **schema-markup** — server-emitted JSON-LD validation
+- **site-crawlability** — robots rules and asset crawl access

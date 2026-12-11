@@ -1,149 +1,60 @@
 ---
 name: linkedin-ads
-description: When the user wants to set up, optimize, or manage LinkedIn Ads. Also use when the user mentions "LinkedIn Ads," "LinkedIn Campaign Manager," "Sponsored Content," "Lead Gen Forms," "Sponsored Messaging," "Message Ads," "Conversation Ads," "Accelerate," "Classic ad set," "Audience Network," "objective-based pricing," "Insight Tag," "job title targeting," "company targeting," "Matched Audiences," or "B2B paid ads." For organic posts, use linkedin-posts.
+description: Plans, audits, and optimizes LinkedIn Ads for B2B lead generation and ABM using Thought Leader Ads, Lead Gen Forms, Matched Audiences, Insight Tag, and Conversions API. For organic posts use linkedin-posts; for channel mix use paid-ads-strategy.
 metadata:
-  version: 1.2.0
+  version: 2.0.0
 ---
 
-# Paid Ads: LinkedIn Ads
+# LinkedIn Ads
 
-Guides LinkedIn Ads setup, targeting, and optimization. LinkedIn excels at B2B and professional targeting; use when job title/company targeting matters and ACV is higher.
+> Read `.context/{project}.md` first if present to align with ICP, ACV/LTV economics, CRM pipeline stages, official LinkedIn Page, and compliance constraints.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Account and product context
+| Concern | Owner |
+| --- | --- |
+| Campaign Manager setup, B2B targeting, formats, Insight Tag + CAPI, bidding | **linkedin-ads** |
+| Organic LinkedIn post structure, carousels, and voice | **linkedin-posts** |
+| Cross-channel budget allocation and funnel role | **paid-ads-strategy** |
+| Dedicated post-click landing pages for website conversion flows | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) |
+| Cross-channel attribution, UTMs, and ROAS measurement | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-- **Campaign Manager** is the main UI: [campaignmanager.linkedin.com](https://www.linkedin.com/campaignmanager) · [Get started (help)](https://www.linkedin.com/help/lms/answer/a9509136)
-- **Marketing Solutions** = ads for brands/leads; **Talent Solutions** = hiring products (separate when choosing objectives).
-- **Sponsored Content** in-feed and **Sponsored Messaging** generally require a free **[LinkedIn Page](https://business.linkedin.com/advertise/ads/best-practices/what-you-need-to-get-started)** (per official getting-started guidance—confirm in your account).
-- **Review**: build **at least ~1–2 days** before go-live; last-minute changes may miss launch. [Ad set best practices](https://www.linkedin.com/help/lms/answer/a422123)
+Never quote static third-party CPC/CTR benchmarks as expected performance, never run misleading employment/income claims or violate special ad category policies, and never alter live campaign budgets/bids or upload unconsented customer PII lists without explicit approval.
 
-## Campaign structure (naming and hierarchy)
+## Inputs, readiness, and campaign architecture
 
-**Naming (example)**: `LI_[Objective]_[Audience]_[Offer]_[Date]` (e.g. `LI_LeadGen_CMOs-SaaS_Whitepaper_Mar24`)
+Confirm a Marketing Solutions ad account (separate from Talent Solutions hiring products), linked Company Page, billing setup, and review lead time (build 1–2 days before launch).
 
-**Hierarchy in Campaign Manager (names vary slightly over time):**
+Organize cleanly across `Campaign Group -> Campaign (Objective) -> Ad Set (Accelerate vs. Classic) -> Ads` with standardized naming (`LI_[Objective]_[Audience]_[Offer]_[Date]`) and objective-based pricing. Confirm daily vs. 7-day budget pacing rules in Campaign Manager. Campaigns enforce a hard minimum of **`300` matched members** after mandatory location filters—upload oversized ABM contact/company lists to absorb match-rate loss.
 
-| Level | Role |
-|-------|------|
-| **Campaign group** | Groups related programs; shared **status and budgets** (optional). |
-| **Campaign** | **Marketing objective**; budget/scheduling as configured. |
-| **Ad set** | **Accelerate** or **Classic**; **audience, placements, format, budget, schedule, bid**; conversion/URL params. [Compare types](https://www.linkedin.com/help/lms/answer/a1642380) |
-| **Ads** | Creative; multiple ads per ad set for A/B. |
+## Core B2B formats and Lead Gen workflows
 
-**Billing model**: [Objective-based pricing](https://www.linkedin.com/help/lms/answer/a427513) — **billed on the action tied to the objective** (e.g. clicks for traffic-oriented objectives). [Pricing overview](https://business.linkedin.com/advertise/ads/pricing)
+- **Thought Leader Ads**: Amplify qualified organic posts or videos from founders, executives, or creators (with author approval) to build feed credibility without corporate banner blindness.
+- **Sponsored Content**: Run Single Image, Video, Carousel, Document Ads (gated decks/PDFs), Event, and Newsletter ads; keep the opening two lines crisp before fold truncation (**linkedin-posts**).
+- **Lead Gen Forms**: Use native profile pre-fill with minimal custom fields, wire direct CRM/SDR sync, and optimize against downstream **SQL** / pipeline quality rather than raw lead volume.
+- **Inbox & secondary formats**: Reserve Sponsored Messaging (`Message Ads` / `Conversation Ads`) for tightly segmented offers; check live creative specs in the official LinkedIn Ads Guide before production.
 
-**Budget pacing**: Auction-based; on **daily** budgets, spend on a day may **exceed the daily number by a margin**; **pacing** smooths so **7-day** spend does not exceed about **7× daily** (per LinkedIn’s public budget article—**always** confirm the latest text). [Budgets and pacing](https://www.linkedin.com/help/lms/answer/a422101)
+## Targeting controls, Insight Tag + CAPI, and waste guards
 
-**Minimum spend**: There is **no one global fixed** minimum across all cases; very low daily/lifetime budgets are often **rejected in UI**. A common **practical** floor cited in the industry is on the order of **~$10 USD/day per ad set** (not a platform guarantee). Use Campaign Manager as source of truth.
+Combine ICP facets (job title, function, seniority, company size/industry) with **Matched Audiences** (first-party ABM lists and site retargeting) plus existing-customer exclusions. Do not build around deprecated Lookalike workflows—use first-party lists and current platform targeting/predictive controls visible in Campaign Manager.
 
-## Marketing objectives (funnel, abbreviated)
+For strict ABM or high-intent B2B acquisition, explicitly audit and usually **disable Audience Expansion and LinkedIn Audience Network (LAN)** so budget remains inside your target accounts on the LinkedIn feed. Pair browser **Insight Tag** tracking with server-side **Conversions API (CAPI)** (feeding back CRM SQL and offline conversions) alongside structured UTMs and user consent compliance.
 
-| Funnel | Example objectives (names evolve—pick in UI) | Typical use |
-|--------|-----------------------------------------------|------------|
-| Awareness | Brand awareness | Broad reach |
-| Consideration | Website visits, Engagement, Video views | Traffic, company/page engagement, video |
-| Conversion | Lead generation, Website conversions | Leads, **Lead Gen Forms**, on-site events |
-| Talent | Job applicants, Talent leads (where eligible) | Hiring |
+## Verification and deliverable
 
-Full list: [Marketing objectives](https://www.linkedin.com/help/lms/answer/a424570)
+Pre-launch gate: verify `300+` targetable members, customer exclusions, Expansion/LAN toggle settings, Insight Tag + CAPI event firing, CRM Lead Gen routing, UTMs, and ad-to-landing-page promise parity. Deliver findings separated into **observed** account/tracking states, **inferred** spend leakage or funnel gaps, **proposed** structure/creative/tracking changes, and **unverified** live auction or CRM conversion data.
 
-## Ad formats and placements (high level)
+## Primary references
 
-[Ads Guide (authoritative for specs)](https://business.linkedin.com/advertise/ads/ads-guide)
-
-### Sponsored Content (feed and related)
-
-Aligns with **organic** shapes in **linkedin-posts** (image, video, document, etc.) as **paid** delivery:
-
-- **Single image, video, carousel** (carousel ad cards often **2–10** in guide) · **Document** (PDF/DOC/PPT-style; large page/file limits in guide)
-- **Event** ads (promote a LinkedIn Event) · **Job** ads (boost an existing job post)
-- **Thought Leader** ads: amplify **qualified** members’ posts (eligibility rules in Ads Guide)
-- **Article and Newsletter** ads: promote in-platform long-form/series
-- **CTV (Connected TV)**: in-stream **reach**-oriented video with LinkedIn **targeting**; not a feed click campaign by default
-- Placements can include **LinkedIn Audience Network (LAN)**—third-party app/site inventory. Toggle/availability is in the ad set. [LAN (help)](https://www.linkedin.com/help/lms/answer/a423409)
-
-### Lead Gen Forms
-
-- Native forms on ads; **profile pre-fill**; typically **~12 fields and ~3 custom questions** at most (verify current product)
-- Minimize fields for higher completion; sync to CRM/Marketing automation
-
-### Sponsored Messaging (inbox)
-
-| Type | Notes |
-|------|--------|
-| **Message Ads** | One focused **message** + CTA; body often **~1,500 characters** in product docs (check Ads Guide) |
-| **Conversation Ads** | **Branching** buttons; long body allowance (often **~8,000 characters** in docs); **up to ~5 CTA** buttons (check guide) |
-
-### Text and Dynamic Ads
-
-- **Text ads**: **Desktop**-oriented; small image + text; often CPC/CPM. [Placements (help)](https://www.linkedin.com/help/lms/answer/a417880)
-- **Dynamic / Follower / Spotlight** variants: personalized right-rail; see Ads Guide
-
-**Tracking**
-
-- **Insight Tag** for site retargeting and conversion lift · [Conversion tracking hub](https://www.linkedin.com/help/lms/answer/a420536)
-- **UTM/URL parameters**: [URL tracking parameters](https://www.linkedin.com/help/lms/answer/a5968064)
-
-## Targeting strengths
-
-| Signal | Use |
-|--------|-----|
-| **Job title, function, seniority** | ICP and committees |
-| **Company** | Industry, size, name lists (ABM) |
-| **Skills, interests, groups** | Technical or topical |
-| **Matched Audiences** | **Contact/company** lists, retargeting (Insight Tag) |
-| **Exclusions, expansion** | **Audience expansion** (when offered)—broaden carefully |
-
-**Lookalike audiences**: As of current LinkedIn public documentation, **Lookalike** is **not** the default expansion path; it has been **deprecated/removed** in many accounts—rely on **first-party lists**, **Matched Audiences**, and **exclusion/expansion** options shown in the UI. See [Target audience size / practices](https://www.linkedin.com/help/lms/answer/a423690) and the live Campaign Manager for your tenant.
-
-**Principle**: LinkedIn is **expensive**; start **narrow, high-intent**; then scale with measured expansion.
-
-**Audience size**: A common **operational** band mentioned in industry is **hundreds+** in targetable size; the UI will warn if the audience is too small—follow it.
-
-## Creative best practices
-
-- **Professional** tone; align Sponsored copy with your **Page** and organic voice (**linkedin-posts**)
-- **Headline + first line** clear value; match landing experience
-- **Lead Gen Forms**: **fewer** fields; clear next step for SDRs
-- **Document ads**: gating a PDF/deck; pair with a strong CTA
-- **Creative limits**: e.g. image **~5MB** and **~1200×627** in many specs—**always** take from [Ads Guide](https://business.linkedin.com/advertise/ads/ads-guide) for the format you use
-
-## Benchmark costs (illustrative, not guaranteed)
-
-- LinkedIn is typically **higher** **CPC/CPM** than Meta and Google in comparable B2B use cases. Third-party **ranges** (USD, very rough) often cite e.g. **CPC ~$5–8** as a **ballpark** middle; real costs swing with audience, **CTR**, **quality**, and season. **Never** use these as a commitment—use in-account reporting. [Why pricing varies](https://business.linkedin.com/advertise/ads/pricing)
-- **CTR** for feed is often **well under ~1%** in reported benchmarks; optimize creative and ICP, not the benchmark alone
-
-## Bidding (short)
-
-- Start with **strategies** appropriate to the objective; move to **automated/goal-based** when **enough** weekly conversions exist for the system to learn
-- Manual caps help when **volume** is too low to automate
-
-## Pre-launch checklist
-
-- [ ] **Insight Tag** (if site conversions/retargeting) · **Lead** routing to CRM if using LGF
-- [ ] **Page** and billing **ready**; **naming** at group/campaign/ad set level
-- [ ] **Objective** and **ad set** type (**Accelerate** vs **Classic**) set intentionally
-- [ ] **Audience** defined; **exclusions** for existing customers (where needed)
-- [ ] **Creatives** meet policy; **UTMs** for non-LGF web flows
-- [ ] **Budget** realistic for the account’s CPM/CPC; **pacing** understood
+- LinkedIn Marketing Solutions — Ads Guide: https://business.linkedin.com/advertise/ads/ads-guide
+- LinkedIn Marketing Solutions — Targeting & audience size practices: https://www.linkedin.com/help/lms/answer/a423690
+- LinkedIn Marketing Solutions — Conversion tracking & Conversions API: https://www.linkedin.com/help/lms/answer/a420536
+- LinkedIn Marketing Solutions — LinkedIn Audience Network: https://www.linkedin.com/help/lms/answer/a423409
+- LinkedIn Marketing Solutions — Pricing & auction overview: https://business.linkedin.com/advertise/ads/pricing
 
 ## Related Skills
 
-- **linkedin-posts**: Organic formats and copy; align Sponsored with same patterns
-- **paid-ads-strategy**: Channel mix; B2B vs B2C; budget allocation
-- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Web LPs for non–Lead Gen Form flows
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Attribution, ROAS, pipeline
-
-## Official link index
-
-| Topic | URL |
-|------|-----|
-| Ads Guide (formats) | https://business.linkedin.com/advertise/ads/ads-guide |
-| Pricing and auction | https://business.linkedin.com/advertise/ads/pricing |
-| Create campaigns | https://www.linkedin.com/help/lms/answer/a9509136 |
-| Objectives | https://www.linkedin.com/help/lms/answer/a424570 |
-| Placements (Text ads, etc.) | https://www.linkedin.com/help/lms/answer/a417880 |
-| Targeting options | https://www.linkedin.com/help/lms/answer/a424655 |
-| LMS help home | https://www.linkedin.com/help/lms |
-| Get started (what you need) | https://business.linkedin.com/advertise/ads/best-practices/what-you-need-to-get-started |
+- **linkedin-posts** — organic feed voice, hooks, and carousel standards
+- **paid-ads-strategy** — cross-platform B2B budget allocation and testing plan
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) — post-click web conversion landing pages
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) — attribution, UTMs, and pipeline ROAS

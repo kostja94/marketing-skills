@@ -1,93 +1,71 @@
 ---
 name: meta-ads
-description: When the user wants to set up, optimize, or manage Meta (Facebook/Instagram) Ads. Also use when the user mentions "Meta Ads," "Facebook Ads," "Instagram Ads," "Meta Pixel," "Conversions API," "Advantage+," "lookalike audience," or "Meta retargeting." For landing pages, use landing-page-generator.
+description: Audits, structures, and optimizes Meta (Facebook and Instagram) Ads campaigns. Use for ODAX objectives, Advantage+ Sales or Leads, creative diversification, Pixel plus CAPI deduplication, EMQ, and compliance. For channel mix use paid-ads-strategy.
 metadata:
-  version: 1.1.1
+  version: 2.0.0
 ---
 
-# Paid Ads: Meta Ads
+# Meta Ads
 
-Guides Meta (Facebook/Instagram) Ads setup, campaign structure, audience targeting, and creative optimization. Meta excels at demand generation and visual products; use when creating demand or when creative assets are strong.
+Meta Ads excels at demand creation and creative-led acquisition; performance relies on consolidated learning volume, genuine creative diversification, and clean Pixel plus Conversions API signals.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Campaign Structure
+| Concern | Owner |
+|---|---|
+| Meta Ads account architecture, ODAX/Advantage+ setup, creative diversity, CAPI deduplication, EMQ, compliance | **meta-ads** |
+| Cross-channel budget allocation, channel mix, unit economics | **paid-ads-strategy** |
+| Ad copywriting frameworks and hook angles | **copywriting** |
+| Static visual and short-form video execution | **visual-content**, **video-marketing** |
+| Dedicated app install campaign specifics | **app-ads** |
+| Dedicated paid landing page construction | **Pagina** |
+| Conversion tracking, GA4 reconciliation, ROAS reporting | **Open Analytics** (`analytics-tracking`, `traffic-analysis`) |
 
-**Hierarchy**: Campaign → Ad Set → Ad (3 levels)
+Never modify live budgets, bids, audiences, or conversion configs without authorization. Separate *observed account data*, *inferred hypotheses*, and *proposed changes*.
 
-**Principle**: One objective per campaign. Multiple campaigns for the same objective split budget and data, slowing the algorithm's learning phase. Consolidate by objective; focus on clean structure and data-led decisions.
+## Inputs and ODAX objectives
 
-```
-Account
-├── Campaign: Prospecting
-│   ├── Ad Set: Lookalike 1%
-│   └── Ad Set: Broad (Advantage+)
-├── Campaign: Retargeting
-└── Campaign: Testing
-```
+Read root `{project}.md` when present and load only relevant modules; otherwise use verified project facts and record unknowns (target CPA/ROAS or break-even margin, attribution window—never compare Meta-reported ROAS directly against other platforms without aligning windows—and Special Ad Category applicability).
 
-**Naming**: `META_[Objective]_[Audience]_[Offer]_[Date]` (e.g., `META_Conv_Lookalike-Customers_FreeTrial_2024Q1`)
+Select from Meta's six **ODAX (Outcome-Driven Ad Experiences)** objectives: `Awareness`, `Traffic`, `Engagement`, `Leads`, `App Promotion`, or `Sales`.
 
-## Advantage+ & Automation
+## Account structure, Advantage+, and targeting
 
-| Feature | Use |
-|---------|-----|
-| **Advantage+ Shopping Campaigns** | E-commerce; automatic audience discovery |
-| **Dynamic Ads** | Product catalog; auto-generated creative |
-| **Automatic Placements** | Let Meta optimize across Feed, Stories, Reels |
-| **Advantage+ Audience** | Broad targeting; algorithm finds converters |
+- **Consolidate for learning**: structure campaigns around one objective and consolidate ad sets so each reaches the learning threshold (~50+ conversion events per ad set per week); avoid fragmented micro-ad sets or frequent disruptive edits during learning.
+- **Advantage+ and broad defaults**: prefer **Advantage+ Sales / Leads / App** setups, Advantage+ Placements, and broad targeting (or Advantage+ Audience) unless compliance or unit economics require tighter constraints.
+- **Naming**: `META_[Objective]_[Audience]_[Offer]_[Geo]`.
+- **Exclusions and lead quality**: intentionally exclude existing customers or recent converters (or apply existing-customer budget caps). For **Leads**, feed qualified CRM/offline conversions (SQLs or closed sales) back via CAPI so delivery optimizes for revenue quality rather than low-intent spam form fills.
 
-Provide diverse creative assets to enable multiple ad formats; algorithm performs better with variety.
+## Creative diversification (Andromeda)
 
-## Campaign Objectives
+- **No legacy text-overlay cap**: Meta retired the `<20%` image text rule; do not enforce it as a hard limit—focus on mobile legibility and clarity instead.
+- **Creative is the primary targeting lever**: under Meta's Andromeda retrieval system, near-duplicate variations (color swaps or minor headline tweaks) group together and cannibalize each other. Build true diversification across **distinct psychological concepts** (Problem-First, Social Proof/UGC, Founder/Authority, Product/Process Demo) × **native formats** (9:16 Reels/Stories video with a strong 0–3s hook, static images, carousels).
+- **Enhancement audits and fatigue**: audit **Advantage+ Creative Enhancements** so automated overlays or crops do not obscure core visuals or claims; monitor frequency and refresh concepts before CPA degrades.
 
-| Objective | Use when |
-|-----------|----------|
-| Awareness | Reach; brand recall |
-| Traffic | Clicks to site |
-| Conversions | Leads; sales; app installs |
-| Engagement | Video views; post engagement |
+## Tracking, CAPI deduplication, EMQ, and compliance
 
-## Audience Targeting
+- **Hybrid Pixel + CAPI with `event_id` deduplication**: run browser Pixel and server CAPI together, passing the exact same `event_id` and `event_name` within Meta's 48-hour deduplication window. Verify healthy deduplication in **Events Manager → Event Deduplication** to avoid double-counted conversions and inflated ROAS.
+- **Event Match Quality (EMQ)**: target strong EMQ (aim for ~8.0+ on `Purchase` and `Lead`) by sending normalized **SHA-256 hashed** customer parameters (`em`, E.164 `ph`, `fn`, `ln`, `external_id`) alongside first-party `fbp` and `fbc` (parsed from `fbclid`), preferring a custom first-party subdomain for server-side tagging.
+- **UTM governance and mobile trade-offs**: include consistent `utm_source`, `utm_medium`, `utm_campaign`, and `utm_content`, persisting `first_touch_utm_*` to user/CRM records at signup. For iOS apps post-ATT, weigh SKAdNetwork/AEM signal constraints against Web-to-App landing funnels with full UTM + CAPI measurement.
+- **Compliance**: declare **Special Ad Categories** (Credit, Employment, Housing, Social Issues/Elections/Politics) whenever applicable and respect their targeting/data restrictions. Configure **Limited Data Use (LDU)** where required and enforce CMP consent before sending CAPI payloads—server-side tracking does not exempt from GDPR, CCPA/CPRA, or state privacy laws.
 
-| Type | Best for |
-|------|----------|
-| **Lookalikes** | Base on best customers (by LTV), not all customers |
-| **Interest/behavior** | Broad; let algorithm optimize |
-| **Advantage+** | Automated; fewer manual controls |
-| **Retargeting** | Website visitors; engagers; custom audiences |
+## Pre-launch gate and deliverable
 
-**Exclusions**: Existing customers; recent converters (7–14d).
+- **Pre-launch gate**: hybrid Pixel + CAPI verified with `event_id` deduplication, EMQ checked on primary conversion events, Special Ad Categories / LDU / CMP consent confirmed, UTM persistence verified, consolidated ODAX structure with exclusions set, and diversified creative matrix audited across placements.
+- **Deliverable**: report scope and constraints, ODAX campaign/ad-set plan, creative diversification matrix (Concept × Format × Hypothesis), tracking/CAPI/EMQ and compliance checklist, and review/kill/refresh criteria (*observed* vs. *proposed*).
 
-## Creative Best Practices
+## Primary references
 
-- **Image**: Clear product; before/after; human faces; text &lt;20%
-- **Video (15–30s)**: Hook 0–3s; problem 3–8s; solution 8–20s; CTA 20–30s
-- **Placements**: Feed (FB/IG); Stories/Reels; vertical for Stories
-- **Volume**: 3–5 ad variants per ad set for testing
-
-## Optimization
-
-- **Learning phase**: 50+ conversions per ad set per week to exit; avoid frequent changes during learning
-- **CBO vs ABO**: Campaign Budget Optimization consolidates spend; use when scaling
-- **Frequency**: &lt;3 to avoid fatigue
-- **Creative refresh**: Plan continuous testing; creative fatigue is a main lever—refresh when performance drops
-
-## Tracking
-
-- **Meta Pixel** + **Conversions API**: Server-side for better attribution
-- **Events API**: App events; server-to-server
-
-## Pre-Launch Checklist
-
-- [ ] Pixel installed; Conversions API configured
-- [ ] Conversion events firing correctly
-- [ ] Landing page mobile-friendly; fast load
-- [ ] 3+ ad creatives per ad set
-- [ ] Audience exclusions set
+- [Meta: Conversions API](https://developers.facebook.com/docs/marketing-api/conversions-api)
+- [Meta: Deduplicate Pixel and CAPI events](https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events)
+- [Meta: About Event Match Quality](https://www.facebook.com/business/help/765081237991954)
+- [Meta: ODAX campaign objectives](https://www.facebook.com/business/help/1438417719786914)
+- [Meta: Special Ad Categories](https://www.facebook.com/business/help/298000447747885)
 
 ## Related Skills
 
-- **paid-ads-strategy**: Channel selection; creative frameworks; budget allocation
-- **landing-page-generator**: LP for paid traffic
-- **analytics-tracking**: Conversion tracking; ROAS
+- **paid-ads-strategy**: Cross-channel budget allocation, channel mix, and unit economics
+- **copywriting**: Ad messaging frameworks, hooks, and objection handling
+- **visual-content**: Static ad visual production and layout
+- **video-marketing**: Short-form video structure and hooks
+- **app-ads**: App install campaign mechanics and SKAdNetwork trade-offs

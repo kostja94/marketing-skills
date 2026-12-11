@@ -1,64 +1,65 @@
 ---
 name: native-ads
-description: When the user wants to run native ads on Taboola, Outbrain, or similar platforms. Also use when the user mentions "native ads," "Taboola," "Outbrain," "content recommendation," "sponsored content," or "in-feed ads." For strategy, use paid-ads-strategy.
+description: Plans and optimizes native ad campaigns on content-recommendation networks like Taboola and Outbrain. Use for advertorial bridge pages, creative matrices, site-ID blocklisting, placement bidding, and FTC/ASA disclosure compliance.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Paid Ads: Native Ads
+# Native ads
 
-Guides native advertising on Taboola, Outbrain, and content recommendation networks. Native ads blend with publisher content and achieve ~18% higher CTR than display banners. Use this skill when planning or optimizing native ad campaigns.
+Content-recommendation native networks (such as Taboola and Outbrain) reach readers in an informational mindset rather than active shopping mode, requiring editorial creative matrices, compliant bridge pages, and strict publisher site-ID governance.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---|---|
+| Native network setup, creative matrices, bridge/advertorial mechanics, site-ID blocklisting, placement bidding, disclosure compliance | **native-ads** |
+| Cross-channel budget allocation and paid channel mix | **paid-ads-strategy** |
+| Standard programmatic/banner display formats | **display-ads** |
+| Headline hooks, angles, and advertorial copy craft | **copywriting** |
+| Static visual asset production | **visual-content** |
+| Dedicated bridge/advertorial and landing page construction | **Pagina** |
+| Conversion tracking, UTM attribution, and ROAS reporting | **Open Analytics** (`analytics-tracking`, `traffic-analysis`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Never modify live campaign budgets, bids, or publisher blocklists without authorization. Separate *observed network data* from *proposed changes*.
 
-Identify:
-1. **Goal**: Traffic, leads, brand
-2. **Content**: Article, landing page, video
-3. **Budget**: Min $500–1,000; better at $5,000+
+## Inputs and funnel fit
 
-## Platform Overview
+Read root `{project}.md` when present and load only relevant modules; otherwise use verified project facts and record unknowns (target CPA/ROAS, target geos—especially US FTC vs. UK ASA/CMA—and whether a compliant editorial bridge page already exists).
 
-| Platform | Reach | Focus |
-|----------|-------|-------|
-| **Taboola** | 500M+ daily impressions | Premium publishers; AI matching |
-| **Outbrain** | Major publishers | Top-funnel; helpful content |
+Avoid hardcoding fixed CPC/CPM benchmarks or CTR promises; size daily test budgets from target CPA (e.g., around ~10× target CPA where feasible so conversion bidding exits learning).
 
-**Pricing**: CPC $0.10–0.30 avg; CPM $1–3 avg.
+## Creative matrix and advertorial bridge pages
 
-## Creative Testing
+- **Creative matrix**: pair 3–4 distinct headline angles (utility, curiosity gap, or case-study framing—headlines drive most click variance) × 3–4 clean editorial-style images. Avoid heavy text overlays, misleading clickbait, fake countdown urgency, or hard-sell display banners.
+- **Bridge / advertorial pages**: cold native traffic sent directly to a rigid checkout or hard-sell page typically spikes bounce and risks network rejection. Route clicks to a transparent pre-sell advertorial, review, or case study that immediately validates and fulfills the headline hook above the fold before transitioning naturally to the offer CTA.
 
-| Approach | Guideline |
-|----------|-----------|
-| **Combinations** | 3 headlines × 3 images = 9 variants; test together |
-| **Image variety** | Headshot, product, illustration—distinct styles |
-| **Advertorials** | Test length, tone, aggressiveness; no universal formula |
+## Site-ID governance, placement bidding, and tracking
 
-## Copywriting Guidelines
+- **Learning protection**: start with conversion-focused automated bidding where tracking volume supports it and avoid aggressive bid or budget edits during the initial learning window (first few days or ~30–50 conversions). Do not block publisher sites on Day 1.
+- **Publisher site-ID blocklisting and bid-by-placement**: audit performance by publisher Site ID. Down-bid or block Site IDs once spend reaches **2.5×–3× target CPA with zero conversions**, proactively exclude verified low-intent inventory (such as casual puzzle or kids' gaming placements), and raise site-level bid modifiers on consistently profitable publishers.
+- **Tracking**: pair the ad network's pixel with server-to-server conversion postback and consistent UTMs (`utm_source`, `utm_medium=native`, `utm_campaign`, `utm_content`, plus publisher/site-ID macros) persisted to CRM/analytics.
 
-| Rule | Guideline |
-|------|-----------|
-| **Honest** | Avoid clickbait; match copy to content |
-| **Format** | Match character limits; respect UX per format |
-| **Tone** | Soft-sell; nurture, don't push |
+## Compliance gate (FTC and UK ASA/CMA)
 
-## Funnel Focus
+- **US (FTC Section 5 & Endorsement Guides)**: place clear and conspicuous upfront disclosure before engagement using unambiguous terms (`"Ad"`, `"#ad"`, `"Paid Advertisement"`, `"Sponsored by [Brand]"`—avoid vague labels like `"Collab"` or `"Partner"`).
+- **UK (ASA CAP Code & CMA DMCC Act)**: apply the stricter rule—place unambiguous **`"Ad"`** or **`"#ad"`** at the very start before any fold or "read more" (standalone `"Sponsored"` is typically insufficient); ensure advertorial pages are visually distinguishable from independent journalism.
+- Include accessible legal footer links (Privacy Policy, Terms, Contact, and applicable claim disclaimers) on every advertorial page, and enforce vertical-specific restrictions (health, finance, supplements).
 
-Target high-intent users in consideration and conversion stages; avoid one-size-fits-all funnel approach.
+## Pre-launch gate and deliverable
 
-## Output Format
+- **Pre-launch gate**: compliant disclosure placed above the fold for the strictest target market, legal footer links live, pixel/S2S conversion and Site-ID UTM macros verified, 3–4 × 3–4 creative matrix prepared, bridge page matches headline hook, and 2.5×–3× CPA Site-ID stop-loss rules defined.
+- **Deliverable**: report scope and jurisdiction rules, creative angle matrix, bridge page outline, disclosure and legal checklist, site-ID blocklist/bid-modifier governance rules, and tracking spec (*observed* vs. *proposed*).
 
-- **Headline** options (2–3)
-- **Image** guidance
-- **Landing page** alignment
-- **Budget** recommendation
+## Primary references
+
+- [FTC: Native Advertising — A Guide for Businesses](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses)
+- [FTC: Endorsement Guides](https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews)
+- [UK ASA: Recognising Ads and Advertisement Features (CAP Code)](https://www.asa.org.uk/advice-online/recognising-ads-advertisement-features.html)
 
 ## Related Skills
 
-- **display-ads**: Display vs native; programmatic
-- **copywriting**: Headline, ad copy
-- **landing-page-generator**: Landing page for native traffic
-- **paid-ads-strategy**: Channel selection
+- **paid-ads-strategy**: Cross-channel budget allocation and paid funnel mix
+- **display-ads**: Standard display banner and programmatic formats
+- **copywriting**: Native headline angles and advertorial storytelling
+- **visual-content**: Editorial-style image selection and creative production

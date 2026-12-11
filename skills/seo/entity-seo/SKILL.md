@@ -1,117 +1,60 @@
 ---
 name: entity-seo
-description: When the user wants to optimize for entity recognition, Knowledge Graph, or entity-based SEO. Also use when the user mentions "entity SEO," "entity optimization," "Knowledge Graph," "Knowledge Panel," "entity signals," "brand entity," "entity linking," "entity relationships," or "entity-first content." For structured data, use schema-markup.
+description: Audits and strengthens brand, product, and author entity recognition via Entity Home alignment, reciprocal sameAs corroboration, and Knowledge Panel hygiene. For JSON-LD code use schema-markup; for multi-domain brands use multi-domain-brand-seo.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# SEO: Entity SEO
+# Entity SEO
 
-Guides entity-based SEO—making your brand, product, and authors recognizable as distinct entities in search engines' knowledge systems. Google moved from keyword-matching to meaning-based understanding (Hummingbird, RankBrain, BERT, MUM); entity understanding is central to how search processes queries. Content structured around entities can receive ~3.2× more visibility in AI-powered search. References: [Semrush](https://www.semrush.com/blog/entity-based-seo-strategy/), [Search Engine Land](https://searchengineland.com/guide/entity-first-content-optimization).
+> Read `.context/{project}.md` first if present to align with canonical brand name, product lines, key authors, official profiles, and domain architecture.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope
+| Concern | Owner |
+| --- | --- |
+| Entity Home, cross-source disambiguation, reciprocal `sameAs` plan, Knowledge Panel hygiene | **entity-seo** |
+| JSON-LD implementation, `@id` constants, `Organization`/`Person` schema validation | **schema-markup** |
+| Author credentials, first-hand proof, editorial citations, YMYL signals | **eeat-signals** |
+| Multi-domain Hub-Spoke identity, `subOrganization`, brand portfolio structure | **multi-domain-brand-seo** |
+| SERP Knowledge Panel presence & zero-click evaluation | **serp-features** |
+| AI Overviews and LLM brand citation strategy | **generative-engine-optimization** |
+| Physical/service-area business profiles & NAP consistency | **local-seo** |
 
-- **Entity definition**: Singular, unique, well-defined things (person, place, organization, product, event)
-- **Entity vs keyword**: Entities = underlying concepts; keywords = text strings
-- **Knowledge Graph**: Google's entity database; powers disambiguation and related concepts
-- **Implementation**: Schema (Organization, Person); entity signals in content; consistency across platforms
+Never guarantee Knowledge Panel creation, and never fabricate credentials or push promotional entries to Wikipedia or Wikidata that violate notability and verifiability policies.
 
-## What Is an Entity?
+## Inputs and entity inventory
 
-An **entity** is a thing or concept that is singular, unique, well-defined, and distinguishable—e.g. person, place, organization, product, event. Entities have:
+Catalog the **brand**, **core products**, and **key authors/executives**: record each entity's canonical name, official root domain, logo URL, concise category definition, and active third-party profiles. Flag name collisions, legacy brand names, abbreviated aliases, and conflicting descriptions across site copy and directories.
 
-| Attribute | Meaning |
-|----------|---------|
-| **Unique identity** | "Apple Inc." ≠ "apple (fruit)" despite same word |
-| **Attributes** | Founding date, location, industry |
-| **Relationships** | Connections to other entities (e.g. Apple Inc. → Steve Jobs, iPhone) |
+## Entity Home, cross-source corroboration, and schema alignment
 
-**Entity SEO** = optimizing so search engines can identify, categorize, and connect your brand/product/author within the knowledge graph. Keywords are ambiguous; entities maintain consistent meaning across contexts.
+- **Entity Home**: Designate an authoritative on-site reference (homepage plus dedicated About and Author pages) with clear, self-contained prose defining who the entity is, what category it operates in, and how products and authors connect—avoiding alias drift across templates.
+- **Reciprocal `sameAs` corroboration**: Link stable site-wide `Organization` and `Person` `@id` nodes to verified external profiles (LinkedIn, Crunchbase, GitHub, YouTube, and eligible **Wikidata** entries) via `sameAs`, and confirm those external profiles point back to the exact same canonical root domain and name. Hand JSON-LD syntax, `@id` placement, and build verification to **schema-markup** (do not emit legacy `SearchAction` expecting discontinued sitelinks features).
+- **Wikidata and Wikipedia hygiene**: Create or update entries only when supported by independent, reliable third-party sources and strict neutrality; never treat open knowledge bases as promotional link directories.
 
-## Why Entity SEO Matters
+## Knowledge Panel hygiene and multi-domain brands
 
-- **Search evolution**: Google uses entities to understand intent, not just match phrases
-- **Knowledge Graph**: Billions of entities and relationships; disambiguation, related concepts
-- **AI search**: Entity-optimized content ~3.2× more visible in AI results
-- **E-E-A-T**: Entity signals support Experience, Expertise, Authoritativeness, Trust. See **eeat-signals**
-- **GEO**: AI Overviews, Copilot, Perplexity cite entities; clear identity improves citation. See **generative-engine-optimization**
+- **Verification path**: Google generates Knowledge Panels automatically from cross-source Knowledge Graph consensus. Once a panel exists, official representatives claim it through Google's **Get verified** flow to suggest factual updates; for physical or service-area local businesses, manage listings through **Google Business Profile** (**local-seo**).
+- **Multi-domain brands**: Align canonical brand naming, Entity Home ownership, and `subOrganization` / bidirectional `sameAs` links across domains via **multi-domain-brand-seo**.
 
-## Entity Signals (Content Best Practices)
+## Deliverable
 
-| Practice | Purpose |
-|----------|---------|
-| **Clear brand/product name** | Consistent naming; avoid confusion with similar entities |
-| **Author identity** | Person schema; author bio; link to author page |
-| **Organization identity** | Organization schema site-wide; logo, sameAs |
-| **Citable paragraphs** | Each block understandable on its own; supports AI extraction |
-| **Consistency** | Same name, description, logo across website, social, directories |
+Deliver an audit separating **observed** identity inconsistencies across site and profiles, **inferred** disambiguation risks, **proposed** Entity Home and reciprocal `sameAs` fixes, and **unverified** Knowledge Graph or external profile claims.
 
-## Schema for Entity SEO
+## Primary references
 
-### Organization
-
-- **Placement**: **Minimum**—homepage; **Optimal**—root layout / global component (layout.tsx, _document, global header) so it appears on every page. Do **not** confine to About page; About uses AboutPage schema. See **schema-markup** for full placement table.
-- **Required**: `@id`, `name`, `url`; add `logo`, `sameAs` (social, Wikidata)
-- **Optional**: `description`, `address`, `contactPoint`; use most specific type (LocalBusiness, SoftwareApplication, etc.) when applicable
-
-**@id**: Use stable URL (e.g. `https://example.com/#organization`) for entity linking across pages. Link Organization ↔ WebSite on homepage for sitelinks searchbox.
-
-### Person
-
-- **Use**: Author pages; Article author; team members
-- **Properties**: `name`, `url`; `affiliation` (Organization); `sameAs` (LinkedIn, Twitter)
-- **@id**: Enables entity linking; e.g. `https://example.com/author/jane/#person`
-
-See **schema-markup** for full VideoObject, Article, Product, etc.; Organization and Person are core for entity SEO.
-
-## Knowledge Panel & Knowledge Card
-
-| Feature | Description | Obtainability |
-|---------|-------------|---------------|
-| **Knowledge Panel** | Entity info (brand, person, place) in SERP | WikiData, partnerships; most sites cannot directly obtain |
-| **Knowledge Card** | Top-of-SERP semantic answer | Same as Knowledge Panel |
-
-**Actions** (limited control):
-- **Claim**: Google Business Profile; suggest updates when available
-- **Consistency**: Same brand name, description, logo across all platforms
-- **Entity Home**: Authoritative About page as primary reference
-- **WikiData / Wikipedia**: Can support Knowledge Panel generation
-
-See **serp-features** for Knowledge Panel in SERP context; **multi-domain-brand-seo** for Hub-Spoke entity consistency.
-
-## Entity & Multi-Domain / Brand
-
-When using multiple domains (Hub-Spoke):
-- **Consistency**: Same brand name, description, logo across Hub and Spoke
-- **Entity Home**: Authoritative About page on Hub as primary reference
-- **Schema**: Organization with subOrganization for related entities
-- **Entity confusion**: Avoid legacy brands, sub-brands, directories diluting brand perception
-
-See **multi-domain-brand-seo** for full strategy.
-
-## GEO & AI Citation
-
-Entity signals strengthen GEO citation:
-- **Direct-answer format** + **entity signals** = clearer AI extraction
-- **Citable paragraphs** with clear brand/product/author identity
-- **Distribution**: Website, YouTube, forums, Reddit—consistent entity identity across platforms
-
-See **generative-engine-optimization** for full GEO strategy.
-
-## Output Format
-
-- **Entity audit** (brand, product, author identity gaps)
-- **Schema** (Organization, Person; @id placement)
-- **Consistency** checklist (name, logo, description across touchpoints)
-- **Knowledge Panel** (claim if eligible; suggest updates)
+- Google Support — About Knowledge Panels: https://support.google.com/knowledgepanel/answer/9163198
+- Google Support — Update your Google Knowledge Panel: https://support.google.com/knowledgepanel/answer/7534842
+- Google Search Central — Organization structured data: https://developers.google.com/search/docs/appearance/structured-data/organization
+- Google Search Central — ProfilePage structured data: https://developers.google.com/search/docs/appearance/structured-data/profile-page
+- Wikidata — Notability policy: https://www.wikidata.org/wiki/Wikidata:Notability
 
 ## Related Skills
 
-- **schema-markup**: Organization, Person; @id for entity linking
-- **eeat-signals**: E-E-A-T; author bio; Person schema
-- **generative-engine-optimization**: GEO; entity signals for AI citation
-- **serp-features**: Knowledge Panel, Knowledge Card; SERP context
-- **multi-domain-brand-seo**: Entity & Knowledge Panel; Hub-Spoke consistency
-- **about-page-generator**: Entity Home; authoritative brand reference
+- **schema-markup** — `Organization`, `Person`, `ProfilePage`, and `@id` graph implementation
+- **eeat-signals** — author bios, credentials, and verifiable editorial citations
+- **multi-domain-brand-seo** — multi-domain brand identity and Hub-Spoke consistency
+- **serp-features** — Knowledge Panel context within the broader SERP
+- **generative-engine-optimization** — entity clarity for AI Overviews and LLM citations
+- **local-seo** — Google Business Profile and local entity signals

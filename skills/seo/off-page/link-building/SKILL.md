@@ -1,78 +1,74 @@
 ---
 name: link-building
-description: When the user wants to build backlinks, acquire links, or improve off-page SEO. Also use when the user mentions "link building," "backlinks," "off-page SEO," "link acquisition," "outreach," "guest posting," "broken link building," "link outreach," "acquire backlinks," "how to build backlinks," or "link building strategy." For profile audit, use backlink-analysis.
+description: Plans white-hat link acquisition via digital PR, original data, linkable tools, and broken-link reclamation under Google link spam rules. Use for backlink growth; use backlink-analysis for profile audits or parasite-seo for host-domain ranking.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# SEO Off-Page: Link Building
+# Off-Page SEO: Link Building
 
-Guides link building strategy: acquiring quality backlinks to improve domain authority and rankings.
+> Read `.context/{project}.md` first if present to align with brand positioning, target audience, verified proof points, and existing linkable assets.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope (Off-Page SEO)
+| Concern | Owner | Boundary |
+|---------|-------|----------|
+| White-hat backlink acquisition & outreach | **link-building** | Earns editorial links pointing to owned pages |
+| Backlink profile, toxicity & gap audit | **backlink-analysis** | Audits existing links before outreach starts |
+| Ranking content on third-party hosts | **parasite-seo** | Host-domain distribution; never confuse with owned-site links |
+| Product directories & roundup listings | **directory-submission** | Handles structured directory submissions |
+| Building tools, press or media-kit pages | [Pagina](https://github.com/kostja94/pagina) (`tools-page-generator`, `media-kit-page-generator`) | Generates the on-site asset pages to promote |
 
-- **Link building**: Acquire backlinks from relevant, authoritative sites
-- **Broken link building**: Find broken links on others' sites; suggest your content as replacement
-- **Unlinked brand mentions**: Turn mentions into links via outreach
-- **Guest posting**: Contribute to relevant publications; earn links
-- **Journalist requests**: Respond to #JournoRequest; provide quotes/assets
-- **Digital PR**: PR campaigns for backlinks and E-E-A-T — see **eeat-signals**
+- Never fabricate outreach reply rates, link-velocity guarantees, cost-per-link prices, or unverified domain metrics.
+- Never invent customer reviews, testimonials, survey statistics, or fake journalist credentials.
+- Never initiate paid link purchases, automated outreach blasts, or live PR/ad spend without explicit user approval.
 
-## Initial Assessment
+## White-hat acquisition workflows
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Prioritize editorial utility so publishers link because your asset improves their coverage:
 
-Identify:
-1. **Current backlink profile**: Domain authority, referring domains
-2. **Target keywords**: What to rank for
-3. **Linkable assets**: Research, tools, guides, data, testimonials
+1. **Original research and primary data**: Publish reproducible benchmarks, anonymized product telemetry, or industry surveys with clear methodology and citable charts; pitch journalists and newsletters covering those metrics.
+2. **Digital PR and journalist requests**: Respond quickly to verified journalist queries with concise, attributed expert commentary and supporting data; pair with **public-relations** and **eeat-signals** for author credibility.
+3. **Linkable tools and calculators**: Build free utilities, templates, or interactive calculators (hosted on owned URLs built via [Pagina](https://github.com/kostja94/pagina) (`tools-page-generator`)) that solve a narrow recurring problem and earn resource-page citations.
+4. **Broken-link reclamation**: Identify dead outbound URLs (404/gone) on relevant resource pages or competitor citations, verify a genuinely matching replacement on your domain, and notify the editor concisely.
+5. **Unlinked mention reclamation**: Monitor brand, product, and study citations via **brand-monitoring** and politely request a link where the context already references your work.
 
-## Link Building Strategies
+## Google Link Spam and disclosure compliance
 
-| Strategy | Description |
-|----------|-------------|
-| **Content marketing** | Create link-worthy content (guides, research, tools) |
-| **Guest posting** | Write for relevant sites with author bio link |
-| **Broken link building** | Find broken links, suggest your content as replacement |
-| **Unlinked brand mentions** | Turn mentions into links via outreach |
-| **Journalist requests** | Respond to #JournoRequest; provide quotes/assets |
-| **Directory and curated list submission** | Get listed on directories (Taaft, Product Hunt, G2) and curated "best-of" lists; cold-start channel—see **directory-submission** for submission workflow, **cold-start-strategy** for launch plan |
-| **Digital PR** | Press releases, news, expert quotes; earn authoritative links at scale |
-| **Partnerships** | Partner links, co-marketing |
+- **Zero link schemes**: Buying or selling links that pass ranking signals, excessive reciprocal link exchanges, automated directory blasts, and doorway/PBN placements violate Google Search Spam Policies. Algorithmic spam systems (such as SpamBrain) neutralize unnatural links, and severe violations trigger Search Console manual actions.
+- **Keep owned links distinct from site reputation abuse**: Publishing third-party promotional pages on another site to exploit host authority falls under **parasite-seo** and Google's site reputation abuse policy; white-hat link building earns editorial citations back to your own domain.
+- **Qualify non-editorial outbound relationships**: When co-marketing, sponsoring, or accepting user submissions, ensure partners apply `rel="sponsored"` for paid/affiliate placements, `rel="ugc"` for forums/comments, and `rel="nofollow"` when not vouching (combined tokens like `rel="ugc nofollow"` are valid; Google treats these as hints).
+- **FTC material-connection disclosures**: Under FTC Endorsement Guides, any paid placement, affiliate link, PR gift/seeding, or compensated review requires a clear, conspicuous disclosure placed near the claim or link—never buried in a footer.
+- **Crawlable target links**: Confirm target editorial links use standard `<a href="...">` elements with descriptive, natural anchor text rather than JavaScript-only click handlers or over-optimized exact-match keywords.
 
-## Quality Over Quantity
+## Prospect evaluation and outreach discipline
 
-| Factor | Good | Avoid |
-|--------|------|-------|
-| **Relevance** | Links from related sites | Irrelevant niches |
-| **Authority** | High-quality, trusted sites | Spammy, low-quality |
-| **Anchor text** | Natural, varied | Over-optimized, exact match |
-| **Context** | Editorial, contextual links | Footer, sidebar link farms |
+| Signal | Accept | Reject |
+|--------|--------|--------|
+| Topical relevance | Audience overlaps your problem space | Off-topic link farms or general spam blogs |
+| Placement context | Editorial body copy on an indexed page | Sitewide footers, sidebars, or orphan author bios |
+| Anchor text mix | Brand, URL, and natural descriptive phrases | Repetitive exact-match commercial keywords |
+| Outreach workflow | Personalized value pitch + max 1-2 polite follow-ups | Unsolicited mass templates or deceptive claims |
 
-## Outreach Best Practices
+## Verification and deliverable
 
-- Personalize each outreach message
-- Offer value (content, data, quote) before asking for link
-- Follow up politely; don't spam
-- Track outreach in spreadsheet or tool
+- Confirm each promoted asset returns HTTP `200`, is indexable (`curl -I <url>`), and passes **seo-audit** basics before outreach begins.
+- Verify any sponsored, affiliate, or co-marketed partner links render expected `rel` attributes (`sponsored`/`ugc`/`nofollow`) and visible FTC disclosures.
+- Track campaign outcomes in Search Console (`Manual actions` and `Links` reports) and referral analytics via [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`).
+- Structure every deliverable into four explicit sections: **observed** (verified live URLs, HTTP status, existing referring domains, tool output), **inferred** (topical fit, estimated editorial angle), **proposed** (prioritized asset ideas, target publication types, tailored pitch drafts), and **unverified** (unconfirmed editor contacts, pending replies, unmeasured traffic impact).
 
-## Output Format
+## Primary references
 
-- **Linkable asset** ideas
-- **Outreach** strategy and templates
-- **Target sites** (types, not specific URLs)
-- **Metrics** to track (referring domains, DA, traffic)
+- [Google Search Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Qualify Your Outbound Links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
+- [Google SEO Link Best Practices](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- [FTC's Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
 
 ## Related Skills
 
-- **seo-strategy**: SEO workflow; link building is Off-Page phase
-- **backlink-analysis**: Analyze current backlink profile
-- **content-strategy**: Content strategy supports link building
-- **keyword-research**: Target keywords inform link targets
-- **cold-start-strategy**: Cold start and first-user acquisition; directory submission as part of launch
-- **parasite-seo**: Ranking or earning citations on third-party host domains themselves (distinct from acquiring backlinks to your own site)
-- **github**: GitHub repos, gists, awesome lists for backlinks
-- **directory-submission**: Directory and curated list submission--preparation, platform-specific copy, Taaft/Product Hunt/G2; use when user wants to submit product to directories or get listed on best-of roundups
-- **eeat-signals**: E-E-A-T implementation; Digital PR supports authority
+- **backlink-analysis**: Audit existing backlink profile, anchor distribution, and competitor link gaps first.
+- **parasite-seo**: Evaluate or manage third-party host-domain distribution separately from owned-site link acquisition.
+- **directory-submission**: Submit products to curated SaaS/AI directories and launch roundups.
+- **public-relations**: Coordinate press outreach and media relationships that drive editorial citations.
+- **eeat-signals**: Strengthen author credentials and original-source trust signals on linkable assets.
+- [Pagina](https://github.com/kostja94/pagina) (`tools-page-generator`, `press-coverage-page-generator`): Build linkable tool and press-coverage pages.

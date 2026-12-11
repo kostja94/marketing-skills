@@ -1,113 +1,70 @@
 ---
 name: url-structure
-description: When the user wants to optimize URL structure, fix URL issues, or plan URL hierarchy. Also use when the user mentions "URL structure," "URL optimization," "slug," "clean URLs," "URL hierarchy," "URL path," "permalink structure," "URL best practices," "dynamic URLs," or "URL parameters." For per-page slug wording, use url-slug-generator. For canonical consolidation, use canonical-tag.
+description: Designs crawlable URL hierarchies, path conventions, localization routing, and 1:1 301 migration plans. Use when planning site paths or restructuring routes; use url-slug-generator for slug wording and canonical-tag for duplicate URL consolidation.
 metadata:
-  version: 1.1.0
+  version: 2.0.0
 ---
 
 # SEO On-Page: URL Structure
 
-Guides URL structure optimization for SEO: readability, hierarchy, and best practices.
+> Read `.context/{project}.md` first if present to align with site architecture, active locales, trailing-slash conventions, and indexed route constraints before proposing URL changes.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope (On-Page SEO)
+| Concern | Owner | Boundary |
+|---|---|---|
+| Path hierarchy, folder depth, route templates | **url-structure** | Owns site-wide path patterns and locale routing |
+| Individual page slug phrasing | **url-slug-generator** | Owns per-page slug wording and conciseness |
+| Canonical headers, param consolidation, case/slash variants | **canonical-tag** | Owns duplicate signal consolidation across variants |
+| Top-level information architecture and hub taxonomy | **website-structure** | Owns IA hierarchy before route templates are locked |
+| Category and product page templates | [Pagina](https://github.com/kostja94/pagina) (`category-page-generator`, `products-page-generator`) | Owns page-level commercial route implementations |
 
-- **URL hierarchy**: Path structure, categories, depth
-- **URL format**: Static vs dynamic; omit file extensions
-- **URL slug**: See **url-slug-generator** for slug creation (3–5 words, under 60 chars)
-- **Duplicate variants**: Route protocol, host, slash, default-document, extension, case, and tracking variants to **canonical-tag**
+- Never invent traffic, ranking, or CTR impact percentages as static benchmarks.
+- Never alter live production redirects, CDN edge rules, or indexed routes without explicit user approval and an audited 1:1 migration map.
+- Never fabricate case studies, reviews, benchmark figures, or crawler diagnostics not observed in site data.
 
-## Initial Assessment
+## Path formatting and hierarchy standards
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- **IETF STD 66 / RFC 3986 compliance:** Use unreserved lowercase ASCII characters, percent-encode reserved characters, UTF-8 encode non-ASCII paths when needed, and avoid URL fragments (`#`) for distinct indexable states (use History API `pushState` with real paths).
+- **Readable hyphenated segments:** Separate words with hyphens (`-`), not underscores (`_`) or spaces; omit technology file extensions (`.html`, `.php`, `.aspx`) so URLs outlive stack changes.
+- **Shallow, predictable hierarchy:** Keep core content 1-3 path segments deep (e.g., `/blog/topic-slug` or `/docs/feature-name`) and define one route template per content type so editors do not invent ad-hoc prefixes.
+- **Query string discipline:** Standardize key-value pairs with `=` and `&` (never non-standard delimiters like `:` or `,,`). Convert high-value taxonomy dimensions into clean path segments; route sorting, pagination, UTM, and filter variants to **canonical-tag** and **robots-txt** (keeping in mind Google removed the GSC URL Parameters tool, so parameter governance must be enforced server-side).
 
-Identify:
-1. **Site structure**: Categories, subcategories, content types
-2. **Current URLs**: Existing patterns and issues
-3. **Multi-language**: URL structure for zh/en (e.g., /zh/, /en/ or subdomains)
+## Trailing slash, case sensitivity, and localization paths
 
-## Best Practices
+- **Enforce one trailing-slash convention globally:** Pick either slash (`/category/`) or no-slash (`/category`) across internal links, XML sitemaps, and canonicals; return `301` from the non-preferred form rather than serving `200 OK` on both.
+- **Standardize on lowercase:** Paths are case-sensitive under RFC 3986 and Googlebot. Force lowercase at routing or edge level and `301` legacy mixed-case hits rather than relying solely on canonical hints.
+- **Explicit locale routing:** Use distinct URLs per language/region—subdirectories (`/en/`, `/zh/`, `/de/`) under one gTLD, subdomains, or ccTLDs—paired with bidirectional `hreflang` annotations. Never auto-redirect users or Googlebot by IP or `Accept-Language` without allowing direct crawler access to every locale URL.
 
-### URL Guidelines
+## Live URL changes and 1:1 301 migrations
 
-| Principle | Guideline |
-|-----------|-----------|
-| **Readable** | Use words, not IDs; `/blog/seo-guide` not `/p/12345` |
-| **Short** | Shorter is generally better; avoid unnecessary depth |
-| **Keyword** | Include target keyword when natural |
-| **Lowercase** | Use lowercase; avoid mixed case |
-| **Hyphens** | Use hyphens to separate words: `seo-guide` |
-| **Avoid** | Special chars, query params for core content, session IDs |
+- **Never change live indexed URLs lightly:** Changing an indexed path resets historical signals unless backed by a complete migration plan. Preserve stable URLs whenever content updates can stay on the existing route.
+- **Exact 1:1 mapping over wildcards:** Map each retired pathname to its closest semantic target (`301` or `308`) and preserve query strings when needed, avoiding blanket redirects to the homepage or wildcards that clobber live sibling routes.
+- **Prevent chains and align signals:** Update internal navigation, canonical tags, and **xml-sitemap** entries directly to the final `200 OK` destination in the same release, and keep permanent redirects active for at least one year.
 
-### Hierarchy
+## Verification and deliverable
 
-| Pattern | Example | Use |
-|---------|---------|-----|
-| **Flat** | `/page-name` | Simple sites |
-| **Category** | `/blog/post-name`, `/tools/tool-name` | Content sites |
-| **Nested** | `/category/subcategory/page` | Deep hierarchies (keep shallow) |
+1. Crawl or inspect target routes (`curl -sIL <url>`) to confirm `200 OK` on canonical paths, single-hop `301` on legacy or variant paths, and zero redirect loops or mixed-case/slash duplicates.
+2. Cross-check internal links, `<link rel="canonical">`, `hreflang` clusters, and XML sitemaps for exact URL parity.
+3. Structure deliverables explicitly into:
+   - **Observed:** Current route patterns, HTTP status codes, and duplicate variants verified via crawl or headers.
+   - **Inferred:** Structural bottlenecks or crawl-budget risks deduced from route depth and parameter patterns.
+   - **Proposed:** Target route templates, trailing-slash/case rules, and 1:1 `301` mapping table ready for review.
+   - **Unverified:** Routes, edge configs, or Search Console metrics not yet inspected.
 
-### Multi-language
+## Primary references
 
-| Pattern | Example |
-|---------|---------|
-| **Path prefix** | `/zh/page`, `/en/page` |
-| **Subdomain** | `zh.example.com`, `en.example.com` |
-| **ccTLD** | `example.cn`, `example.com` |
-
-### Static vs Dynamic vs Pseudo-Static URLs
-
-| Type | Example | Use |
-|------|---------|-----|
-| **Static** | `/blog/seo-guide` | Direct file; best SEO; content stable |
-| **Dynamic** | `/product?id=123` | Program-generated; avoid for indexable content |
-| **Pseudo-static** | `/blog/seo-guide` (rewritten from `.php`) | Combines both; common in CMS |
-| **Rule** | Prefer static or pseudo-static; if dynamic, keep params ≤2; use **canonical-tag** and **robots-txt** (Clean-param) |
-
-### File Extensions
-
-- **Omit** `.html`, `.php`, `.aspx` — keeps URLs technology-agnostic, shorter, easier to refactor
-- **Example**: `/seo-guide` not `/seo-guide.html`
-
-### URL Parameter Boundary
-
-Use parameters only when they represent a real function. Route duplicate-page decisions for UTM, tracking, sorting, filtering, sessions, and other parameter variants to **canonical-tag**; do not assume every parameterized URL should canonicalize to the base page.
-
-### Use Cases
-
-| Scenario | Focus |
-|----------|-------|
-| **New site** | Plan hierarchy upfront; avoid later restructuring |
-| **Migration** | 301 mapping; canonical; see **canonical-tag** |
-| **Large site** | Dynamic URLs, params, multi-language — canonical + robots |
-| **SEO audit** | Check structure, params, canonical consistency |
-
-## Common Issues
-
-| Issue | Fix |
-|-------|-----|
-| Long URLs | Shorten; remove redundant words |
-| Dynamic params | Decide whether they change page identity; use **canonical-tag** for duplicate variants |
-| Mixed case | Prefer lowercase for new URLs; use **canonical-tag** before consolidating existing routes |
-| Changed URLs | 301 redirect old to new |
-
-## Output Format
-
-- **URL structure** recommendation
-- **Slug** conventions
-- **Hierarchy** for key content types
-- **Redirect** plan if changing URLs
-- **References**: [Google URL guidelines](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+- [Google Search Central: URL structure best practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+- [Google Search Central: Site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+- [Google Search Central: Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- [Google Search Central: Managing multi-regional and multilingual sites](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+- [IETF RFC 3986 (STD 66): Uniform Resource Identifier Generic Syntax](https://datatracker.ietf.org/doc/html/rfc3986)
 
 ## Related Skills
 
-- **website-structure**: Plan structure and URL paths; apply url-structure rules after structure is defined
-
-- **canonical-tag**: Audits and consolidates duplicate URL identities across protocol, host, slash, default documents, extensions, case, and tracking parameters
-- **url-slug-generator**: Slug creation for content pages; length, keywords, format
-- [Pagina](https://github.com/kostja94/pagina) (`category-page-generator`): E-commerce category URL hierarchy, faceted URLs
-- [Pagina](https://github.com/kostja94/pagina) (`products-page-generator`): Product URL hierarchy
-- [Pagina](https://github.com/kostja94/pagina) (`services-page-generator`): Service URL hierarchy
-- **robots-txt**: Clean-param for query params
-- **internal-links**: URL structure affects link patterns
+- **website-structure**: Plans top-level site taxonomy and folder architecture before URL conventions are applied
+- **url-slug-generator**: Crafts concise, keyword-relevant per-page slugs within the chosen URL hierarchy
+- **canonical-tag**: Consolidates duplicate URL variants across parameters, hosts, trailing slashes, and case
+- **localization-strategy**: Aligns multilingual `hreflang` clusters and regional content strategy with locale URL paths
+- **robots-txt**: Controls crawler access to low-value dynamic parameter combinations
+- [Pagina](https://github.com/kostja94/pagina) (`category-page-generator`, `products-page-generator`): Implements commercial category and product page templates on defined route patterns

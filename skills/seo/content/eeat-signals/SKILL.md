@@ -1,105 +1,74 @@
 ---
 name: eeat-signals
-description: When the user wants to improve E-E-A-T, add trust signals, or optimize for expertise and authority. Also use when the user mentions "E-E-A-T," "E-E-A-T signals," "experience expertise authority trust," "author bio," "YMYL," "trust signals," "expertise signals," "authority signals," "citations," "references," or "credibility." For headings, use heading-structure.
+description: Evaluates and plans verifiable E-E-A-T trust, experience, and authorship signals for YMYL and competitive content. Use when auditing credibility, author attribution, citations, or review authenticity. For JSON-LD implementation, use schema-markup.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# SEO Content: E-E-A-T Signals
+# E-E-A-T Signals
 
-Guides E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) implementation for SEO. E-E-A-T helps search engines and users assess content quality; YMYL topics (health, finance, legal) require higher E-E-A-T.
+> Read .context/{project}.md first if present to align with brand credentials, real author rosters, editorial policies, and YMYL compliance constraints.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) reflects how Google's Search Quality Rater Guidelines evaluate content reliability—not a single algorithmic score, with **Trustworthiness** as the core anchor and stricter expectations for **YMYL** (health, finance, legal, safety, and civic/societal) topics.
 
-## What Is E-E-A-T
+## Scope and boundaries
 
-| Element | Meaning | Implementation |
-|---------|---------|-----------------|
-| **Experience** | First-hand, real-world experience | Case studies, original research, user testimonials, "we tested" |
-| **Expertise** | Subject-matter knowledge | Author credentials, expert quotes, technical depth |
-| **Authoritativeness** | Recognition as a source | Backlinks, citations, author page, publisher reputation |
-| **Trustworthiness** | Accuracy, transparency | Citations, About page, contact, HTTPS, no misleading content |
+| Concern | Owner |
+|---|---|
+| E-E-A-T gap audits, YMYL risk framing, first-hand proof, and editorial attribution | **eeat-signals** |
+| `Article`, `ProfilePage`, and `Person` JSON-LD syntax and validation | **schema-markup** |
+| Cross-site entity disambiguation and `sameAs` graph alignment | **entity-seo** |
+| Article drafting, inline citation formatting, and primary-source selection | **article-content**, **research-sources** |
+| Author page templates, disclosure pages, and testimonial UI blocks | [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`, `disclosure-page-generator`), [Bricks](https://github.com/kostja94/bricks) (`testimonials-generator`) |
 
-**E-A-T** (without Experience) is used in Featured Snippet context—Bing/Google emphasize correctness, document quality, then authority and trust. See **featured-snippet**.
+- **Negative boundaries**: Never invent author bios, credentials, headshots, test results, or reviews; never promise ranking or AI-citation lifts from unverified third-party benchmarks; never modify live CMS/production pages or run paid-promotion spend without explicit approval.
 
-## Author Bio
+## Core E-E-A-T framework and YMYL tiers
 
-### Components
+| Pillar | What evaluators verify | Verifiable site-level proof |
+|---|---|---|
+| **Experience** | Direct, real-world product use or subject participation | Dated test logs, original photos/screenshots, quantified measurements, limitations |
+| **Expertise** | Topic-relevant skill, training, or credentials | Accurate bylines, domain qualifications, editorial/medical/legal review notes |
+| **Authoritativeness** | Independent recognition by peers and primary institutions | Verifiable `sameAs` profiles, academic/industry citations, earned digital PR |
+| **Trustworthiness** | Transparency, accuracy, and user-safe disclosures | Primary-source citations, clear ownership/contact info, HTTPS, honest disclosures |
 
-| Element | Guideline |
-|---------|-----------|
-| **Real name** | Full name used consistently across platforms |
-| **Photo** | Professional headshot; compress for LCP |
-| **Credentials** | Current role, relevant experience tied to article topic |
-| **Verifiable links** | LinkedIn, personal site; align `sameAs` in Person schema |
-| **Author page** | Dedicated page per author; bio, other articles, social |
-| **Lightweight action (optional)** | Newsletter signup, social follow — avoid link stacking |
+- Apply elevated **YMYL** scrutiny whenever inaccuracies could harm health, financial stability, legal standing, safety, or civic trust: require qualified human review, primary institutional citations, visible `lastReviewed`/`dateModified` governance, and removal of speculative claims.
 
-### Placement
+## Verifiable experience and compliance rules
 
-- **End of article** (default): User finishes reading, naturally curious about author; standard for blogs and deep content.
-- **Top of article**: Strong expert endorsement; suited for news, YMYL, or short items.
-- **Sidebar** (desktop): Compact version. **Mobile fallback required** — sidebar content often disappears on small screens; place author block within the main content column at the bottom on mobile.
+- **Eliminate experience theater**: Do not use "I tested" framing on rewritten spec sheets or aggregated affiliate summaries; document sample size, test duration, failure cases, and original media to avoid low-effort and scaled content abuse signals.
+- **Keep AI-assisted workflows accountable**: Require human fact-checking against primary sources, preserve real editorial ownership, and disclose methodology where appropriate—never list an AI system as a human `Person` author.
+- **Enforce review and endorsement compliance (FTC 16 CFR Part 465)**: Prohibit fabricated or AI-generated consumer testimonials, undisclosed insider/employee reviews, conditioned incentives, or suppression of legitimate negative feedback.
 
-### Multi-Author
+## Author attribution and ProfilePage alignment
 
-For co-authored, reviewed, or fact-checked content, list multiple author cards or label roles consistently (e.g. "Written by / Reviewed by").
+- **Separate editorial roles**: Distinguish `Written by`, `Reviewed by`, `Fact-checked by`, and corporate `Organization` authorship; keep one shared author record projected consistently across post meta, author bio boxes, and author profile pages.
+- **Ensure mobile discoverability**: If desktop templates place author details in a sidebar, render an accessible author block inside the main content column on small viewports.
+- **Align visible UI with structured data**: Keep `author.name` strictly to the person's name (no honorifics or job titles), link `author.url` to the dedicated `/author/{slug}` page, and map `ProfilePage.mainEntity` -> `Person` (`jobTitle`, `worksFor`, `knowsAbout`, verifiable `sameAs`) via **schema-markup**.
 
-### Schema
+## Verification and deliverable
 
-Author entity uses `Person` JSON-LD with `name`, `url`, `image`, `jobTitle`, `worksFor`, `knowsAbout`, `sameAs`. Must match visible page content — no exaggeration or fabricated credentials. Validate with [Rich Results Test](https://search.google.com/test/rich-results). See **entity-seo**, **schema-markup**.
+1. Inspect rendered article and author pages on desktop and mobile to confirm visible bylines, role labels, disclosures, and bio links match the underlying author record without empty placeholders.
+2. Verify that every external `sameAs` profile and inline citation resolves to a credible primary source, and validate `Article`/`ProfilePage`/`Person` JSON-LD using Google's Rich Results Test (`https://search.google.com/test/rich-results`).
+3. Structure the audit or implementation report into four explicit sections:
+   - **Observed**: Live pages, bylines, citations, disclosures, and markup actually inspected.
+   - **Inferred**: E-E-A-T gaps, role ambiguities, or YMYL exposure deduced from observed structure.
+   - **Proposed**: Prioritized attribution, first-hand evidence, policy disclosure, and schema tasks.
+   - **Unverified**: Unconfirmed author credentials, offline test logs, or external authority claims requiring stakeholder confirmation.
 
-## Citations & References
+## Primary references
 
-| Scenario | Practice |
-|----------|----------|
-| **Data or statistics** | Cite source inline or in References section |
-| **Expert quotes** | Attribute; link to source or profile |
-| **Reference section** | For 5+ citations; list at end before Related posts |
-| **Format** | Inline links preferred; numbered refs for academic-style |
-| **When to include** | Any claim benefiting from authority (stats, studies, definitions) |
-| **External links** | Link to reputable sources; avoid low-quality sites |
-
-## Experience Signals
-
-| Signal | Use |
-|--------|-----|
-| **Case studies** | Real customer outcomes; Challenge→Solution→Results |
-| **Original research** | First-party data, surveys, tests |
-| **First-hand testing** | "We tested X"; product reviews with real use |
-| **User testimonials** | Authentic quotes; link to full case study when available |
-
-## YMYL (Your Money Your Life)
-
-Topics that can significantly impact health, financial stability, or safety require **higher E-E-A-T**:
-
-- **Health**: Medical, mental health, nutrition advice
-- **Finance**: Investment, tax, insurance, loans
-- **Legal**: Legal advice, regulations
-- **Safety**: Product safety, emergency procedures
-
-**Guidelines**: Author credentials, citations to authoritative sources, clear sourcing, regular updates, avoid speculation.
-
-## AI-Assisted Content
-
-When content is AI-assisted: **human review** before publish; **verify facts** and add citations; **original insights** or data; avoid generic phrasing. Transparency and human refinement support E-E-A-T.
-
-## Output Format
-
-- **E-E-A-T assessment** (gaps, strengths)
-- **Author bio** recommendation
-- **Citation** plan (where to add, what to cite)
-- **Experience** signals (case studies, original data)
-- **YMYL** considerations (if applicable)
+- [Creating Helpful, Reliable, People-First Content (Google Search Central)](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [ProfilePage Structured Data (Google Search Central)](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
+- [Write High-Quality Reviews (Google Search Central)](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)
+- [Spam Policies for Google Web Search (Google Search Central)](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Use of Consumer Reviews and Testimonials Rule, 16 CFR Part 465 (FTC)](https://www.ftc.gov/legal-library/browse/rules/rulemaking-use-of-consumer-reviews-testimonials)
 
 ## Related Skills
 
-- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Article page structure; author bio placement
-- **article-content**: Article body creation; citations, references format
-- **content-optimization**: Original images, content quality; E-E-A-T complements
-- **link-building**: Digital PR, E-E-A-T; backlinks signal authority
-- **featured-snippet**: E-A-T in snippet algorithm; correctness, authority
-- **backlink-analysis**: Authority assessment; E-E-A-T context
-- [Pagina](https://github.com/kostja94/pagina) (`customer-stories-page-generator`): Case studies as experience signal
-- [Bricks](https://github.com/kostja94/bricks) (`testimonials-generator`): User quotes as trust signal
-- **entity-seo**: Entity signals; Organization, Person schema; Knowledge Panel; E-E-A-T alignment
+- **schema-markup**: Implement and validate `Article`, `ProfilePage`, and `Person` JSON-LD
+- **entity-seo**: Disambiguate author, reviewer, and `Organization` entities across `sameAs` graphs
+- **article-content**: Format body copy, inline citations, and reference sections
+- **content-optimization**: Strengthen original media, information gain, and non-template depth
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`, `customer-stories-page-generator`): Author page and case-study layouts
+- [Bricks](https://github.com/kostja94/bricks) (`testimonials-generator`): Policy-compliant customer quote components

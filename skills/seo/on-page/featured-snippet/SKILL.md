@@ -1,133 +1,64 @@
 ---
 name: featured-snippet
-description: When the user wants to optimize for Featured Snippets, Position Zero, or snippet extraction. Also use when the user mentions "featured snippet," "position zero," "snippet optimization," "answer box," "definition box," "list snippet," "table snippet," "paragraph snippet," "PAA optimization," or "win position zero." For schema, use schema-markup. For step-by-step HowTo sections (lists, copy), use Bricks (howto-section-generator).
+description: Optimizes page copy and semantic HTML for Featured Snippets (Position Zero), PAA, and snippet controls. Use when targeting paragraph, list, or table extractions. For broader SERP features or JSON-LD, use serp-features or schema-markup.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
 # SEO On-Page: Featured Snippet
 
-Guides optimization for Featured Snippets (Position Zero)—direct answers displayed above organic results. Featured snippets appear on ~19% of queries; by 2025, AI Overviews replaced many, but snippet optimization still supports AI citation and PAA. See **serp-features** for full SERP context.
+> Read `.context/{project}.md` first if present to align with target queries, editorial tone, and compliance rules.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope
+| Concern | Owner | Boundary |
+|---|---|---|
+| Answer-first copy, `<ol>`/`<ul>`/`<table>` extraction, PAA blocks, snippet controls | **featured-snippet** | No tag or schema forces Position Zero |
+| Broader SERP modules and non-snippet result types | **serp-features** | Defer full SERP mix analysis here |
+| Active JSON-LD types and structured data validation | **schema-markup** | Never claim `HowTo` or `FAQPage` wins snippets |
+| Multi-source AI synthesis and citation strategy | **generative-engine-optimization** | Defer broader GEO campaigns here |
+| FAQ page or step-by-step UI templates | [Pagina](https://github.com/kostja94/pagina) (`faq-page-generator`), [Bricks](https://github.com/kostja94/bricks) (`howto-section-generator`) | Page/component code lives in companion repos |
 
-- **Featured Snippet formats**: Paragraph, list, table
-- **Content structure**: Answer-first, H2/H3, semantic HTML
-- **Query targeting**: How, what, why; positions 2–5 opportunity
-- **AI Overviews**: Layered content for both snippets and AI citation
+Do not cite unverified static CTR or SERP-share percentages as guarantees, fabricate E-E-A-T credentials or reviews, or deploy live CMS, HTML, or robots meta changes without explicit approval.
 
-## Current Landscape (2025–2026)
+## Snippet Formats and Semantic Extraction
 
-- Featured snippets appear on ~19% of search queries
-- AI Overviews replaced 83%+ of featured snippets in many regions; appear in ~47% of US searches
-- When AI Overviews show, 83% of searches may end without clicks (**zero-click**)—goal shifts to **citation** as well as CTR. Featured Snippets also cause zero-click when the answer suffices. See **serp-features** for zero-click by feature.
-- Position zero still captures ~35% of clicks when snippets appear; pages with snippets see ~8% higher organic CTR
-- Optimize for **both** traditional snippets and AI Overviews
+- **Paragraph snippets (40-60 words)**: Place a direct, self-contained answer in the first 1-2 sentences immediately below a question or topic `<h2>`/`<h3>`. Use an objective, encyclopedic tone before expanding with nuance or evidence.
+- **List snippets (`<ol>`, `<ul>`)**: Use semantic `<ol>` for sequential steps or rankings and `<ul>` for unordered sets—never style `<div>` elements to mimic lists. Clear `<h2>`/`<h3>` subheadings across a guide can also be stitched into list extractions.
+- **Table snippets (`<table>`)**: Structure comparisons, specs, or dimensions with semantic `<thead>`, `<th>`, `<tr>`, and `<td>` elements beneath a descriptive heading containing the target entity and attributes.
+- **Visual pairing**: Place relevant, properly described images near answer blocks to support thumbnail pairing; defer full image SEO to **image-optimization**.
 
-### Featured Snippet vs AI Overview
+## AI Overviews, PAA, and Schema Reality
 
-**Not the same.** Featured snippets pull a direct passage from a single webpage. AI Overviews generate multi-source summaries using AI. When both appear, featured snippets still occupy a highly visible spot. Not every query triggers AI Overview—snippet optimization remains valuable. [Semrush](https://www.semrush.com/blog/featured-snippets/)
+- **Featured Snippets vs. AI Overviews / AI Mode**: Featured Snippets quote a single high-ranking indexed page verbatim; AI Overviews and AI Mode use query fan-out and multi-source synthesis. Both share the same Search index and snippet-eligibility baseline—no special AI markup or `llms.txt` is required.
+- **People Also Ask (PAA)**: Target related informational questions with dedicated `<h2>`/`<h3>` headings and concise, standalone 40-60 word answers directly underneath.
+- **Schema deprecation reality**: Google retired HowTo rich results (2023) and fully retired `FAQPage` rich results along with Search Console FAQ reporting (May-August 2026). Neither `HowTo` nor `FAQPage` schema triggers Featured Snippets or active Google rich results; keep Q&A copy visible for readers and passage clarity, not deprecated accordion dropdowns.
 
-## Snippet Formats & Share
+## Snippet Controls and Technical Eligibility
 
-| Format | Share | Use | Optimization |
-|--------|-------|-----|---------------|
-| **Paragraph** | ~70% | Definition, "what is," "why" | 40–60 words; direct answer after H2 |
-| **List** | ~19% | How-to, steps, options | `<ol>` or `<ul>`; semantic HTML |
-| **Table** | ~6% | Comparisons, stats, specs | Clear headers; target keywords in column/row headers |
-| **Video** | Rare | Visual how-to | Video schema; timestamps/chapters; see **video-optimization** |
+- **Eligibility baseline**: Pages must be indexed, rank competitively in organic results, and permit standard text snippets; there is no opt-in markup to force a Featured Snippet.
+- **Block-level exclusion (`data-nosnippet`)**: Add the boolean `data-nosnippet` attribute to `<span>`, `<div>`, or `<section>` tags (valid, properly closed HTML) to exclude proprietary or sensitive blocks from snippets without hiding the page.
+- **Page-level limits (`max-snippet`, `nosnippet`)**: Use `<meta name="robots" content="max-snippet:[N]">` (or `X-Robots-Tag`) to cap snippet characters. Note that `nosnippet` or `max-snippet:0` removes standard search snippets and makes the page ineligible as a cited input in AI Overviews and AI Mode. If directives conflict, the most restrictive rule wins.
 
-**45 words** is the most common paragraph length. Answer-first format is critical. On mobile, featured snippets can occupy ~50% of the screen, pushing competitors below the fold. [Semrush](https://www.semrush.com/blog/featured-snippets/)
+## Verification and deliverable
 
-## Content Structure
+1. Inspect live SERPs in incognito/target locale to confirm whether Position Zero, PAA, or AI Overviews appear and which format (`paragraph`, `list`, `table`) wins.
+2. Check rendered DOM and HTTP headers for semantic `<p>`, `<ol>`, `<ul>`, `<table>`, heading hierarchy, and unintended `nosnippet`, `max-snippet`, or `data-nosnippet` directives.
+3. Review Google Search Console Web performance and Generative AI reports (where available) rather than relying solely on third-party trackers.
+4. Separate findings in the final deliverable into **observed** (live DOM/SERP/GSC data), **inferred** (intent or format fit), **proposed** (copy/HTML/directive edits), and **unverified** (post-deploy ranking or CTR impact).
 
-### Answer-First Approach
+## Primary references
 
-- **Place direct answer** in first 1–2 sentences (40–60 words) before any other content
-- **H2/H3**: Use clear headings; Google extracts from content under headings
-- **Semantic HTML**: `<ol>`, `<ul>`, `<table>`, `<p>`—avoid divs styled as lists
-- **Inverted pyramid**: Answer immediately (for snippet/AI), then add nuance/data that earns clicks
-- **Objective tone**: Write like a dictionary entry—avoid personal opinions and emotional language; supports E-A-T
-
-### HTML Structure
-
-| Element | Use |
-|---------|-----|
-| **H2/H3** | Question or topic; Google recognizes and extracts; **list snippets can be compiled from headings** across the page—Google pulls H2s and converts to list items |
-| **`<ol>`** | Steps, rankings, sequences; list snippets |
-| **`<ul>`** | Non-sequential items; bullet snippets |
-| **`<table>`** | Comparisons, specs; table snippets; clean rows/columns; H2/H3 intro; target keywords in heading and surrounding content; ensure data is relevant and scannable |
-| **First paragraph** | 40–60 words; direct answer |
-
-**Annotations matter**: Search engines use semantic labeling to identify relevant blocks ("Fraggles") and extract passages. Structure pages clearly—headings, lists, tables—so crawlers can annotate and pull the right content. Annotations can suggest relationships between blocks, enabling engines to stitch text from multiple parts. [SEJ / Bing](https://www.searchenginejournal.com/how-bing-q-and-a-featured-snippet-algorithm-works/362716/)
-
-### Visual Elements
-
-- Optimized images near answers can **double CTR** by capturing thumbnail slots
-- **Alt text, captions, file names** support Image Pack and snippet thumbnails. See **image-optimization** for captions and full image SEO; **serp-features** for Image Pack context.
-
-## Query Targeting
-
-| Factor | Guidance |
-|--------|-----------|
-| **Query types** | "How," "what," "why" questions; definitional queries |
-| **Long-tail** | Featured snippets typically appear for long-tail (specific) queries; short-tail is broad and less likely |
-| **Ranking position** | Target positions 2–5; snippet ownership often comes from these (not always #1). **Prerequisite**: Must rank in top ~20 blue links to be considered; Q&A runs through top organic results |
-| **Q&A memory** | Bing (and likely Google) memorize results; you may retain snippet even if blue link ranking drops—once earned, you don't necessarily need to maintain position |
-| **Intent** | Informational; match user intent precisely |
-| **Tools** | PAA (excellent for low-volume, snippet-triggering queries), AnswerThePublic, AlsoAsked, Semrush Keyword Magic Tool (SERP features filter: "Featured snippet") |
-
-### How the Algorithm Works (Bing/Google)
-
-- **Foundation**: Core algorithm ranks blue links; Q&A/Featured Snippet is a modular layer on top—same ranking foundation
-- **Process**: 1) Take top blue link results; 2) Extract or create summary; 3) Identify implicit question each document answers; 4) Match user's question to best implicit question; 5) Feature that answer
-- **E-A-T**: Snippets are E-A-T–based (Bing: "Relevancy" = accuracy/expertise). Correctness first—conforms to accepted opinion, document quality. Then authority and trust (document, author, publisher). See **eeat-signals** for E-E-A-T implementation.
-- **Meta descriptions**: Do not affect ranking; engines generate descriptions on the fly. Over-optimized or missing meta descriptions lead engines to extract their own—structure helps them choose well. [SEJ](https://www.searchenginejournal.com/how-bing-q-and-a-featured-snippet-algorithm-works/362716/)
-
-## GEO / AI Overviews
-
-- **Layered content**: Clear definitions, lists, steps—AI can cite and summarize
-- **Self-contained blocks**: Each answer readable alone; supports AI extraction
-- **Schema**: FAQPage, HowTo, Article—helps machines understand structure
-- See **generative-engine-optimization** for full GEO strategy
-
-## Finding Opportunities
-
-- **Manual**: Search target keyword; note if snippet appears and format (paragraph/list/table/video)
-- **PAA**: People Also Ask questions often trigger snippets; use as H2 or dedicated page
-- **Tools**: Semrush Keyword Magic Tool—filter by "Featured snippet" in SERP features; "Open SERP" to view current snippet
-- **Best opportunities**: Keywords where you already rank on page 1 (positions 1–10)
-
-## Monitoring
-
-- **Google Search Console**: Identify snippet opportunities; track performance
-- **Position Tracking** (e.g. Semrush): "Featured Snippets" tab—"Already featured" vs "Opportunities"
-- **Rich Results Test**: Validate schema; ensure extraction eligibility
-- **CTR benchmarks**: Snippets ~114% CTR increase vs position #1; adjust expectations when AI Overviews dominate
-
-## Output Format
-
-- **Target queries** (snippet-worthy)
-- **Format** (paragraph/list/table) per query
-- **Content structure** (H2, answer length, semantic HTML)
-- **Schema** if applicable (FAQ, HowTo)
+- [Featured Snippets and Your Website (Google Search Central)](https://developers.google.com/search/docs/appearance/featured-snippets)
+- [Control your snippets in search results (Google Search Central)](https://developers.google.com/search/docs/appearance/snippet)
+- [Robots meta tags, data-nosnippet, and X-Robots-Tag specifications (Google Search Central)](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+- [AI features and your website (Google Search Central)](https://developers.google.com/search/docs/appearance/ai-features)
 
 ## Related Skills
 
-- **serp-features**: SERP features overview; Featured Snippet in context
-- **content-optimization**: H2 keywords, tables, lists; defers snippet-specific structure to this skill
-- [Pagina](https://github.com/kostja94/pagina) (`faq-page-generator`): FAQ format and answer length; FAQ schema for PAA
-- [Bricks](https://github.com/kostja94/bricks) (`howto-section-generator`): HowTo sections; list snippets; step copy; HowTo schema alignment
-- **schema-markup**: FAQPage, HowTo for rich results
-- **heading-structure**: H2–H3 hierarchy
-- **generative-engine-optimization**: AI citation; GEO strategy
-- **eeat-signals**: E-E-A-T implementation; authority, trust, author
-- **image-optimization**: Image SEO for snippet thumbnails; alt, captions, file names; captions support snippet context
-- **video-optimization**: Video snippet format; VideoObject; timestamps/chapters
-
-## References
-
-- [How the Bing Q&A / Featured Snippet Algorithm Works](https://www.searchenginejournal.com/how-bing-q-and-a-featured-snippet-algorithm-works/362716/) (SEJ)—Bing algorithm, annotations, E-A-T, Q&A memory
-- [Featured Snippets: What They Are & How to Earn Them](https://www.semrush.com/blog/featured-snippets/) (Semrush)—formats, optimization, PAA, tools
+- **serp-features**: Broader SERP modules and zero-click landscape context
+- **generative-engine-optimization**: Multi-source AI citation and answer-engine strategy
+- **heading-structure**: Heading hierarchy for passage and list extraction
+- **schema-markup**: Active JSON-LD schema types beyond retired FAQ/HowTo rich results
+- **content-optimization**: Intent alignment and holistic on-page content refinement
+- [Pagina](https://github.com/kostja94/pagina) (`faq-page-generator`) and [Bricks](https://github.com/kostja94/bricks) (`howto-section-generator`): FAQ page and step-by-step UI section templates

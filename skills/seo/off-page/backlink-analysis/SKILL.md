@@ -1,81 +1,71 @@
 ---
 name: backlink-analysis
-description: When the user wants to analyze backlinks, audit link profile, or identify link issues. Also use when the user mentions "backlink analysis," "backlink audit," "referring domains," "toxic links," "link profile," or "disavow file." For acquisition, use link-building.
+description: Audits backlink profiles, referring domain quality, anchor distribution, link velocity anomalies, competitor link gaps, and disavow eligibility for manual actions. Use when evaluating inbound links or spam risk. For link acquisition, use link-building.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# SEO Off-Page: Backlink Analysis
+# Backlink Analysis
 
-Guides backlink profile analysis: assessing quality, identifying issues, and planning improvements.
+> Read `.context/{project}.md` first if present to align with target markets, canonical domains, branded terms, and risk posture.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope (Off-Page SEO)
+| Concern | Owner |
+|---------|-------|
+| Inbound link profile audit, spam triage, link-gap discovery, disavow drafting | **backlink-analysis** |
+| Outreach, digital PR, and new link acquisition execution | **link-building** |
+| Broad competitor positioning and SERP benchmarking | **competitor-research** |
+| Outbound `rel="sponsored"`, `rel="ugc"`, and `rel="nofollow"` hygiene | **outbound-links** |
+| GSC Links exports, Manual Actions checks, disavow uploads, KPI tracking | [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`, `seo-monitoring`) |
 
-- **Backlink audit**: Analyze profile; toxic links; competitive analysis
-- **Authority Score**: Monitor domain/page authority; referring domains
+**Negative boundaries:** Do not treat third-party authority scores, static benchmarks, or link-pricing assumptions as guarantees. Do not fabricate outreach claims or review placements, and never upload disavow files or alter live Search Console, Bing Webmaster, or production link attributes without explicit owner approval.
 
-## Initial Assessment
+## Profile Audit & Quality Signals
 
-Identify:
-1. **Domain**: Site to analyze
-2. **Tool access**: SEO tools (e.g. Ahrefs, Semrush) or free alternatives
-3. **Goals**: Audit for issues, competitive analysis, or growth planning
+1. **Normalize data scope**: Confirm root domain vs. subdomain and canonical URL grouping (Google Search Console Links groups `http`/`https` and subdomains by root domain, while keeping distinct TLDs separate). Clearly label first-party exports (GSC External Links, Bing Webmaster `GetLinkCounts`) vs. third-party crawl exports.
+2. **Assess link quality**: Prioritize editorial, topically relevant placements inside main content over sitewide footer, sidebar, or widget links. Evaluate unique referring domains rather than raw link counts.
+3. **Inspect anchor distribution**: Compare branded, URL, and generic anchors against exact-match commercial keywords. Flag unnatural repetition tied to paid placements or low-quality guest-post networks.
+4. **Detect velocity & spam anomalies**: Review sudden referring-domain spikes, automated blog/forum spam, and unqualified paid/exchange links that violate link spam policies (`rel="sponsored"`, `rel="ugc"`, or `rel="nofollow"` missing on commercial or user-submitted links).
 
-## Key Metrics
+## Competitor Link-Gap Triage
 
-| Metric | Meaning |
-|--------|---------|
-| **Referring domains** | Number of unique sites linking |
-| **Backlinks** | Total number of links |
-| **Domain Rating (DR) / Domain Authority (DA)** | Domain strength score |
-| **Anchor text distribution** | Mix of branded, generic, exact match |
-| **Link velocity** | Rate of new links over time |
+- Compare referring domains and top linked target URLs against direct search competitors (defer full competitor methodology to **competitor-research**).
+- Filter gap domains by topical relevance, editorial context, and live HTTP `200` targets; pass vetted acquisition candidates to **link-building**.
 
-## Analysis Framework
+## Conservative Disavow Policy
 
-### 1. Quality Assessment
+- **Default stance**: Google's automated systems (SpamBrain) neutralize most routine low-quality or spammy links without site penalties; Microsoft retired the Bing Webmaster Tools disavow tool and API in October 2023. Do not preemptively disavow ordinary scrapers or weak organic links—over-disavowing can discard valid equity.
+- **Trigger criteria**: Prepare a Google disavow file only when **both** conditions hold: (1) a considerable volume of artificial or manipulative links exists and removal outreach cannot eliminate them, and (2) those links have caused or are likely to cause a GSC Manual Action.
+- **Disavow `.txt` rules**: Plain text in UTF-8 or 7-bit ASCII; one URL or `domain:example.com` per line (path-level `domain:` directives are invalid); `#` comments for audit rationale; max 2,048 characters per URL, 100,000 lines, and 2 MB. Uploading replaces the previous disavow list entirely, and disavowed URLs continue appearing in the GSC Links report.
 
-- **Relevance**: Do links come from related niches?
-- **Authority**: Are referring domains trusted?
-- **Context**: Editorial vs. footer/sidebar links?
-- **Anchor text**: Natural or over-optimized?
+## Verification and deliverable
 
-### 2. Risk Signals
+Run a local syntax/limit check on any staged disavow file before human review and upload:
 
-| Signal | Action |
-|--------|--------|
-| **Toxic links** | Consider disavow (use cautiously) |
-| **Spammy anchors** | Diversify anchor text naturally |
-| **Link schemes** | Remove or disavow |
-| **Sudden spike** | Investigate; may trigger penalty |
+```bash
+python -c "p='disavow.txt'; b=open(p,'rb').read(); lines=b.decode('utf-8').splitlines(); assert len(b)<=2*1024*1024 and len(lines)<=100000; bad=[l for l in lines if l and not l.startswith('#') and (len(l)>2048 or not (l.startswith(('http://','https://','domain:'))))]; print('lines:', len(lines), 'bad:', bad)"
+```
 
-### 3. Competitive Comparison
+Structure the audit report into four explicit buckets:
+- **Observed**: Verified GSC/Bing link exports, Manual Actions status, referring domain counts, anchor ratios, and live HTTP status checks.
+- **Inferred**: Suspected link-scheme patterns, velocity anomaly explanations, or competitive gap hypotheses.
+- **Proposed**: Link removal outreach queue, vetted acquisition targets for **link-building**, or a staged `disavow.txt` awaiting owner sign-off.
+- **Unverified**: Third-party DR/DA scores, unexported crawl blind spots, or projected ranking recovery timelines.
 
-- Compare backlink profile to competitors
-- Identify link gaps (sites linking to competitors but not you)
-- Find link opportunities from competitor backlinks
-- See **competitor-research** for full methodology
+## Primary references
 
-## Disavow File
-
-- Use only when necessary (manual penalty, toxic links)
-- Submit via Google Search Console (see `google-search-console` (Open Analytics) for Links report and disavow submission)
-- **Caution**: Over-disavowing can harm; use sparingly
-- **References**: [Google Disavow](https://developers.google.com/search/docs/crawling-indexing/block-indexing#disavow-links)
-
-## Output Format
-
-- **Profile summary**: Key metrics, trends
-- **Quality assessment**: Strengths and weaknesses
-- **Risk signals**: Toxic or suspicious links
-- **Recommendations**: Link building priorities, disavow if needed
-- **Competitive insights**: Link gap opportunities
+- [Google Search Spam Policies (Link spam)](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Qualify Outbound Links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
+- [Disavow Links to Your Site (GSC Help)](https://support.google.com/webmasters/answer/2648487)
+- [Links Report (GSC Help)](https://support.google.com/webmasters/answer/9049606)
+- [Bing Webmaster API: GetLinkCounts](https://learn.microsoft.com/en-us/dotnet/api/microsoft.bing.webmaster.api.interfaces.iwebmasterapi.getlinkcounts)
 
 ## Related Skills
 
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): Links report, disavow file submission
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`seo-monitoring`): Backlink metrics in full SEO monitoring; quality vs quantity, referral ROI
-- **link-building**: Use analysis to plan link building
-- **competitor-research**: Competitor backlink analysis; link gap methodology
+- **link-building**: Execute outreach and digital PR using vetted link-gap targets
+- **competitor-research**: Run broader competitive positioning and backlink gap methodology
+- **outbound-links**: Audit outbound `rel="sponsored"`, `rel="ugc"`, and `rel="nofollow"` attributes
+- **domain-architecture**: Align root domain, subdomain, and ccTLD canonical link equity
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): Export GSC Links, inspect Manual Actions, and upload disavow files
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`seo-monitoring`): Track ongoing referring-domain growth and referral ROI

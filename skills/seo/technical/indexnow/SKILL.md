@@ -1,100 +1,66 @@
 ---
 name: indexnow
-description: When the user wants to implement IndexNow, notify search engines of new/updated URLs, or speed up Bing indexing. Also use when the user mentions "IndexNow," "Bing indexing," "URL notification," "instant indexing," "sitemap IndexNow sync," "share URL list with sitemap," or "IndexNow API." For sitemap SSOT, use xml-sitemap.
+description: Configures IndexNow URL notifications for Bing, Yandex, Naver, and Seznam via /{key}.txt verification and GET/POST batches. Use when setting up IndexNow, syncing CI/CD deploys, or debugging 403/422 errors; use xml-sitemap for sitemap SSOT.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
 # SEO Technical: IndexNow
 
-Guides IndexNow protocol integration for faster search engine indexing (primarily Bing).
+> Read `.context/{project}.md` first if present to align with canonical domain, URL SSOT, and deployment targets.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope (Technical SEO)
+| Concern | Owner | Notes |
+|---------|-------|-------|
+| Key file, GET/POST submit, 200-429 fixes | **indexnow** | Protocol setup and delta sync |
+| Canonical URL SSOT and sitemap generation | **xml-sitemap** | Shared URL config source |
+| Google indexing and broad crawl strategy | **indexing** | Google does not use IndexNow |
+| Search Console and indexing telemetry | [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`, `seo-monitoring`) | Companion tracking repo |
 
-- **IndexNow**: Submit URLs to Bing/Yandex for faster indexing
-- **URL notification**: Notify search engines of new or updated URLs
+Negative boundaries: Do not fabricate crawl-speed uplifts, indexing percentages, or third-party benchmarks; do not claim Google supports IndexNow; do not trigger live production broadcasts or modify CDN/WAF/secret configs without explicit approval.
 
-## Initial Assessment
+## Protocol and Engine Coverage
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- **Supported engines**: Microsoft Bing (and Bing-syndicated surfaces / Copilot grounding), Yandex, Naver, Seznam.cz, and Yep. Submitting to `https://api.indexnow.org/indexnow` (or `https://www.bing.com/indexnow`) propagates updates across participating engines.
+- **Google exclusion**: Google does not participate in IndexNow; handle Google discovery via **xml-sitemap** and **indexing**.
+- **API key rules**: 8-128 characters matching `[a-zA-Z0-9-]`. Store outside git (e.g., `INDEXNOW_KEY` env secret) and serve as plain UTF-8 text (exact key only, no HTML, BOM, or whitespace) at `https://{host}/{key}.txt` or a scoped `keyLocation`.
 
-Identify:
-1. **Site URL**: Base domain
-2. **URL source**: Config file, sitemap, CMS, etc.
-3. **Deployment**: CI/CD, manual, or both
+## Submission Architecture and SSOT Sync
 
-## Overview
+1. **Single URL (`GET`)**: Request `https://api.indexnow.org/indexnow?url={encoded_url}&key={key}&keyLocation={encoded_key_url}` for targeted page creation, major updates, or deletions (`404`/`410`).
+2. **Batch (`POST`)**: Send `Content-Type: application/json; charset=utf-8` with `{"host", "key", "keyLocation", "urlList": [...]}` capped at **<= 10,000 URLs per request**. Chunk larger sets and separate apex vs. subdomain hosts into distinct payloads.
+3. **SSOT alignment**: Import `urlList` from the same canonical configuration driving **xml-sitemap**—never maintain a separate hardcoded URL list. Filter to canonical `200` URLs on deploy and skip trivial edits to avoid rate limits.
 
-IndexNow notifies search engines (mainly Bing) of new or updated URLs to speed up indexing.
+## Status Codes and Troubleshooting
 
-## Implementation Steps
+| Code | Meaning | Resolution |
+|------|---------|------------|
+| `200` | OK | URL(s) accepted and key verified |
+| `202` | Accepted | Queued; key check pending (verify `/{key}.txt` reachability and key propagation) |
+| `400` | Bad Request | Fix malformed JSON, missing `host`/`key`/`urlList`, or encoding |
+| `403` | Forbidden | Key invalid: ensure `/{key}.txt` returns `200` with exact key and no WAF/CDN block or redirect |
+| `422` | Unprocessable Entity | Ensure `host`, `keyLocation`, and all `urlList` items share exact host/scope and valid key format |
+| `429` | Too Many Requests | Back off exponentially and consolidate submissions into `<= 10,000`-URL batches |
 
-### 1. API Key and Verification
+## Verification and deliverable
 
-- Generate API key (e.g., UUID)
-- Create verification file: `https://example.com/{key}.txt`
-- File content: the API key string
-- Configure key and URL in your IndexNow client
+- Confirm key file returns HTTP `200` with exact plain-text body: `curl -fsSL https://{host}/{key}.txt`
+- Validate host parity across `host`, `keyLocation`, `urlList`, and **xml-sitemap** canonicals before running CI/CD deploy hooks.
+- Check Bing Webmaster Tools IndexNow logs for `200`/`202` acceptance and source attribution.
+- Present results separated into **observed** (HTTP status, key file response, verified logs), **inferred** (root cause from config/logs), **proposed** (script or CI/CD edits), and **unverified** (pending propagation or downstream crawl timing).
 
-### 2. Submission Methods
+## Primary references
 
-| Method | When to use |
-|--------|-------------|
-| **Single URL** | New or updated page |
-| **Batch** | Many URLs at once (e.g., after deploy) |
-| **Relative paths** | Convert to full URLs before submitting |
-
-### 3. Best Practices
-
-| Practice | Note |
-|----------|------|
-| **When to submit** | New pages, major content updates, meta changes |
-| **When not to** | Minor edits; let natural crawling handle |
-| **Frequency** | Once per deploy; avoid excessive submissions |
-| **Priority** | Submit high-value commercial pages first |
-
-### 4. CI/CD Integration
-
-```bash
-npm run build
-npm run indexnow:all
-```
-
-### 5. Single Source of Truth (URL List)
-
-- **Use same config as sitemap**: Import URL list from central config (e.g., `site-pages-config.ts`) or sitemap generation logic.
-- **Avoid**: Separate hardcoded URL lists for IndexNow—leads to inconsistency and missed URLs.
-- **Feed**: If you have RSS/feed, it can also consume from the same config to stay in sync.
-
-## Supported Search Engines
-
-- **Bing**: Primary support
-- **Yandex**: Supports IndexNow
-- **Google**: Does not use IndexNow; use Sitemap + Search Console
-
-## Verification
-
-- Check [Bing Webmaster Tools](https://www.bing.com/webmasters/indexnow) for indexing status
-- Monitor submission logs for errors
-
-## Common Issues
-
-| Issue | Fix |
-|-------|-----|
-| Domain verification fails | Ensure URL uses correct domain |
-| API key error | Verify key and verification file match |
-| Network errors | Retry; API can be intermittent |
-
-## Output Format
-
-- **Setup steps**: Key generation, verification file
-- **Submission flow**: Single vs. batch
-- **Integration**: CI/CD or manual script
-- **References**: [IndexNow docs](https://www.bing.com/indexnow/getstarted)
+- [IndexNow Protocol Documentation](https://www.indexnow.org/documentation)
+- [Bing IndexNow Get Started](https://www.bing.com/indexnow/getstarted)
+- [Bing Webmaster Tools: IndexNow](https://www.bing.com/webmasters/indexnow)
+- [Bing Webmaster Blog: AI Performance Public Preview](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview)
 
 ## Related Skills
 
-- **xml-sitemap**: Share same URL list from central config
-- **indexing**: Broader indexing strategy
+- **xml-sitemap** — Canonical URL SSOT shared with IndexNow submissions
+- **indexing** — Multi-engine crawl strategy and Google Search Console workflows
+- **robots-txt** — Verify crawler and `/{key}.txt` access rules
+- **canonical-tag** — Keep submitted URLs aligned with canonical targets
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`, `seo-monitoring`) — Search Console and indexing monitoring

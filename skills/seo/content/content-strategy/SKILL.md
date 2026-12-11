@@ -1,140 +1,70 @@
 ---
 name: content-strategy
-description: When the user wants to plan content for SEO, create content calendar, or build topic clusters. Also use when the user mentions "content strategy," "content plan," "topic clusters," "pillar content," "pillar page," "cluster articles," "editorial calendar," "content hub," "content planning," "content clusters," "topic cluster strategy," "content strategy for SEO," or "content calendar." For editorial mix, use content-marketing.
+description: Plans SEO topic clusters, pillar-spoke architecture, SERP-gap editorial briefs, and content lifecycle actions (create, refresh, merge, prune). Use for search-led roadmaps and cannibalization prevention; for multi-channel mix, use content-marketing.
 metadata:
-  version: 1.1.1
+  version: 2.0.0
 ---
 
-# SEO Content: Content Strategy
+# SEO Content Strategy
 
-Guides content strategy for SEO: topic clusters, pillar pages, cluster articles, and editorial planning. For content marketing across all channels (blog, email, social, video), see **content-marketing**. For translation workflow and multilingual content, see **translation**.
+> Read `.context/{project}.md` first if present to align with business goals, product positioning, existing URL inventory, and editorial capacity.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---|---|
+| Multi-channel editorial mix & repurposing | **content-marketing** |
+| Keyword discovery, intent & clustering | **keyword-research**, **keyword-clustering** |
+| Query-to-URL mapping & on-page optimization | **keyword-mapping**, **content-optimization** |
+| Link graph, headings & author credibility | **internal-links**, **heading-structure**, **eeat-signals** |
+| Page templates, layouts & search analytics | [Pagina](https://github.com/kostja94/pagina) (`blog-page-generator`, `article-page-generator`), [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`, `traffic-analysis`, `seo-monitoring`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- **No static benchmarks**: Never state unverified traffic lifts, citation percentages, fixed refresh intervals, or word-count guarantees as rules.
+- **No fabricated claims or personas**: Never invent author bios, synthetic credentials, fake reviews, or misleading update dates.
+- **No unauthorized live mutations**: Never publish, delete, redirect live URLs, or commit production/paid spend without explicit user approval.
 
-Identify:
-1. **Keywords**: From keyword research — see **keyword-research** for discovery and clustering
-2. **Existing content**: What already exists
-3. **Resources**: Content capacity, tools
-4. **Goals**: Traffic, conversions, authority
+## Topic cluster and pillar-spoke architecture
 
-**Product-Led SEO**: Do SEO around product/users, not around industry/search engines. See **seo-strategy** for Product-Led SEO principle, products suited for SEO, and workflow order.
+- **One intent per URL**: Assign each target query and close variants to a single canonical URL (**keyword-mapping**); cover secondary angles via subheadings and FAQs instead of near-duplicate posts.
+- **Product-led hubs**: Anchor core pillars (**seo-strategy**) to product use cases, then connect focused cluster spokes via bidirectional **internal-links** (pillar <-> spoke and related spoke <-> spoke) so priority URLs stay shallow in crawl depth.
+- **Audit before expanding**: Map existing URLs into the cluster table before commissioning new pages; spokes can ship first to build topical depth and link upward once the pillar is live.
 
-## Topic Clusters
+## Content lifecycle and cannibalization prevention
 
-Topic clusters organize content by **topic** rather than isolated keywords. A **pillar page** covers a broad core topic; **cluster articles** cover subtopics; all connect via internal links. This signals topical authority to search engines and AI systems.
+| Action | Trigger | Execution |
+|---|---|---|
+| **Create** | Uncovered search intent with clear SERP gap | Publish new spoke URL with >= 2 contextual internal links from existing cluster/pillar pages |
+| **Refresh** | Existing page losing impressions, clicks, or accuracy | Update facts, workflows, dates, and intent coverage on the same URL; preserve equity |
+| **Consolidate** | Multiple URLs splitting queries or impressions | Merge strongest sections into one canonical URL, apply `301` redirects, and repoint internal links |
+| **Prune** | Obsolete, zero-demand, or unrecoverable thin pages | Return `404`/`410` (reserve Search Console Removals for urgent temporary hiding, never canonicalization) |
 
-### Structure
+- **Spam & AI policy compliance**: Enforce editorial oversight and unique user value to avoid scaled content abuse (high-volume unoriginal pages) and site reputation abuse (unsupervised third-party commercial sections), both of which affect classic Search and AI Overviews / AI Mode grounding.
 
-```
-Pillar page (broad topic, 2,000-5,000+ words)
-    <-> internal links
-Cluster 1 (subtopic, 800-2,500 words)
-Cluster 2 (subtopic)
-...
-Cluster 6-12 (subtopics)
-    <-> cluster to cluster links
-```
+## SERP-gap editorial briefs and information gain
 
-### Pillar Page
+- **Brief specification**: Define primary query, dominant SERP format (guide, comparison, glossary, interactive utility), target funnel stage, internal link targets, and at least 3 concrete gaps missing from top-ranking pages.
+- **Information gain**: Differentiate through first-hand product workflows, original datasets, reproducible steps, verified tool/version screenshots, or structured decision criteria rather than paraphrasing top SERP results.
+- **AI search readiness**: Maintain clean crawlability, snippet eligibility, and verifiable **eeat-signals**; ignore `llms.txt` or artificial text chunking for Google Search, as Google's generative features rely on core indexing and ranking systems.
 
-| Attribute | Guideline |
-|-----------|-----------|
-| **Length** | 2,000-5,000+ words; comprehensive guide |
-| **Keyword** | Broad head term with search volume |
-| **Role** | Hub; links to all cluster articles; targets primary topic |
-| **Conversion** | Link to product/feature pages where relevant |
+## Verification and deliverable
 
-### Cluster Articles
+- **Pre-delivery checks**: Inspect Search Console query-to-URL overlap (`site:domain.com "keyword"` and Performance query filters), crawl status codes for `301`/`404`/`410` chains and orphan URLs, and verify each brief has a unique canonical target and >= 2 planned inlinks.
+- **Deliverable table**: Output a prioritized roadmap (`Topic/Query | Intent | Lifecycle Action | Target URL | Pillar | SERP Gap / Information Gain | Inlinks | Status`).
+- **Evidence separation**: Label all findings clearly as **observed** (from crawl, analytics, or live SERP checks), **inferred** (derived from cluster patterns), **proposed** (recommended briefs or redirects), or **unverified** (assumptions lacking live Search Console or crawl data).
 
-| Attribute | Guideline |
-|-----------|-----------|
-| **Count** | 6-12 articles per pillar (minimum 6 for authority) |
-| **Length** | 800-2,500 words each; focused on one subtopic |
-| **Keyword** | Long-tail, specific intent per article |
-| **Links** | Each cluster links to pillar; pillar links back; related clusters link to each other |
+## Primary references
 
-### Internal Linking Model
-
-| Link type | Purpose |
-|-----------|---------|
-| **Pillar to Cluster** | Hub distributes authority; users discover subtopics |
-| **Cluster to Pillar** | Signals relationship; passes equity to hub |
-| **Cluster to Cluster** | Related subtopics; strengthens topical coverage |
-
-### Structure and Content Equally Important
-
-**Framework and body quality both matter**: TOC, chapter logic, and content depth are all essential for SEO and UX. Weak structure undermines strong writing; weak writing undermines strong structure. Plan both from the start.
-
-### Why Topic Clusters Work
-
-- **Topical authority**: Rank for multiple variations; comprehensive coverage signals expertise
-- **Avoid cannibalization**: One page per topic/keyword; no competing pages
-- **Better internal linking**: Clear logic; crawlers understand structure
-- **AI citations**: Clustered content gets ~42% more AI citations than standalone
-- **Traffic**: ~30% more organic traffic; rankings hold ~2.5x longer
-
-### Implementation Steps
-
-1. **Choose 3-7 core topics** -> business relevance, search demand, competitive opportunity
-2. **Map subtopics** -> People Also Ask, competitor analysis, keyword tools
-3. **Content audit** -> Identify existing pages that can become pillar or cluster; find gaps
-4. **Build clusters first** (optional) -> Cluster pages often rank first; add pillar after
-5. **Create pillar** -> Comprehensive guide; link to all clusters
-6. **Establish links** -> Pillar <-> cluster; cluster <-> cluster
-7. **Update quarterly** -> Maintain freshness and authority
-
-### Example
-
-- **Pillar**: "SEO Guide" (targets "SEO")
-- **Clusters**: "Technical SEO," "On-Page SEO," "Link Building," "Content SEO," "Local SEO," "E-E-A-T"
-
-## Content Types
-
-| Type | Use | SEO Fit |
-|------|-----|---------|
-| **How-to guides** | Informational intent; high share potential | High -> matches search intent |
-| **Comparisons** | Commercial intent; "X vs Y" | High |
-| **List posts** | "Top 10," "Best X" | High |
-| **Glossaries** | Definition queries; internal link hub | High |
-| **Tools/calculators** | Linkable assets; engagement | High |
-| **Case studies** | Proof; conversion support | Medium -> supports conversion |
-| **Funding / PR** | Funding rounds, acquisitions | Low -> brand/PR, not search-driven |
-| **Product updates** | Feature launches, release notes | Low -> internal audience |
-| **News / Trending** | Industry news, hot topics | Medium -> quick spikes, short shelf life |
-
-### Evergreen vs Timely Content Mix
-
-- **Evergreen** (70-75%): Pillar guides, how-tos, comparisons, glossaries. Drives long-term traffic, backlinks, authority. Refresh every 6-12 months.
-- **Timely** (25-30%): Seasonal, trending, news. Generates quick traffic, shows topical relevance. Link timely pieces into evergreen pillars.
-- **Balance**: Too much evergreen = blog feels stale; too much timely = irregular traffic, constant content churn.
-
-## Editorial Calendar
-
-- Map keywords to content pieces
-- Prioritize by opportunity (volume -> intent -> feasibility)
-- Schedule by capacity
-- Include update schedule for existing content
-
-## Output Format
-
-- **Topic cluster** map (pillar + 6-12 clusters)
-- **Content calendar** (topics, keywords, deadlines)
-- **Internal linking** plan
-- **Update plan** for existing content
+- [Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Spam Policies for Google Web Search](https://developers.google.com/search/docs/essentials/spam-policies)
+- [AI Features and Your Website (AI Overviews & AI Mode)](https://developers.google.com/search/docs/appearance/ai-features)
+- [Consolidate Duplicate URLs & Canonicalization](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 
 ## Related Skills
 
-- **content-marketing**: Content types, formats, channels, repurposing; SEO content is one channel
-- **translation**: Multilingual content; translation workflow, glossary; avoid thin translations
-- **seo-strategy**: SEO workflow order, Product-Led SEO, audit approach; use when planning SEO from scratch
-- **website-structure**: Plan which pages to build; structure informs content clusters and pillar placement
-- **keyword-research**: Keywords drive content plan
-- **programmatic-seo**: Programmatic SEO for scaling pages with template + data; complements topic clusters
-- **content-optimization**: Word count, H2 keywords, keyword density, multimedia, lists -> on-page content optimization
-- **internal-links**: Clusters need internal linking
-- **link-building**: Content strategy creates linkable assets
-- **heading-structure**: Content structure uses headings
+- **content-marketing**: Multi-channel editorial mix, distribution formats, and repurposing beyond search
+- **seo-strategy**: Product-led SEO alignment and overall search execution order
+- **keyword-research**: Seed discovery, intent classification, and opportunity scoring
+- **keyword-mapping**: One-to-one query-to-URL assignment to prevent cannibalization
+- **internal-links**: Hub-and-spoke link placement, anchor text, and orphan-page resolution
+- **content-optimization**: Page-level structure, media, and entity coverage during drafting or refresh

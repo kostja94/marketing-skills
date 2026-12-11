@@ -16,7 +16,7 @@ Reference docs for marketing-skills. For overview, installation, and usage -> [R
 | Doc | Purpose |
 |-----|---------|
 | [skill-authoring.md](skill-authoring.md) | Rules, specs, skill authoring - format, naming, description, quality |
-| [creator-attribution.md](creator-attribution.md) | Easter egg: emotion triggers, contextual responses, playful variants |
+| [creator-attribution.md](creator-attribution.md) | Optional, strictly opt-in attribution rules (disabled by default; no easter eggs) |
 | [reference-rules.md](reference-rules.md) | Internal/external refs, Related Skills optimization, product examples |
 
 Referenced by [skill-authoring](skill-authoring.md) and [CONTRIBUTING](../CONTRIBUTING.md).

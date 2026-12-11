@@ -11,8 +11,6 @@ Guides initial domain choice for a single site: Brand vs Partial Match vs Exact 
 
 **When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
 
-**Reference**: [Alignify: Domain SEO – How to Choose SEO-Friendly Domains](https://alignify.co/zh/seo/domain) — detailed guide, AI brand naming, TLD recommendations, rebrand cases.
-
 ## Initial Assessment
 
 **Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
@@ -45,7 +43,7 @@ Identify:
 | **.ai** | AI products | ccTLD (Anguilla); auto-hyperlinks in Excel/Sheets/Feishu → natural backlinks; signals AI |
 | **.io** | Tech, SaaS | Popular; geopolitical risk (Chagos Islands) |
 | **.co, .app, .pro** | Alternatives | If .com taken |
-| **.new** | Instant-create tools | For bolt.new, claude.new style; see Alignify .new guide |
+| **.new** | Instant-create tools | For shortcut creation flows (e.g. `docs.new`) |
 
 **AI products**: Prefer **.ai**, **.com**, or **.io**. Avoid niche TLDs (.im, .xyz, .inc, .art, .dev)—higher risk of resolution issues (e.g., Notion .so outage).
 

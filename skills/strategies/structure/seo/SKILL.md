@@ -22,7 +22,7 @@ Guides SEO strategy: workflow order, prioritization, Product-Led SEO, and when t
 
 **SEO = Google optimization**: Google holds ~91% global search share; B2B buyers use search as research starting point. Optimize for Google first; see **localization-strategy** for non-Google markets.
 
-**Reference**: [Alignify – SEO Core Value and Challenges in AI Search Era](https://alignify.co/zh/insights/reasons-you-need-seo)
+**Reference**: [Google Search Essentials](https://developers.google.com/search/docs/essentials)
 
 ## When to Invest in SEO
 

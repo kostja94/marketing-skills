@@ -64,7 +64,7 @@ Standardization for internal (skill-to-skill) and external (standalone sites) re
 |-------------|-----------------|
 | [Google URL guidelines](https://developers.google.com/search/docs/crawling-indexing/url-structure) | [click here](url) |
 | [Schema Markup Validator](https://validator.schema.org/) | [validator.schema.org](url) |
-| [Alignify directory guide](https://alignify.co/zh/insights/directory-submission-sites) | [Alignify](url) (too vague) |
+| [MDN Viewport meta](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag) | [MDN](url) (too vague) |
 
 ### 2.3 References Section
 
@@ -92,8 +92,8 @@ Place external references in a **References** or **References / Citations** bloc
 - [Rich Results Test](https://search.google.com/test/rich-results)
 - [Schema Markup Validator](https://validator.schema.org/)
 
-**Third-party guides (optional):**
-- [Alignify URL optimization](https://alignify.co/zh/seo/url-optimization) — URL best practices
+**Technical docs (optional):**
+- [MDN HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) — HTTP status code reference
 ```
 
 ### 2.4 External Reference Categories
@@ -102,7 +102,7 @@ Place external references in a **References** or **References / Citations** bloc
 |----------|----------|-----------------|
 | **Official / spec** | Google docs, Bing, Schema.org, sitemaps.org | Required for technical accuracy |
 | **Validation tools** | Rich Results Test, Schema Markup Validator, current platform preview/debug tools | When skill involves validation; do not list retired tools as release gates |
-| **Third-party guides** | Alignify, industry blogs | Optional; one authoritative source per topic |
+| **Third-party guides** | Industry standards, established engineering blogs | Optional; one authoritative source per topic |
 | **Platform docs** | Grokipedia, Product Hunt | When skill targets that platform |
 
 ### 2.5 Source Authority
@@ -151,19 +151,13 @@ Recommended order for skill body:
 
 ---
 
-## 4. Alignify References
+## 4. First-Party Maintainer References
 
-Alignify is referenced in several skills. Standardize as:
+`alignify.co` is maintained by the repository author (first-party, not an independent third-party authority).
 
-| Topic | URL | Link text |
-|-------|-----|-----------|
-| Directory submission | alignify.co/zh/insights/directory-submission-sites | Alignify directory guide |
-| URL optimization | alignify.co/zh/seo/url-optimization | Alignify URL optimization |
-| Blog placement | alignify.co/zh/seo/create-blog | Alignify subdomain vs subdirectory guide |
-| AI logo design | alignify.co/insights/ai-logo-design | Alignify AI Logo Guide |
-
-- Use full URL with `https://`
-- Prefer descriptive link text over "Alignify" alone
+- **Keep human-facing maintainer links in `README.md`**: Do not embed `/zh/` or promotional maintainer URLs inside English `SKILL.md` files.
+- **Prefer public authoritative specifications**: Inside `SKILL.md` files, cite Google Search Central, Schema.org, sitemaps.org, MDN, platform documentation, or official regulator rules rather than maintainer blog posts.
+- **Mandatory disclosure if ever retained**: If a first-party maintainer guide is explicitly required for a documented methodology, it must match the skill's language (English) and include an explicit disclosure such as `*(first-party maintainer guide)*`.
 
 ---
 
@@ -286,5 +280,5 @@ Skills are educational; product mentions are illustrative, not endorsements. Inc
 3. **Source authority**: Remove non-authoritative sources; rephrase to keep insight without citation when needed — see §2.5
 4. **Product examples**: Add disclosure when 3+; trim to ≤5 per category; prefer generic terms — see §6
 5. **References block**: Move scattered links into a References section where appropriate
-6. **Alignify**: Use standardized link text per §4
+6. **First-party maintainer links**: Remove non-English (`/zh/`) or promotional maintainer URLs from English skills; keep authoritative public docs and disclose any retained first-party guide per §4
 7. **Related Skills**: Apply count limits; remove consumer references per §7

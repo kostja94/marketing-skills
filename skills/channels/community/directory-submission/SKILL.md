@@ -362,7 +362,6 @@ Before submitting to any directory:
 ## Related Resources
 
 - **Contextus** (`{project}.md`): Read relevant modules when present; without it, use supplied project facts and ask for missing information.
-- **Alignify directory guide**: [alignify.co/zh/insights/directory-submission-sites](https://alignify.co/zh/insights/directory-submission-sites) --Cold-start strategy, preparation checklist, review platforms, vertical directories, bulk submission.
 
 ## Related Skills
 

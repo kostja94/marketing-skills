@@ -87,7 +87,7 @@ When creating or auditing a slug:
 - **Primary keyword** included
 - **Alternatives** if multiple valid options
 
-- **Reference**: [Alignify URL optimization](https://alignify.co/zh/seo/url-optimization)
+- **Reference**: [Google URL structure guidelines](https://developers.google.com/search/docs/crawling-indexing/url-structure)
 
 ## Related Skills
 

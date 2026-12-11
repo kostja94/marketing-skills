@@ -7,7 +7,7 @@ metadata:
 
 # Strategies: Indie Hacker
 
-Guides marketing and growth strategy for **indie hackers** (bootstrapped founders, solo developers)—autonomous, small-team or solo, no external funding. Covers mindset, first users, Build in Public, growth channels, and when to use which skills. For cold start execution (launch timeline, Product Hunt, directory submission), see **cold-start-strategy**. For forum tactics (Indie Hackers, HN, Reddit post structure), see **community-forum**. Full guide (cases, resources) → [Alignify – Indie Hacker Complete Guide](https://alignify.co/zh/insights/indie-hackers).
+Guides marketing and growth strategy for **indie hackers** (bootstrapped founders, solo developers)—autonomous, small-team or solo, no external funding. Covers mindset, first users, Build in Public, growth channels, and when to use which skills. For cold start execution (launch timeline, Product Hunt, directory submission), see **cold-start-strategy**. For forum tactics (Indie Hackers, HN, Reddit post structure), see **community-forum**.
 
 **When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
 

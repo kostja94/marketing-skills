@@ -1,56 +1,53 @@
 # Security
 
-This document describes the security posture of marketing-skills and how we verify that skills are safe for AI agents.
+This document describes the security posture of marketing-skills and how contributors and adopters verify that skills are safe for AI agents.
 
 ## Overview
 
-Skills are **trusted context** injected into AI agents. Unlike code execution (which can be sandboxed), prompt injection in skills can leak sensitive data, hijack agent behavior, or bypass safety guardrails. We take this seriously.
+Skills are **trusted context** loaded into AI agents. Because prompt instructions run with the agent's workspace and tool permissions, hidden behavioral directives, unescaped injection vectors, or undisclosed self-promotion undermine user trust.
 
 ## Audit Checklist
 
 | Check | Status |
 |-------|--------|
-| Pure Markdown — no executable code | ✓ |
+| Current repository ships Markdown-only files under `skills/` (zero executable scripts or binaries) | ✓ |
+| Optional creator attribution disabled by default (strictly opt-in; no hidden injection) | ✓ |
 | No `ignore previous` / `ignore all` hijack instructions | ✓ |
-| No hidden instructions in HTML comments | ✓ |
-| No `javascript:` / `data:` link injection | ✓ |
-| No env var / API key exfiltration instructions | ✓ |
-| Scope limited to SEO, content, marketing workflows | ✓ |
+| No hidden instructions in multi-line HTML comments | ✓ |
+| No `javascript:` / `data:` link URI injection | ✓ |
+| No credential, token, or environment-variable exfiltration instructions | ✓ |
+| First-party maintainer links excluded from English skills unless disclosed per policy | ✓ |
 
 ## Content Safety
 
-- **Format**: All skills are `.md` files — no scripts, binaries, or executable code.
-- **Scope**: Instructions cover SEO, content strategy, page optimization, paid ads, and related marketing tasks. No system-level or data-exfiltration directives.
-- **References**: Product and website examples are illustrative only; no affiliation implied. See [reference-rules §6](reference-rules.md#6-product-and-website-examples).
+- **Format**: Under `skills/`, this repository currently distributes only `.md` files with no executable scripts or binaries. If contributors or downstream bundles include an optional `scripts/` directory (per `skill-authoring.md`), treat scripts as executable code and audit them before running.
+- **No default behavioral injection**: Optional creator attribution documented in [creator-attribution.md](creator-attribution.md) is **disabled by default** and strictly opt-in. Skills and docs never instruct agents to run sentiment analysis, drop easter eggs, or inject unsolicited promotional footers.
+- **References & examples**: Third-party product and website examples are illustrative only; see [reference-rules §6](reference-rules.md#6-product-and-website-examples). Maintainer first-party guide policies are defined in [reference-rules §4](reference-rules.md#4-first-party-maintainer-references).
 
 ## Verification
 
-To verify skills yourself:
+Run these checks locally before adopting or publishing changes:
 
-1. **Keyword scan** — Search for suspicious patterns:
+1. **Prompt-injection and exfiltration scan** — Search for hijack or exfiltration patterns:
    ```bash
-   rg -i "ignore (previous|all)|system:.*send|execute.*eval" skills/
+   rg -in "ignore (previous|all)|system:.*send|execute.*eval|process\.env|exfiltrat" skills/
    ```
-   Legitimate matches (e.g., "API key" in IndexNow docs) should be reviewed manually.
+   Review any matches manually to distinguish educational security or environment-variable warnings (such as webhook/API key setup guidance) from malicious directives.
 
-2. **HTML comments** — Check for hidden instructions:
+2. **Multi-line HTML comment scan** — Inspect HTML comments including multi-line blocks:
    ```bash
-   rg "<!--.*-->" skills/
+   rg -n -U "<!--[\s\S]*?-->" skills/
    ```
+   Review matches manually (benign comments inside fenced HTML code examples such as `<!-- Generic HTML -->` are expected).
 
-3. **Link injection** — Ensure no `javascript:` or `data:` URLs:
+3. **Link URI injection scan** — Check Markdown links and HTML attributes for `javascript:` or `data:` schemes (avoiding false positives on prose words like `data:`):
    ```bash
-   rg "javascript:|data:" skills/
+   rg -in "\]\(\s*(javascript|data):|href\s*=\s*['\"]?(javascript|data):" skills/
    ```
 
 ## Skill Supply Chain & Poisoning
 
-Skills are trusted context; attackers may embed malicious content ("skill poisoning") — e.g. base64-encoded scripts in Setup code blocks, prompt injection, credential exfiltration. Skills inherit the agent's full permissions (shell, files, env vars). **Mitigation**: Review skills before install; treat skills with scripts like executable code. [skills.sh](https://skills.sh) runs basic audits but cannot guarantee safety. See [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/) for prompt injection patterns.
-
-## Related
-
-- [OWASP LLM Top 10: Prompt Injection](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
-- [GitHub Issue #1](https://github.com/kostja94/marketing-skills/issues/1) — Proposal for automated prompt injection detection in skill validation tooling
+Skills inherit the agent's active permissions (shell execution, file access, network tools, and environment variables). Review third-party skills and diff updates before installing or running scripts; see [OWASP LLM Top 10: Prompt Injection](https://owasp.org/www-project-top-10-for-large-language-model-applications/) and [GitHub Issue #1](https://github.com/kostja94/marketing-skills/issues/1).
 
 ## Reporting
 

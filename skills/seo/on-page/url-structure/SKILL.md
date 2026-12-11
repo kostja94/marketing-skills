@@ -98,7 +98,7 @@ Use parameters only when they represent a real function. Route duplicate-page de
 - **Slug** conventions
 - **Hierarchy** for key content types
 - **Redirect** plan if changing URLs
-- **References**: [Alignify URL optimization](https://alignify.co/zh/seo/url-optimization); [Google URL guidelines](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+- **References**: [Google URL guidelines](https://developers.google.com/search/docs/crawling-indexing/url-structure)
 
 ## Related Skills
 

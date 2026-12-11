@@ -102,7 +102,7 @@ See **homepage-generator** for common modules (Headline, Subheadline, CTA, Benef
 
 ## References
 
-- [Website structure SEO guide](https://alignify.co/zh/seo/website-structure) — Alignify: structure importance, page priority, generic template, planning workflow, growth mapping, homepage modules
+- [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) — site organization, hierarchy, and URL structure fundamentals
 - **skills-reference §2** (docs/skills-reference.md#2-page-taxonomy) — Full page types, website-type matrix, core vs extended; use for page selection
 
 ## Related Skills

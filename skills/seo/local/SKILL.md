@@ -1,73 +1,61 @@
 ---
 name: local-seo
-description: When the user wants to optimize for local search, set up Google Business Profile, or build local citations. Also use when the user mentions "local SEO," "Google Business Profile," "Google Maps," "NAP," "citations," "local search," "local business," or "service area." For location pages, use programmatic-seo.
+description: Audits and optimizes local search visibility, Google Business Profile compliance, NAP consistency, reviews, and citations. For LocalBusiness JSON-LD use schema-markup; for location pages use programmatic-seo; for SaaS directories use directory-submission.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# SEO: Local
+# Local SEO
 
-Guides local SEO: Google Business Profile, NAP consistency, and citation building. Businesses with accurate NAP across 40+ authoritative sites see ~19% higher visibility in Google Maps. Use this skill when optimizing for local search, setting up GBP, or auditing citations.
+> Read `.context/{project}.md` first if present to align with business model (storefront vs. service-area), locations, service categories, and official NAP records.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+| --- | --- |
+| Google Business Profile hygiene, NAP parity, reviews, local citations | **local-seo** |
+| `LocalBusiness` JSON-LD implementation and validation | **schema-markup** |
+| Organization identity, `sameAs`, and brand Knowledge Panel alignment | **entity-seo** |
+| Multi-city or multi-location landing page architecture and QA | **programmatic-seo** |
+| Software/SaaS launch and tool directory submissions | **directory-submission** |
+| Multi-language / multi-region SEO coordination | **localization-strategy** |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Never stuff keywords or cities into the Google Business Profile name (high risk of profile suspension), never register P.O. boxes or unstaffed virtual offices as physical storefronts, never solicit fake or incentivized reviews, and never edit live profiles without explicit approval.
 
-Identify:
-1. **Business type**: Storefront vs service-area
-2. **Location**: Single or multiple
-3. **Current listings**: Existing GBP, directories
+## Inputs and local ranking pillars
 
-## NAP Consistency
+Confirm business setup—**Storefront** (customers visit in person), **Service-Area Business (SAB)** (staff travel to customers; hide street address and specify service areas), or **Hybrid**—plus single-location vs. multi-location scope.
 
-**NAP** = Name, Address, Phone. Critical for local rankings.
+Google Maps and Local Pack rank profiles around three official pillars:
+- **Relevance**: Complete profile categories, services, website landing-page copy, and local attributes matching search intent.
+- **Distance**: Verified physical location or defined service area relative to the query's location.
+- **Prominence**: Real-world brand recognition, authentic review volume/frequency/sentiment, local authoritative backlinks, and consistent citations.
 
-| Rule | Guideline |
-|------|-----------|
-| **Exact match** | "Street" vs "St." or "LLC" inconsistency = Google may treat as different entities |
-| **Fix first** | Audit and fix inconsistencies before adding new citations |
-| **Tools** | BrightLocal, Whitespark, Moz Local for audit |
+## Google Business Profile hygiene, NAP, and reviews
 
-## Google Business Profile
+- **GBP compliance**: Use the exact real-world legal or DBA business name, choose the most specific primary category plus truthful secondary categories, keep standard and holiday hours, photos, services, and website UTM links current, and complete official verification.
+- **NAP & on-site parity**: Keep Name, Address, and Phone formatting identical across the website footer/contact/location pages, **`LocalBusiness`** JSON-LD (**schema-markup**), and external listings (e.g., avoid conflicting `Street` vs. `St.` variations where avoidable).
+- **Reviews governance**: Request authentic reviews steadily without review gating or compensation, and respond promptly and professionally to both positive and negative feedback.
 
-| Element | Guideline |
-|---------|-----------|
-| **Address** | Physical address; no P.O. boxes |
-| **Description** | 750 chars; primary keywords in first 100 |
-| **Hours** | Accurate; seasonal availability |
-| **Category** | Primary category matches business type |
-| **Service-area** | Hide address if no storefront; define service areas |
+## Citation audit and prioritized directories
 
-## Citation Building
+Audit and correct inaccurate, outdated, or duplicate listings **before** adding new directories. Prioritize authoritative local ecosystems first—**Google Business Profile**, **Apple Business Connect** (Apple Maps), **Bing Places**, core consumer/social directories (Yelp, Facebook, Nextdoor where relevant), and trusted vertical/regional directories—rather than low-quality bulk directory spam.
 
-**Targeted precision** over submitting to every directory.
+## Verification and deliverable
 
-**Priority order**:
-1. Google Business Profile
-2. Apple Maps
-3. Yelp, Bing Places, Facebook
-4. Better Business Bureau, Foursquare, Nextdoor
-5. Niche directories (Healthgrades, Angi, etc.)
+Inspect GBP verification/suspension status, on-site NAP vs. `LocalBusiness` JSON-LD parity, and top citation accuracy. Deliver findings separated into **observed** profile/NAP defects, **inferred** local-pack ranking gaps, **proposed** prioritized fixes, and **unverified** third-party or multi-location records.
 
-## Citation Audit
+## Primary references
 
-- Incorrect or outdated data
-- Duplicate entries
-- Missing listings on key directories
-
-Fix before adding; compounding errors harm rankings.
-
-## Output Format
-
-- **NAP** (exact format for consistency)
-- **GBP** optimization checklist
-- **Citation** priority list
-- **Audit** findings (if applicable)
+- Google Business Profile Help — Tips to improve your local ranking on Google: https://support.google.com/business/answer/7091
+- Google Business Profile Help — Guidelines for representing your business on Google: https://support.google.com/business/answer/3038177
+- Google Search Central — LocalBusiness structured data: https://developers.google.com/search/docs/appearance/structured-data/local-business
+- Apple Business Connect: https://businessconnect.apple.com/
 
 ## Related Skills
 
-- **generative-engine-optimization**: GEO for AI search; local + AI overlap
-- **localization-strategy**: Multilingual; local + i18n
-- **directory-submission**: Directory listings; different from local citations
+- **schema-markup** — `LocalBusiness` JSON-LD markup and validation
+- **entity-seo** — brand entity consistency and external corroboration
+- **programmatic-seo** — scaled location/city landing page templates
+- **directory-submission** — SaaS and software launch directories
+- **localization-strategy** — multilingual regional alignment

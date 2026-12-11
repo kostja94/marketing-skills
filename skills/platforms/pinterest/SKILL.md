@@ -1,64 +1,71 @@
 ---
 name: pinterest-posts
-description: When the user wants to create Pinterest Pins, optimize Pin descriptions, or grow Pinterest presence. Also use when the user mentions "Pinterest," "Pin," "Pinterest SEO," "Pinterest description," "Pinterest board," or "Pinterest marketing." For asset specs, use visual-content.
+description: Creates and optimizes organic Pinterest Pins, board taxonomy, Rich Pin metadata readiness, and seasonal schedules for visual search. Use when planning Pins, Pin copy, or board SEO; for asset specs or paid ads, use visual-content or display-ads.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Platforms: Pinterest
+# Pinterest Posts
 
-Guides Pinterest Pin creation and optimization. Pinterest users search differently than Google; long-tail keywords like "easy fall dinner recipes" perform better than broad terms. Use this skill when creating Pins, optimizing boards, or planning Pinterest content.
+> Read `.context/{project}.md` first if present to align with brand voice, target audience, product catalog, and claimed domain metadata.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner | Notes |
+|---|---|---|
+| Organic Pin copy, keywords, board taxonomy | **pinterest-posts** | Titles, descriptions, alt text, board/section mapping, seasonal timing |
+| Visual asset design and cross-channel specs | **visual-content** | Multi-platform sizing, layout templates, asset production |
+| HTML `og:` and structured data for Rich Pins | **open-graph**, **schema-markup** | Page-level Product, Recipe, and Article metadata tags |
+| Paid Promoted Pins and shopping campaigns | **display-ads** | Ad spend, bidding, targeting, and campaign budgets |
+| OG link-preview images (`1200x630`) | [Social Cards Skills](https://github.com/kostja94/social-cards-skills) (`og-image-generator`) | Standard link cards (separate from `2:3` vertical Pin creatives) |
+| Pin traffic attribution and analytics | [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`) | Referral measurement and conversion tracking |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- Never invent conversion lifts, CTR percentages, CPC figures, or unverified third-party benchmarks as guarantees.
+- Never fabricate customer reviews, testimonials, product claims, or misleading synthetic product visuals.
+- Never publish live Pins, modify boards via API, or alter paid campaign budgets without explicit user approval.
 
-Identify:
-1. **Content type**: Product, recipe, tutorial, inspiration
-2. **Board**: Where Pin will be saved first (shapes Pinterest's understanding)
-3. **Goal**: Traffic, sales, email signups
+## Visual search, Pin copy, and board taxonomy
 
-## Pin Title
+Pinterest operates as a visual search engine where long-tail queries, image semantics, and board context drive distribution:
+- **Pin title**: Up to 100 characters; front-load the primary search phrase in the first 40 characters so mobile grid feeds do not truncate the core topic.
+- **Pin description**: Write natural, descriptive copy (up to 500-800 characters depending on surface) combining the primary long-tail keyword, 2-3 related terms, and a clear action prompt; avoid hashtag stuffing.
+- **Alt text**: Provide concise descriptive alt text aligned with both the visible image subject and target search intent.
+- **Board taxonomy**: Map each Pin to tightly themed, keyword-named boards and board sections (`/boards/{board_id}/sections`). The first board where a Pin is saved establishes strong topical context; avoid catch-all boards.
 
-| Rule | Guideline |
-|------|-----------|
-| **Length** | Up to 100 chars; first 40 visible in feeds |
-| **Keyword** | Primary keyword in first 40 chars |
-| **Business name** | In first sentence → 54% higher email signup conversion |
+## Creative formats, Rich Pins, and seasonal cadence
 
-## Pin Description
+- **Formats and safe zones**: Default to vertical `2:3` (`1000x1500` px, JPEG or PNG) for standard image Pins; overly tall ratios risk feed cropping. For Video and multi-page Pin formats (which absorbed legacy Idea Pins), use `9:16` (`1080x1920` px) or `2:3` MP4/MOV/M4V and keep titles, logos, and CTAs clear of top/bottom UI overlays.
+- **Fresh Pin discipline**: Prioritize new creative + URL combinations and steady publishing cadences over bulk-repinning identical URLs/images, which can trigger spam filtering.
+- **Rich Pins**: Product, Recipe, and Article Rich Pins sync automatically from a claimed domain via **open-graph** and **schema-markup** `<head>` tags. The legacy manual Rich Pin Validator workflow is deprecated; for dynamic e-commerce inventory feeds, pair domain markup with Catalogs API feeds (`/v5/catalogs`).
+- **Seasonal lead times**: Users plan events and purchases 30-90 days ahead. Publish seasonal Pins ahead of peak demand and validate timing windows with Pinterest Trends and Pinterest Predicts rather than fixed rules of thumb.
 
-| Rule | Guideline |
-|------|-----------|
-| **Length** | 220–232 chars optimal |
-| **Keywords** | Main + 2–3 related; natural placement |
-| **CTA** | Clear, actionable → 70% signup boost, 6% sales lift |
-| **Price** | When relevant → 28% sales increase |
+## API v5 automation and 2025-2026 compliance
 
-## Board SEO
+- **Pinterest API v5**: Organic publishing uses `POST /v5/pins` and `/v5/boards` with OAuth 2.0 scopes (`pins:read`, `pins:write`, `boards:read`, `boards:write`). New apps start in Trial Access (sandboxed visibility) until approved for Standard Access, and newer apps face stricter pinner data access scoping (`PINNER_DATA_ACCESS_DENIED` on unauthorized third-party pinner endpoints). Separate ad-only creatives onto protected ad-only boards.
+- **AI-modified disclosures**: Pinterest detects generative/edited media via C2PA/IPTC metadata and classifiers, applying an `AI modified` label. Disclose synthetic media accurately via the native toggle, and never use photorealistic AI edits to misrepresent real product performance or appearance.
+- **Paid partnerships and affiliates**: Sponsored or gifted Pins must use Pinterest's native Paid Partnership approval tag plus clear upfront commercial disclosure (`#ad` or equivalent) meeting FTC and EEA rules. Affiliate links must follow platform moderation and direct-destination rules.
 
-- **Board name** and description are ranking factors
-- **First save** board shapes Pinterest's content understanding
-- Use keywords in board title and description
+## Verification and deliverable
 
-## 2025 Algorithm Notes
+Before finalizing a Pin plan or API payload:
+1. Check title length (`<= 100` chars, primary keyword within first 40 chars), description readability, alt text, and target board/section specificity.
+2. Confirm creative aspect ratio (`2:3` image or `9:16`/`2:3` video), safe-zone clearance, and whether Rich Pin markup (`og:` / JSON-LD) exists on the destination URL.
+3. Verify disclosure flags (Paid Partnership tag, affiliate disclosure, AI-modified declaration) before any live publish.
 
-- **Fresh content**: New URL + new image + new board = max distribution
-- **Alt text**: Pins with alt text earn ~25% more impressions, 123% more clicks
-- **Consistency**: Keyword-optimized content to relevant boards
+Present outputs clearly separated into: **observed** (existing site metadata, creative specs, or account/board structure inspected), **inferred** (search intent and board-fit conclusions), **proposed** (Pin titles, descriptions, alt text, board mapping, and seasonal schedule), and **unverified** (untested Trend search volumes, uninspected landing-page markup, or pending API/access approvals).
 
-## Output Format
+## Primary references
 
-- **Title** (under 100 chars)
-- **Description** (220–232 chars)
-- **Board** recommendation
-- **Alt text** suggestion
+- [Pinterest Business Hub](https://business.pinterest.com/)
+- [Pinterest API v5 Documentation](https://developers.pinterest.com/docs/api/v5/)
+- [Pinterest Help Center](https://help.pinterest.com/)
+- [Pinterest Predicts](https://www.pinterestpredicts.com/)
 
 ## Related Skills
 
-- **content-marketing**: Pinterest as channel
-- **display-ads**: Pinterest Ads (if paid)
-- **visual-content**: Cross-channel visual planning; Pinterest Pin specs in context
-- **url-slug-generator**: URL for landing page
+- **visual-content**: Cross-channel creative sizing and visual asset production
+- **open-graph**: Website `og:` metadata tags required for Rich Pin syncing
+- **schema-markup**: Structured JSON-LD Product, Recipe, and Article data for Rich Pins
+- **keyword-research**: Search demand discovery to feed Pin titles and board taxonomy
+- **display-ads**: Promoted Pins, shopping ads, and paid campaign management
+- [Social Cards Skills](https://github.com/kostja94/social-cards-skills) (`og-image-generator`): `1200x630` link-preview card generation

@@ -1,54 +1,73 @@
 ---
 name: medium-posts
-description: When the user wants to write, publish, republish, or optimize posts on Medium.com (canonical tags, distribution, Medium SEO). Also use when the user mentions "Medium," "Medium article," "Medium story," "Medium publishing," "canonical Medium," or "publish on Medium." Not for general parasite SEO when Medium is not the target platform—use parasite-seo. For AI search visibility strategy, use generative-engine-optimization.
+description: Guides writing, syndicating, and distributing posts on Medium, covering canonical links, publications, topics, and Boost criteria. Use for Medium stories, cross-posting, or AI disclosure. For non-Medium third-party authority plays, use parasite-seo.
 metadata:
-  version: 1.1.0
+  version: 2.0.0
 ---
 
 # Platforms: Medium
 
-Guides Medium publishing for parasite SEO and content distribution. Medium's domain authority helps content rank faster than on new sites; articles can reach page 1 within days. Use this skill when planning Medium content or republishing from your site.
+> Read `.context/{project}.md` first if present to align with brand voice, owned blog URLs, target topics, and publication partnerships.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+| --- | --- |
+| Medium publications, topics, Boost criteria, canonical import | `medium-posts` (this skill) |
+| Non-Medium third-party domain authority & multi-platform syndication | **parasite-seo** |
+| Owned-domain `rel="canonical"` architecture & duplicate consolidation | **canonical-tag** |
+| Long-form editorial drafting & content structure | **article-content** |
+| Owned article page templates prior to syndication | [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`) |
+| AI search citation & generative visibility strategy | **generative-engine-optimization** |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Negative boundaries:
+- Never cite static traffic lifts, ranking timelines, Boost acceptance rates, or Partner Program payout benchmarks as guarantees.
+- Never fabricate author credentials, first-hand experiences, product reviews, or reader testimonials.
+- Never publish live stories, overwrite canonical URLs on published posts, or toggle monetization/paywall settings without explicit approval.
 
-Identify:
-1. **Content**: Original or republish
-2. **Canonical**: If republish, set canonical to original URL
-3. **Goal**: Traffic, backlinks, AI citations
+## Canonical Syndication and Anti-Cannibalization
 
-## Why Medium for Parasite SEO
+- **Publish on the owned site first:** Let search engines crawl and index the canonical article on your primary domain before cross-posting to Medium so the owned URL retains search equity and avoids SEO self-competition.
+- **Official import workflow:** Use `Stories > Import a story` to ingest the owned URL; Medium automatically extracts text, backdates the publish timestamp, and injects `<link rel="canonical">` pointing to the origin URL.
+- **Manual fallback:** If pasting a draft manually, open `More settings > Advanced Settings`, enable *This story was originally published elsewhere*, paste the clean origin URL (no UTM parameters), and click *Save canonical link*.
+- **Boundary vs parasite-seo:** Use canonicalized `medium-posts` syndication when protecting owned-domain rankings; reserve **parasite-seo** for intentional net-new, non-canonicalized plays targeting third-party SERPs.
 
-| Benefit | Detail |
-|---------|--------|
-| **Fast rankings** | Page 1 within days vs months on own domain |
-| **Authority** | Leverages Medium's domain authority |
-| **AI-friendly** | Frequently cited in AI search results |
-| **Backlinks** | Traffic-generating articles attract links |
+## Distribution Tiers, Publications, and Boost Eligibility
 
-## Canonical Links
+- **Three distribution tiers:** *Network* (followers and publication subscribers), *General* (topic-matched feeds across up to 5 assigned topics), and *Boost* (human-curated placement across Medium's homepage, app, and email digests).
+- **Publication workflow:** Submit drafts to active niche publications whose editors participate in Boost nomination. Editors nominate eligible pieces, while Medium's internal curation team makes the final Boost decision; no publication auto-boosts.
+- **Quality & disqualifiers:** Curators prioritize original insight, credible first-hand experience, editorial polish, and reader enrichment. Clickbait headlines, affiliate-heavy promo posts, and Medium-meta earnings content are capped at Network distribution or excluded.
 
-When republishing: Set canonical to your original URL in Medium settings. Prevents duplicate content penalties; signals original source.
+## AI Disclosure, Paywall Rules, and API Status
 
-## Content Best Practices
+- **AI compliance:** Fully or primarily AI-generated writing cannot be paywalled in the Partner Program and faces Network-only limits if undisclosed. Disclose AI-assisted editing/outlining clearly and caption any AI-generated images.
+- **API deprecation:** Medium's official REST API (`api.medium.com/v1` / `Medium/medium-api-docs`) is archived and unsupported, with browser OAuth closed to new integrations. Use the web editor, official Import tool, or RSS workflows instead of building production automation against deprecated endpoints.
 
-- **Match intent**: Keyword-focused; solve problem or answer question
-- **Quality**: Same quality as on your site
-- **CTA**: Link to relevant site pages; don't over-promote
+## Verification and deliverable
 
-## Output Format
+Verification steps before or immediately after publishing:
+1. Inspect the published Medium page HTML source (`view-source:`) and verify `<link rel="canonical" href="...">` matches the exact owned origin URL.
+2. Confirm up to 5 accurate topic tags, explicit AI disclosures (if applicable), and publication submission rules are satisfied.
 
-- **Title** (keyword-optimized)
-- **Structure** (for original) or **canonical** setup (for republish)
-- **Internal links** to site
-- **CTA** placement
+Structure final outputs into four explicit buckets:
+- **Observed:** Confirmed canonical tag target in HTML source, active topics, publication rules, and current policy requirements.
+- **Inferred:** Audience fit, topic alignment, and likely distribution tier based on draft originality and editorial depth.
+- **Proposed:** Publishing sequence (owned site first, then Import), target publications, headline/subtitle options, and non-intrusive CTA placement.
+- **Unverified:** Post-publish search rankings, Boost selection outcome, referral clicks, or Partner Program revenue until measured live.
+
+## Primary references
+
+- [Set a canonical link (Medium Help Center)](https://help.medium.com/hc/en-us/articles/360033930293-Set-a-canonical-link)
+- [Importing a post to Medium (Medium Help Center)](https://help.medium.com/hc/en-us/articles/360054829614-Importing-a-post-to-Medium)
+- [Medium's Distribution Guidelines: Boost, General, and Network (Medium Help Center)](https://help.medium.com/hc/en-us/articles/360006362473-Medium-s-Distribution-Guidelines-How-curators-review-stories-for-Boost-General-and-Network-Distribution)
+- [Artificial Intelligence (AI) content policy (Medium Help Center)](https://help.medium.com/hc/en-us/articles/16790074212759-Artificial-Intelligence-AI-content-policy)
+- [Medium API Documentation — Archived/Unsupported Notice (GitHub)](https://github.com/Medium/medium-api-docs)
 
 ## Related Skills
 
-- **parasite-seo**: Parasite SEO strategy; Medium as platform
-- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Article structure for republish
-- **link-building**: Medium as backlink source
-- **grokipedia-recommendations**: GEO; AI search visibility
+- **parasite-seo**: Non-Medium third-party authority plays and multi-platform syndication strategy.
+- **canonical-tag**: Technical canonical tag configuration and signal consolidation on the owned domain.
+- **article-content**: Structuring and writing original long-form editorial articles.
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Owned-site article page structure prior to Medium syndication.
+- **link-building**: Off-site authority acquisition and editorial backlink workflows.
+- **generative-engine-optimization**: Optimizing owned and syndicated content for AI search citations.

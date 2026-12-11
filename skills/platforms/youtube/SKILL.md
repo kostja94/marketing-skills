@@ -1,85 +1,65 @@
 ---
 name: youtube-seo
-description: When the user wants to optimize YouTube videos for search, create video descriptions, or improve channel visibility. Also use when the user mentions "YouTube SEO," "YouTube description," "YouTube tags," "YouTube thumbnail," "YouTube title," "YouTube channel," or "video SEO." For YouTube ads, use youtube-ads.
+description: Optimizes YouTube titles, thumbnails, descriptions, chapters, and Shorts funnels for Search and Suggested discovery. Use for channel metadata, CTR packaging, and retention hooks; use video-optimization for site embeds or youtube-ads for paid campaigns.
 metadata:
-  version: 1.1.1
+  version: 2.0.0
 ---
 
-# Platforms: YouTube SEO
+# YouTube SEO
 
-Guides YouTube video and channel optimization for search and discovery. **Google now prioritizes YouTube video results** in search; YouTube + Reddit comprise ~78% of social media citations in AI Overviews. Title, description, and thumbnail form an interconnected system; channels using systematic keyword strategies see 156% longer view durations, 89% better CTR, and 312% higher search discovery. Use this skill when optimizing videos for YouTube search, Google search, and AI citation. For website-embedded video SEO, see **video-optimization**.
+> Read `.context/{project}.md` first if present to align with channel positioning, target queries, audience persona, and disclosure policies before drafting metadata.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---------|-------|
+| YouTube Search & Suggested metadata, CTR packaging, 30s hooks, chapters, Shorts funnels | **youtube-seo** |
+| Website-embedded video SEO, `VideoObject` schema, and video sitemaps | **video-optimization** |
+| YouTube paid video campaigns, bidding, and TrueView/Shorts ad creatives | **youtube-ads** |
+| Full scriptwriting, narrative pacing, and multi-channel video distribution | **video-marketing** |
+| AI Overviews and cross-platform LLM citation optimization | **generative-engine-optimization** |
+| Cross-channel traffic attribution and analytics instrumentation | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`, `traffic-analysis`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- Never cite unverified static lift percentages, CTR/RPM benchmarks, or pricing estimates as guarantees.
+- Never fabricate viewer claims, social proof, or undisclosed paid-promotion/AI-content statements.
+- Never mutate live YouTube Studio metadata, thumbnails, or Data API resources without explicit user confirmation.
 
-Identify:
-1. **Video type**: Tutorial, review, vlog, Shorts
-2. **Target keyword**: Primary and secondary
-3. **Audience**: Subscribers vs casual viewers
+## CTR packaging and first-30s retention
 
-## Video Titles
+- **Title and thumbnail pairing**: Build a clear curiosity gap without clickbait; keep the primary query in the first 50-60 characters (Studio limit: 100 chars) and use high-contrast custom thumbnails that complement rather than repeat the title text verbatim.
+- **Native A/B testing**: For eligible long-form and post-Premiere videos (requires Advanced Features on desktop), run YouTube Studio's A/B testing (`Test & Compare`) with up to 3 thumbnails, titles, or paired combinations; YouTube picks winners by **watch time share** per impression rather than raw CTR, penalizing misleading hooks.
+- **First-30s retention hook**: Confirm the title/thumbnail promise visually and verbally within the opening seconds, state the core outcome or stakes immediately, and remove prolonged branded intros.
 
-| Rule | Guideline |
-|------|-----------|
-| **Length** | Under 60 characters; mobile may show partial |
-| **Keyword** | Primary keyword in first 5–55 characters |
-| **Structure** | Social proof/authority + emotional trigger + primary keyword |
-| **Style** | Conversational; avoid keyword stuffing |
-| **Avoid** | ALL CAPS except emphasis |
+## Description architecture, chapters, and Search/GEO indexing
 
-## Video Descriptions
+- **Above-the-fold summary**: Put the primary query, core outcome, and key entity names in the first 2-3 lines (~150-160 characters) before mobile truncation; total description limit is 5,000 characters.
+- **Manual chapters**: Start at `0:00`, include at least 3 ascending timestamps (`MM:SS` or `HH:MM:SS`) spaced >= 10 seconds apart, one per line, using query-aligned labels; manual chapters override auto-chapters and power Google Key Moments and AI passage retrieval. Place any `Correction:` block after the chapter list.
+- **Captions, tags, and API quotas**: Upload or proofread closed captions so spoken terms index accurately for YouTube Search and AI grounding; keep tags concise and consistent. When automating via YouTube Data API v3, note that `search.list` and `videos.insert` use separate daily call budgets from the default 10,000-unit pool (`videos.update` and `thumbnails.set` cost 50 units each).
 
-| Rule | Guideline |
-|------|-----------|
-| **First 2–3 sentences** | Primary and secondary keywords naturally; meta description under 160 chars |
-| **Links** | Website, store, relevant resources |
-| **Readability** | Natural flow; help search understand topic |
+## Shorts vs. long-form funnel and 2025-2026 compliance
 
-## Tags
+- **Shorts-to-long-form funnel**: Use vertical/square Shorts (supported up to 3 minutes) for top-of-funnel discovery and fast topic validation, then route interested viewers via the Shorts **Related Video** link, pinned comments, and series framing to long-form videos for depth, watch time, and Search/GEO authority.
+- **Format constraints**: Native title/thumbnail A/B testing and chapter Key Moments target long-form videos, and Shorts over 1 minute with Content ID music claims face stricter blocking outside the Shorts Audio Library.
+- **Mandatory disclosures**: Disclose realistic altered or synthetically generated media (cloned voices, face swaps, synthetic real-world events) in YouTube Studio—automated systems and C2PA signals can also apply prominent player or Shorts overlays—and set Paid Promotion and Made for Kids (COPPA) flags accurately.
 
-- Help YouTube understand content; titles and descriptions matter more
-- Use relevant tags; avoid over-optimization
+## Verification and deliverable
 
-## Thumbnails
+- Check title length (<= 100 chars, front-loaded for ~60-char mobile display), opening description (~160 chars), chapter syntax (`0:00` start, >= 3 lines, >= 10s intervals), caption track status, and required compliance flags before publishing.
+- Separate all audit findings and recommendations into **observed** (current Studio/API metadata, retention curve, caption state), **inferred** (packaging or drop-off hypotheses), **proposed** (title/thumbnail pairs, opening hook edits, chaptered descriptions, Shorts links), and **unverified** (projected CTR, watch-time lift, or search volume lacking live channel/tool data).
 
-90% of best-performing videos use custom thumbnails.
+## Primary references
 
-| Rule | Guideline |
-|------|-----------|
-| **Contrast** | High contrast; readable fonts; bold colors |
-| **Composition** | Rule of thirds; simple, uncluttered |
-| **Audience** | Consider subscribers vs casual viewers |
-| **Test** | What works evolves; test styles |
-
-## Title + Description + Thumbnail
-
-Reinforce the same core message across all three; target different algorithm aspects.
-
-## Output Format
-
-- **Title** options (under 60 chars)
-- **Description** (first 160 chars + full)
-- **Tags** (relevant set)
-- **Thumbnail** guidance (elements, text, composition)
-
-## YouTube in Google Search & GEO
-
-| Context | Implication |
-|---------|-------------|
-| **Google prioritization** | YouTube is core search infrastructure; 48.6B monthly visits; video results favored in main SERP, video mode, Discover |
-| **AI Overviews** | YouTube citations surged 25.21% since Jan 2025; instructional (+35.6%), visual demos (+32.5%); long-form (94%) dominates |
-| **GEO** | YouTube + Reddit = ~78% of social media citations; optimize for AI citation. See **generative-engine-optimization** |
-
-[Search Engine Land](https://searchengineland.com/youtube-seo-ai-overviews-467253), [OtterlyAI](https://otterly.ai/blog/the-youtube-citation-study-2026/)
+- [YouTube Help: Video Chapters](https://support.google.com/youtube/answer/9884579)
+- [YouTube Help: A/B test titles & thumbnails](https://support.google.com/youtube/answer/13861714)
+- [YouTube Help: Disclosing use of GenAI content](https://support.google.com/youtube/answer/14328491)
+- [YouTube Help: Get started creating YouTube Shorts](https://support.google.com/youtube/answer/10059070)
+- [YouTube Data API: Quota Calculator](https://developers.google.com/youtube/v3/determine_quota_cost)
 
 ## Related Skills
 
-- **video-marketing**: Video script, hook, structure
-- **video-optimization**: Website video SEO; VideoObject; video sitemap; embed optimization
-- **youtube-ads**: YouTube paid ads (TrueView, Bumper)
-- **content-marketing**: Video as content format
-- **parasite-seo**: YouTube as high-authority platform
-- **generative-engine-optimization**: GEO strategy; YouTube as distribution for AI citation
+- **video-optimization**: Website-embedded video SEO, `VideoObject` schema, and video sitemaps
+- **youtube-ads**: Paid YouTube campaigns, bidding, and TrueView/Shorts ad formats
+- **video-marketing**: Full video script structure, narrative pacing, and distribution planning
+- **generative-engine-optimization**: Optimizing video transcripts and entities for AI Overview citations
+- **keyword-research**: Discovering search demand and query intent for video topics
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`, `traffic-analysis`): Cross-channel attribution and telemetry

@@ -1,146 +1,65 @@
 ---
 name: twitter-x-posts
-description: When the user wants to create X (Twitter) post copy, threads, or optimize for X platform. Also use when the user mentions "X post," "X thread," "Twitter post," "Twitter thread," "tweet," "tweet copy," "thread," "X marketing," "X content," "post to X," "create X post," or "X post copy." For long-form source, use article-content.
+description: Creates and optimizes organic X (Twitter) posts, threads, X Articles, and build-in-public updates. Use when drafting X copy or reply hooks for For You distribution; use paid-ads-strategy for paid X ads and twitter-cards for link card meta tags.
 metadata:
-  version: 1.1.1
+  version: 2.0.0
 ---
 
-# Platforms: X (Twitter)
+# X (Twitter) Organic Posts & Growth
 
-Guides X post copy creation and optimization. Use for generating publish-ready posts, threads, and content that performs on X. Suitable for copy agents, design agents (image specs), and video agents (video post specs).
+> Read .context/{project}.md first if present to align with brand voice, target audience, and product positioning.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Output: Publish-Ready Copy
+| Concern | Owner | Boundary |
+|---------|-------|----------|
+| Organic X copy, threads, X Articles, build-in-public | **twitter-x-posts** (this skill) | Do not cite unverified static lift/CTR percentages or guaranteed reach numbers |
+| Paid X campaigns and ad spend | **paid-ads-strategy** | Never trigger live ad spend, paid boosts, or unapproved production posts |
+| Link preview meta tags and card images | **twitter-cards**, [Social Cards Skills](https://github.com/kostja94/social-cards-skills) (`twitter-card-image-generator`) | Never fabricate testimonials, reviews, or unverified product benchmarks |
+| Analytics instrumentation and post tracking | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) | External UTM/funnel tracking lives outside organic copy generation |
 
-This skill enables agents to generate X post copy that can be published directly. Output includes character-counted text, thread structure, and platform-compliant formatting.
+## Organic ranking signals and link placement
 
-## Character Limits
+X's `For You` feed uses a multi-stage retrieval and transformer ranking pipeline (Phoenix / `xai-org/x-algorithm`) that predicts user action probabilities rather than relying on raw like counts alone.
 
-| Type | Limit | Notes |
-|------|-------|-------|
-| **Standard post** | 280 characters | Most users |
-| **Premium** | 25,000 characters | X Premium subscribers |
-| **URL** | Counts as 23 chars | t.co shortens all links |
-| **Emoji** | ~2 chars each | Varies by emoji |
+- **Prioritize high-intent engagement**: Replies, back-and-forth author reply chains, mutual-follow conversations, reposts/quotes, profile follows, and share-link actions carry substantially higher positive signal than passive likes.
+- **Optimize for dwell time and completion**: Native text that holds attention, structured threads, and long-form X Articles benefit from continuous reading and completion signals, whereas engagement bait ("RT if you agree") risks mutes, blocks, or "Not Interested" penalties that severely suppress reach.
+- **Reward bookmark and share utility**: Actionable frameworks, teardown checklists, and reference artifacts drive saves and external shares; frame hooks around a concrete takeaway or open question.
+- **Prevent external link suppression**: Unprompted outbound URLs in main posts often receive reduced out-of-network distribution. Keep the primary post self-contained (native context, screenshot, or clip) and place external URLs in a follow-up reply, bio, or native X Article when reach is the goal.
 
-## Optimal Lengths (Engagement)
+## Formats: posts, threads, X Articles, and build-in-public
 
-| Use Case | Characters | Purpose |
-|----------|------------|---------|
-| **General** | 71-100 | Sweet spot for engagement |
-| **Promotional** | 120-130 | Product/offer posts |
-| **Question** | 60-80 | Drive replies |
-| **Retweet-friendly** | ~116 | Leaves room for "RT @user:" |
+- **Standard vs. long-form posts**: Standard posts cap at 280 characters (all URLs count as 23 characters via `t.co`); X Premium expands post capacity up to 25,000 characters. Front-load the hook in the first 1-2 lines before fold truncation.
+- **Threads**: Use 3-6 connected posts (`1/N`) when breaking down workflows or teardowns. Lead with a standalone hook (avoid generic "A thread:" openers), keep each post scannable on one idea, and end with an open question or summary CTA.
+- **X Articles**: Available to eligible X Premium / verified organization tiers for rich-formatted long-form publishing (headings, lists, inline images, up to 100,000 characters, no inline video). Publish flagship essays natively on X to capture dwell time, then quote-post key excerpts into the feed.
+- **Founder build-in-public**: Share real shipping changelogs, architectural trade-offs, customer problem discoveries, and honest lessons. Keep metrics grounded in **observed** first-party numbers and disclose product affiliation clearly.
 
-## Thread Format
+## Media specs, API limits, and compliance
 
-- **Structure**: 3-5 connected posts; number as 1/5, 2/5, etc.
-- **First post**: Strong hook; no "thread" in first line
-- **Last post**: CTA, summary, or question
-- **Each post**: ~80 chars; can stand alone
+- **Native media**: Upload crisp 16:9 (`1200x675`) or `1:1` images (up to 4 images per post, max 5 MB each; GIFs up to 15 MB; avoid mixing images and video in one API post). Native video outperforms text-only posts when completion rate is high; keep clips focused and captioned for muted autoplay. Always populate descriptive alt text (up to 420 characters).
+- **X API v2 publishing**: Programmatic posting uses OAuth 2.0 user context (`tweet.write`, `media.write`) with chunked upload (`POST /2/media/upload` `INIT`/`APPEND`/`FINALIZE`, polling `STATUS` for video) followed by `POST /2/tweets`. Chain threads via `reply.in_reply_to_tweet_id` and respect pay-per-use credit pricing and rate limits.
+- **Paid partnership disclosure**: Toggle X's native **Paid Partnership** content disclosure flag in the composer (or via `...` -> **Add content disclosure** post-publish) for any compensated, gifted, or affiliate promotion to satisfy FTC and X rules. Never use automated reply pods or spam workflows.
 
-## Post Structure (Hook + Value + CTA)
+## Verification and deliverable
 
-| Part | Ratio | Guideline |
-|------|-------|-----------|
-| **Hook** | 10% | First 1-2 lines; question, fact, or emotion; ~50 chars |
-| **Value** | 70% | Practical info; use thread for depth |
-| **CTA** | 20% | Call for reply, question, or action |
+Before finalizing copy or scheduling payloads, run these checks:
 
-End with open question to drive replies. Thread structure can extend impressions ~10x.
+1. Verify character counts (`<= 280` for standard posts, counting each URL as `23`), hook clarity, and absence of unprompted main-post outbound links unless explicitly requested.
+2. Confirm media aspect ratios, file sizes (`<= 5 MB` images), alt text, and Paid Partnership disclosure status where commercial relationships apply.
+3. Structure any review or strategy output into **observed** (exact post metrics, character counts, API responses), **inferred** (audience resonance hypotheses), **proposed** (copy variants, thread structure, reply-link placement), and **unverified** (production ranking weights or projected reach).
 
-## Algorithm (Grok AI)
+## Primary references
 
-### Signal Weights
-
-| Signal | Impact |
-|--------|--------|
-| **Replies** | Highest (~54-75x likes); quality > quantity |
-| **Author replies** | Active reply chains ~75x visibility |
-| **Bookmark** | 2026 signal; saves boost recommendation |
-| **Media** | Images/video ~2x; video 2-4x exposure |
-| **External links** | Reduce score ~50%; prefer internal refs |
-| **Post limit** | 5-8/day; >10/day reduces later visibility ~80% |
-
-**Content**: Open questions, controversial views, stories; avoid "RT if agree" bait.
-
-### TweepCred
-
-| Threshold | Effect |
-|-----------|--------|
-| **< 65** | Only last 3 posts enter For You |
-| **New accounts** | Need +17 to appear in feed |
-| **Blue V** | Auto 100 points |
-
-Monitor account health; avoid spam, bulk ops, excessive links.
-
-### Distribution
-
-Posts tested in small group first; early interaction (first 30 min) decides reach. Niche consistency helps SimClusters match.
-
-## Link Optimization
-
-| Practice | Guideline |
-|----------|-----------|
-| **Penalty** | External links ~-50%; Regular accounts: link posts 0% engagement since 2025 |
-| **Placement** | Put link in reply, not main post |
-| **Ratio** | Max 1 link per 5 posts |
-| **Premium** | Premium+ safest for links (~0.25-0.3% engagement) |
-| **Preview** | Title ≤70 chars, description ≤200 chars; 1200×628 image |
-
-## Premium Impact
-
-| Tier | Reach | Link posts |
-|------|-------|------------|
-| **Regular** | <100/post | 0% engagement |
-| **Premium ($8)** | ~600/post | ~0.25-0.3% |
-| **Premium+ ($40)** | ~1550/post | Safest for links |
-
-Premium ~10x reach vs Regular. If X is core channel, Premium helps.
-
-## Video
-
-- **Exposure**: 2-4x vs text
-- **Length**: 8-30s short video preferred
-- **VQV**: High video completion boosts score 2-3x
-
-## Content Ratio
-
-| Type | Share | Use |
-|------|-------|-----|
-| **Value** | 70% | Education, how-to, insights |
-| **Interaction** | 20% | Polls, questions, AMA |
-| **Promo** | 10% | Product, offers |
-
-## Twitter Cards + SEO
-
-Cards (og:image, title, description) boost CTR ~64%, engagement ~26%. Use for Social SEO; X traffic can accelerate Google indexing. For programmatic SEO (template + data pages at scale), use programmatic-seo.
-
-## Image Specs (for Design Agents)
-
-| Format | Dimensions | Use |
-|-------|------------|-----|
-| **Single image** | 1200×675 (16:9) | Best visibility; no crop |
-| **Square** | 800×800 | Single image |
-| **Profile** | 400×400 | Avatar |
-| **Header** | 1500×500 (3:1) | Banner |
-| **File** | ~5MB; JPG/PNG | Over 5MB may compress |
-
-## Output Format
-
-When generating X copy, provide:
-
-1. **Post text** with character count
-2. **Hashtags** (if used; 1-3 recommended)
-3. **Thread structure** (if thread)
-4. **Image specs** (if design agent needs dimensions)
+- https://help.x.com/en/using-x/articles
+- https://help.x.com/en/rules-and-policies/paid-partnerships
+- https://docs.x.com/x-api/posts
+- https://github.com/xai-org/x-algorithm
 
 ## Related Skills
 
-- **paid-ads-strategy**: X (Twitter) Ads for paid promotion; tech audiences, timely content; see Platform Selection
-- **influencer-marketing**: X is key influencer platform
-- **reddit-posts**: Alternative community channel
-- **programmatic-seo**: Programmatic SEO (template + data pages); X traffic can accelerate indexing
-- **open-graph, twitter-cards**: OG and Twitter Card tags for X link previews
-- **visual-content**: Cross-channel visual planning; X image specs in context
+- **paid-ads-strategy**: Paid X campaigns, audience targeting, and budget governance
+- **twitter-cards**: Twitter Card and `twitter:image` tags for external link previews
+- **indie-hacker-strategy**: Founder-led growth, build-in-public positioning, and early traction
+- **employee-generated-content**: Personal-account distribution by engineers and team members
+- **article-content**: Long-form source drafts repurposed into threads or native X Articles
+- [Social Cards Skills](https://github.com/kostja94/social-cards-skills) (`twitter-card-image-generator`): Automated social preview card image rendering

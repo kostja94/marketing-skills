@@ -1,66 +1,69 @@
 ---
 name: tiktok-captions
-description: When the user wants to create TikTok video captions, scripts, or optimize for TikTok. Also use when the user mentions "TikTok post," "TikTok caption," "TikTok video," "post to TikTok," "TikTok script," "TikTok content," "TikTok copy," "TikTok hashtags," or "TikTok marketing." For TikTok ads, use tiktok-ads.
+description: Creates TikTok video scripts, SEO captions, 9:16 safe-zone layouts, and organic-to-Spark-Ads hooks when optimizing For You discovery or search intent. For paid campaign budgets and ad bidding, use tiktok-ads.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Platforms: TikTok
+# TikTok Captions & Organic Video Optimization
 
-Guides TikTok caption and video script creation. Use for generating publish-ready captions and video specs. Suitable for copy agents, video agents (format, length), and design agents (thumbnail).
+> Read `.context/{project}.md` first if present to align with brand voice, product claims, target audience, and compliance boundaries.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Output: Publish-Ready Copy
+| Concern | Owner | Boundary |
+|---------|-------|----------|
+| Organic scripts, hooks, SEO captions | **tiktok-captions** | No paid media buying or bid management |
+| Paid campaign setup, targeting, Spark budget | **tiktok-ads** | Hand off once an organic post is ready to boost |
+| Post-level traffic and conversion attribution | [Open Analytics](https://github.com/kostja94/open-analytics) (`open-analytics`) | Do not infer revenue from view counts alone |
+| Cross-channel video strategy and repurposing | **video-marketing**, **video-optimization** | Keep TikTok-native 9:16 pacing and UI framing |
 
-This skill enables agents to generate TikTok captions and video scripts. Captions drive SEO, accessibility, and watch time (12-20% increase with captions). 80%+ watch without sound.
+- Never invent static performance uplift percentages, engagement guarantees, or fabricated reviews and testimonials.
+- Never publish directly to live accounts, commit ad spend, or alter production assets without explicit user approval.
 
-## Caption Structure
+## For You Signals & Three-Layer TikTok SEO
 
-| Element | Length | Purpose |
-|--------|--------|---------|
-| **Hook** | 5-7 words | Grab attention; create curiosity |
-| **Context** | 1-2 sentences | Size, price, backstory--info video doesn't show |
-| **CTA** | Optional | "Save this," "Link in bio" |
+TikTok distributes content through topic classification, initial audience batch testing, engagement ranking, and search matching. Optimize for one primary discovery signal per video rather than chasing generic trends:
 
-**Hook examples**: "Stop scrolling if you sell on Etsy," "This took me 47 attempts," "Wait for the final result"
+| Target signal | Best-fit format | Execution rule |
+|---------------|-----------------|----------------|
+| Completion & rewatch | Tight problem-to-payoff demo | Open the loop in 0-3s and close it cleanly without dead air |
+| Saves | Tutorials, checklists, routines | Structure numbered, reusable steps worth bookmarking |
+| Shares | Relatable moments, comparisons | Anchor on a specific viewer situation or POV worth forwarding |
+| Search intent | "How to," "best," "review," "vs" | Align the exact query across caption, on-screen text, and audio |
 
-## Video Specs (for Video Agents)
+- **Align all three indexed text layers**: TikTok reads written captions, on-screen text (OCR), and spoken audio (speech-to-text). Place the target query in the opening caption sentence (first ~150 characters before truncation), in a 0-3s on-screen title card, and spoken verbatim in the opening 0-10s.
+- **Use native query sources**: Pull phrasing from TikTok search autocomplete, "Others searched for," Creator Search Insights, and TikTok Creative Center Keyword Insights. Keep hashtags to 2-5 topic-relevant tags and avoid generic filler like `#fyp`.
 
-| Spec | Value | Notes |
-|------|-------|-------|
-| **Aspect ratio** | 9:16 (portrait) | Standard; fills mobile |
-| **Resolution** | 1080x1920 px | Recommended |
-| **Length** | 3 sec - 10 min | 15-60 sec for tips; 1-3 min for tutorials |
-| **Format** | MP4, MOV | H.264, AAC |
-| **File size** | <=5MB (Android), <=88MB (iOS) | Varies by device |
+## 3-Second Hooks & 9:16 Safe Zones
 
-## Caption Best Practices
+- **Hook in 0-3 seconds**: Pair a visual pattern interrupt (before-state, product in use, or direct comparison) with a specific opening line in the first 5-7 words; skip slow greetings or channel intros.
+- **Technical & readability specs**: Export vertical 9:16 (1080x1920 px recommended; minimum 540x960 px) as `.mp4` or `.mov` (up to 10 min organic limit; keep quick demos concise). Use high-contrast, edited auto-captions for sound-off viewers.
+- **Respect UI safe zones**: Keep hooks, subtitles, and product overlays clear of the top search/navigation bar, the right-side engagement rail, the left edge margin, and the bottom caption/CTA/Shop-card region; longer captions (up to 4,000 characters) expand the bottom overlay area.
 
-- **Contrast**: Strong font/background contrast; 75% watch mute
-- **Auto-captions**: TikTok's built-in; algorithm rewards; edit for accuracy
-- **Keywords**: Improve search visibility
-- **Readability**: Test on multiple devices
+## Organic-to-Spark-Ads Testing & Compliance
 
-## Content by Length
+- **Test organically before boosting**: Hold format and core message steady while testing one hook or payoff variant per post, then authorize winning organic posts for Spark Ads via video authorization codes (Spark Ads inherit the source caption and eligibility status).
+- **Commercial content disclosures**: Enable TikTok's **Disclose commercial content** toggle (`Your Brand` for self-promotion or `Branded Content` for third-party partnerships, gifted items, or affiliate commissions) and add plain-language disclosure at the top of the caption or on screen (`#ad` alone does not trigger platform labels or satisfy FTC clear-and-conspicuous standards).
+- **AI-generated content (AIGC) & API rules**: Enable the **AI-generated content** toggle whenever realistic visuals, scenes, or synthetic voices appear (TikTok also auto-labels C2PA Content Credentials). Publishing via the Content Posting API requires app audit for public visibility and prohibits unauthorized watermarks.
 
-| Length | Use |
-|--------|-----|
-| **15-60 sec** | Quick tips, humor, hooks |
-| **1-3 min** | Tutorials, storytelling |
-| **3-10 min** | Deep dives (longer format) |
+## Verification and deliverable
 
-## Output Format
+- **Pre-publish checks**: Confirm the primary keyword appears in the caption lead, 0-3s on-screen text, and spoken intro; inspect 9:16 framing in TikTok's native or Ads Manager preview tool; verify commercial and AIGC toggles match the asset.
+- **Deliverable & reporting**: Output (1) 0-3s hook + beat-by-beat script, (2) SEO-frontloaded caption + 2-5 niche hashtags, (3) 9:16 safe-zone placement notes, and (4) disclosure checklist. Separate all analysis into **observed** (verified inputs/preview checks), **inferred** (signal or audience hypotheses), **proposed** (script/caption variants), and **unverified** (live post-publish performance).
 
-When generating TikTok content, provide:
+## Primary references
 
-1. **Caption** (hook + context + CTA)
-2. **Video script** (if video agent)
-3. **Video specs** (9:16, 1080x1920, length)
-4. **Hashtags** (3-5; niche-relevant)
+- [TikTok Ads Help Center: Spark Ads](https://ads.tiktok.com/resources/help/article/spark-ads)
+- [TikTok Ads Help Center: Auction In-Feed Ads & Video Specs](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads)
+- [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter)
+- [TikTok Support: AI-Generated Content Disclosure](https://www.tiktok.com/support/faq_detail?id=7636670084747893268)
+- [TikTok Developers: Content Posting API](https://developers.tiktok.com/docs/en/content-posting-api-get-started)
 
 ## Related Skills
 
-- **tiktok-ads**: Paid promotion on TikTok; In-Feed, Spark Ads (boost organic); video specs and captions align with organic content
-- **influencer-marketing**: TikTok is key influencer platform
-- **twitter-x-posts**: Cross-posting short-form video
+- **tiktok-ads**: Paid campaign structure, bidding, and Spark Ads scaling
+- **video-marketing**: Cross-platform short-form video strategy and distribution
+- **video-optimization**: Video encoding, thumbnails, and playback retention workflows
+- **influencer-marketing**: Creator seeding, briefs, and Spark Ads whitelisting
+- **copywriting**: Direct-response hook frameworks and conversion messaging

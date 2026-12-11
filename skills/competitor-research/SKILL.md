@@ -150,4 +150,4 @@ See **pricing-strategy**, **alternatives-page-generator**.
 - **migration-page-generator**: Competitor migration paths
 - **pricing-strategy**: Competitor pricing context
 - **affiliate-marketing**: Find affiliates promoting competitors
-- **directories**: Competitor info for directory submissions
+- **directory-submission**: Competitor info for directory submissions

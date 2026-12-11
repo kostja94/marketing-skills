@@ -68,6 +68,6 @@ Fix before adding; compounding errors harm rankings.
 
 ## Related Skills
 
-- **geo**: GEO for AI search; local + AI overlap
+- **generative-engine-optimization**: GEO for AI search; local + AI overlap
 - **localization-strategy**: Multilingual; local + i18n
 - **directory-submission**: Directory listings; different from local citations

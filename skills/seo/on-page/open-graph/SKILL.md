@@ -112,4 +112,4 @@ Open Graph and SEO metadata may use different copy because search and social fee
 - **title-tag**, **meta-description**: Search copy; may differ while preserving page identity
 - **twitter-cards**: Twitter uses OG as fallback; add Twitter-specific tags for best results
 - **canonical-tag**: og:url should match canonical URL
-- **og-image-generator**: Programmatic OG image generation — 6 visual styles (Terminal/CLI, Magazine Editorial, Swiss Minimal, Pixel Retro, Brutalist, Newspaper), Satori+resvg, Puppeteer, AI image generation tools, and Agent-Native content-aware workflow. This skill covers how to SET the image tag; og-image-generator covers how to CREATE the image.
+- [og-image-generator](https://github.com/kostja94/social-cards-skills/tree/main/og-image-generator) *(companion repo: `social-cards-skills`)*: Programmatic OG image generation — 6 visual styles (Terminal/CLI, Magazine Editorial, Swiss Minimal, Pixel Retro, Brutalist, Newspaper), Satori+resvg, Puppeteer, and AI image workflows. This skill covers how to SET the image tag; the companion skill covers how to CREATE the image.

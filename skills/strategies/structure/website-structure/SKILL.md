@@ -23,7 +23,7 @@ Identify:
 
 ## Page Priority Framework
 
-Plan pages by priority for development scheduling. See [skills-reference §2 Page Taxonomy](../../../docs/skills-reference.md#2-page-taxonomy) for full page types and website-type mapping.
+Plan pages by priority for development scheduling. See [skills-reference §2 Page Ownership](../../../../docs/skills-reference.md#2-page-ownership) for full page types and website-type mapping.
 
 | Priority | Pages | Notes |
 |----------|-------|-------|
@@ -68,7 +68,7 @@ When planning for multiple products or brands, see **domain-architecture** for s
 
 ## Planning Workflow
 
-1. **Choose template**: Start from generic structure; map to [skills-reference §2](../../../docs/skills-reference.md#2-page-taxonomy) website types
+1. **Choose template**: Start from generic structure; map to [skills-reference §2](../../../../docs/skills-reference.md#2-page-ownership) website types
 2. **Trim modules**: Remove irrelevant nodes (e.g. no API → drop /api, /docs)
 3. **Add specifics**: Industry pages, region, product variants
 4. **Assign URLs**: Per node; follow **url-structure** (lowercase, hyphens, short, keyword-rich)
@@ -96,14 +96,14 @@ See **homepage-generator** for common modules (Headline, Subheadline, CTA, Benef
 
 - **Page list** with priority (Must Have / Great to Have / Optional)
 - **URL structure** (paths per section)
-- **Website-type fit** (which pages apply per [skills-reference §2](../../../docs/skills-reference.md#2-page-taxonomy))
+- **Website-type fit** (which pages apply per [skills-reference §2](../../../../docs/skills-reference.md#2-page-ownership))
 - **Growth mapping** (which paths support which channels)
 - **Next steps**: url-structure for URL rules; xml-sitemap for submission; site-crawlability for audit
 
 ## References
 
 - [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) — site organization, hierarchy, and URL structure fundamentals
-- **skills-reference §2** (docs/skills-reference.md#2-page-taxonomy) — Full page types, website-type matrix, core vs extended; use for page selection
+- [skills-reference §2 Page Ownership](../../../../docs/skills-reference.md#2-page-ownership) — Full page types, website-type matrix, core vs extended; use for page selection
 
 ## Related Skills
 

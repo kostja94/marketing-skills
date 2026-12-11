@@ -111,6 +111,8 @@ SEO · content · channels · ads · strategy
 | [Pagina](https://github.com/kostja94/pagina) | Complete page responsibilities, composition, states, and verification |
 | [Bricks](https://github.com/kostja94/bricks) | Interface component responsibilities, variants, boundaries, and verification |
 | [Open Analytics](https://github.com/kostja94/open-analytics) | Analytics methods, data contracts, source adapters, workflows, and reporting |
+| [Vibe Coding](https://github.com/kostja94/vibe-coding) | Site structure inventory (`site-structure-inventory`), tech-stack detection, and site build/migration workflows |
+| [Social Cards Skills](https://github.com/kostja94/social-cards-skills) | Programmatic OG and Twitter/X social card image generation (`og-image-generator`, `twitter-card-image-generator`) |
 
 These repositories work independently. Compatibility entries preserve old skill names without creating duplicate page, component, or analytics guidance.
 

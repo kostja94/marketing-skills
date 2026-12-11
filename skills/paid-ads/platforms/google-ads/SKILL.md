@@ -1,132 +1,71 @@
 ---
 name: google-ads
-description: When the user wants to set up, optimize, or manage Google Ads campaigns. Also use when the user mentions "Google Ads," "Google Search Ads," "PPC," "SEM," "PMF testing with ads," "test product-market fit," "Responsive Search Ads," "RSA," "Performance Max," "Quality Score," "keyword bidding," or "Google Display/YouTube ads." For paid mix, use paid-ads-strategy.
+description: Audits, structures, and optimizes Google Ads across Search, Performance Max, Display, and YouTube. Use for campaign setup, RSAs, negatives, bidding, Consent Mode v2, and paid-organic audits. For channel mix use paid-ads-strategy.
 metadata:
-  version: 1.4.1
+  version: 2.0.0
 ---
 
-# Paid Ads: Google Ads
+# Google Ads
 
-Guides Google Ads setup, campaign structure, keyword targeting, and optimization. Google Ads excels at high-intent search traffic; use when people actively search for your solution.
+Google Ads excels at capturing existing high-intent demand; performance depends on clean conversion signals, search-term hygiene, and ad-to-landing-page alignment.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Two Modes: PMF Testing vs Conversion-Driven
+| Concern | Owner |
+|---|---|
+| Google Ads account architecture, Search/RSA/PMax execution, negatives, bidding, consent gates, paid-organic check | **google-ads** |
+| Cross-channel budget allocation, channel mix, unit economics | **paid-ads-strategy** |
+| Keyword discovery, clustering, and intent mapping | **keyword-research** |
+| Dedicated Display and YouTube creative/format depth | **display-ads**, **youtube-ads** |
+| Dedicated landing and competitor comparison page construction | **Pagina** |
+| Conversion tracking setup, GA4/GSC reconciliation, ROAS reporting | **Open Analytics** (`analytics-tracking`, `traffic-analysis`, `google-search-console`) |
 
-| Mode | When | Budget | Landing page | Metrics |
-|------|------|--------|--------------|---------|
-| **PMF testing** | Pre-PMF; validate idea before building | $47–500; start small | Simple LP: headline, benefits, problem solved, CTA ("Join Waitlist," "Get Early Access") | CTR, sign-up rate, bounce rate; low CTR/high bounce = messaging/positioning issue |
-| **Conversion-driven** | PMF validated; commercialization | Scale; ROAS target | Full funnel; ad-to-page alignment | ROAS, CAC, conversion rate |
+Never modify live budgets, bids, negatives, or conversion settings without authorization. Separate *observed account data*, *inferred hypotheses*, and *proposed changes*.
 
-**PMF testing**: No full product needed. Build landing page with Unbounce, Carrd, or Webflow. Run ads to relevant search terms; measure clicks, engagement, signups. Test messaging (e.g., "Fastest App for Freelancers" vs "Simplest Time Tracker for Teams"), pricing (different price points in ads/LP), and audiences (keyword targeting, in-market). Allow 4–6 weeks for PMax learning phase. Use as learning tool, not just marketing channel.
+## Inputs and execution mode
 
-**Reference**: [Marketing Cactus – Using Google Ads to Test Product-Market Fit](https://mktcactus.com/en/using-google-ads-to-test-product-market-fit-before-launching/)
+Read root `{project}.md` when present and load only relevant modules; otherwise use verified project facts and record unknowns (target CPA/ROAS or break-even gross margin, sales cycle, monthly conversion volume, target geos/EEA compliance).
 
-## Campaign Structure
+- **Demand / PMF validation (small budget)**: run **Exact and Phrase Match Search only**. Do not run Performance Max on small validation budgets—it disperses spend across low-intent Display/YouTube inventory without search-term control. Size test spend from expected CPC and directional click volume (e.g., enough budget for ~100–200 high-intent clicks) rather than an arbitrary fixed dollar figure; evaluate CTR, qualified engagement, and signup/demo intent.
+- **Conversion scaling (validated PMF)**: optimize toward verified Primary revenue or pipeline conversions aligned with unit economics and dedicated full-funnel landing pages.
 
-```
-Account
-├── Campaign: Brand (Search)
-├── Campaign: Non-Brand (Search)
-├── Campaign: Competitor (Search) — optional; bid on competitor brand + "alternative"/"vs"
-├── Campaign: Retargeting (Display)
-└── Campaign: Performance Max
-```
+## Campaign architecture, keywords, and RSAs
 
-### Competitor Brand Keywords
+- **Intent isolation**: separate **Brand Search**, **Non-Brand Search**, **Competitor Search** (optional; separate budget and higher CPA expectation; send traffic to a dedicated comparison page via **Pagina**, not a generic blog post—competitor brand terms may be bid as keywords, not used in ad copy without permission), **Retargeting**, and **Performance Max** (complement to Search, not replacement).
+- **Naming**: `GOOG_[Type]_[Intent/Audience]_[Offer]_[Geo]`.
+- **Keyword and negative governance**: exclude brand terms from non-brand campaigns; mine the Search Terms report weekly; adopt Broad Match only alongside strong conversion tracking and active negative hygiene. Add genuine support/existing-customer negatives (`login`, `sign in`, `support`, `help center`, `status`, `docs`, `careers`)—**never add `pricing` as a negative keyword**, as pricing queries carry high bottom-of-funnel commercial intent.
+- **Responsive Search Ads (RSAs)**: supply distinct, non-redundant headlines and descriptions spanning query intent, value proposition, proof, and CTA. Pin sparingly (only for mandatory compliance or critical positioning) so Google can optimize combinations, and keep ad claims aligned with landing-page H1 and offer.
 
-**When**: Bid on "[Competitor] alternative," "[Competitor] vs [You]" to intercept high-intent traffic. Google allows competitor terms as keywords; you cannot use competitor names in ad copy without permission.
+## Performance Max (PMax) and bidding
 
-**Landing page**: Use a **dedicated landing page** (comparison/alternatives page), not a blog article. Users searching competitor brands expect direct alternatives—a blog increases bounce; a comparison page matches intent and converts better. See **alternatives-page-generator** for structure.
+- **PMax setup and controls**: allow ~4–6 weeks for ramp-up; organize asset groups by audience/intent with diverse text, image, and video assets plus first-party audience signals (Customer Match, remarketing).
+- **Brand Exclusions, negatives, and Search Themes**: use **Brand Exclusions** (account or campaign level) rather than manual negative lists to catch brand misspellings and variants cleanly. Apply native **campaign-level negative keywords** and shared negative lists (covering Search and Shopping inventory) from the **PMax Search Terms Report** without over-restricting discovery. Add **Search Themes** (up to 50 per asset group, kept broad and distinct) as positive discovery signals for intent not obvious from feeds or landing pages—not hard targeting limits.
+- **Weekly PMax health check**: flag brand terms >30% of conversions (missing Brand Exclusions), unexpected geo spend, any single placement >15% of spend, or "Low" asset ratings.
+- **Bidding**: optimize solely on **Primary** business conversions (never pageviews or weak micro-events). Use Manual CPC or Maximize Clicks with CPC caps when monthly conversions per campaign are low (<30/month); move to Target CPA or Target ROAS only with sufficient, clean volume (typically ≥30 verified conversions in 30 days) and margin-grounded targets.
 
-**Best practices**:
-- Separate campaign; exact/phrase match; add your brand as negative
-- H1 mirrors search intent (e.g., "[Competitor] vs [You]")
-- Feature comparison table; one-line differentiator; strong CTA
-- Expect lower Quality Score, higher CPC than non-brand; optimize LP relevance
+## Tracking, consent, and paid-organic check
 
-**Naming**: `GOOG_[Objective]_[Audience]_[Offer]_[Date]` (e.g., `GOOG_Search_Brand_Demo_Ongoing`)
+- **Conversion and UTM governance**: enable auto-tagging (`gclid`) alongside consistent `utm_source`, `utm_medium`, `utm_campaign`, and `utm_content`; persist `first_touch_utm_*` to user/CRM records at signup rather than relying on cookies alone. Configure **Enhanced Conversions** (hashed first-party data) and **Offline Conversion Imports** for B2B CRM pipeline milestones.
+- **Google Consent Mode v2**: mandatory for EEA, UK, and Switzerland remarketing and modeled measurement. Prefer **Advanced Consent Mode** (cookieless pings enabling conversion modeling) over Basic where legally approved; set all four signals (`ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personalization`) to `denied` by default in `<head>` *before* Google tags or GTM load. Verify in **Google Tag Assistant** and Google Ads **Conversion Diagnostics**.
+- **Paid-organic cannibalization**: cross-check Search Console organic rankings against Google Ads Search Terms; where organic already holds top uncontested positions, run a controlled holdout or pause test rather than assuming permanent spend or blindly cutting brand defense.
 
-## Campaign Types
+## Pre-launch gate and deliverable
 
-| Type | Best for |
-|------|----------|
-| **Search** | High-intent queries; keyword-targeted; landing page critical |
-| **Display** | Awareness; retargeting; broader reach |
-| **YouTube** | Video; awareness; consideration |
-| **Performance Max** | Automated; cross-channel; feed + search + display |
+- **Pre-launch gate**: verified test conversion (Primary vs. Secondary separated), Consent Mode v2 default-before-tag verified (where applicable), `gclid` + UTM persistence verified, Brand Exclusions and negative lists applied (without excluding `pricing`), fast mobile-ready landing page matching ad copy, and realistic budget/bidding mode.
+- **Deliverable**: report scope and business constraints, campaign/ad-group structure, keyword and negative keyword plan, RSA/asset structure, tracking and consent checklist, and explicit review/kill/scale criteria (separating *observed* vs. *proposed*).
 
-## Performance Max (PMax) Optimization
+## Primary references
 
-**Learning period**: Run at least **6 weeks** for algorithm ramp-up. Works best as complement to Search, not replacement.
-
-**Asset groups**: Organize by *audience intent* (e.g., high-intent searchers, cart abandoners, category researchers), not product category alone. Audience signals improve CPA and ROAS vs. no signals.
-
-**Asset requirements** (per asset group):
-- ≥5 images (include 1200×1200)
-- ≥5 text assets (4 headlines, 5 descriptions)
-- Video when possible
-- Refresh creative regularly to maintain performance
-
-**Signals**: Add remarketing lists and Customer Match to accelerate learning.
-
-**Weekly health check**: Flag if brand terms &gt;30% of conversions; unexpected geo conversions; any placement &gt;15% of total spend; asset group performance below "Good."
-
-## Keyword Strategy
-
-- **Brand**: Protect brand terms; exclude from non-brand campaigns
-- **Negative keywords**: Build weekly; avoid irrelevant queries. Add **support terms** (login, forum, pricing, help) from **keyword-research**—these are existing customers, not prospects.
-- **Match types**: Broad (discovery) → Phrase → Exact (control)
-
-**Keyword sources**: Use **keyword-research** for keyword list, clusters, and intent. Map each cluster to a dedicated landing page; relevance improves Quality Score and lowers CPC.
-
-## Quality Score Levers
-
-| Factor | Action |
-|--------|--------|
-| Expected CTR | Improve ad relevance; test headlines |
-| Ad relevance | Align ad copy to keyword intent |
-| Landing page | Ad-to-page alignment; fast load; mobile-friendly |
-
-**Target**: Quality Score ≥6; higher = lower CPC, better ad rank. **Benchmark**: Improving Quality Score from 5 to 7 can reduce CPC by 30–50%.
-
-## Bidding Strategy
-
-| Conversions/month | Strategy |
-|-------------------|----------|
-| &lt;30 | Manual CPC (smart bidding needs volume to optimize) |
-| 30–50 | Target CPA; minimum for effective smart bidding |
-| 50–100 | Target CPA |
-| 100+ | Target ROAS |
-
-**Smart bidding**: AI-powered bidding (Target CPA, Target ROAS) typically delivers better ROI than manual when conversion volume is sufficient; requires ≥30 conversions in 30 days to work effectively.
-
-## Tracking
-
-- **Enhanced Conversions**: Server-side signals for better attribution
-- **Offline conversion imports**: B2B; CRM → Google Ads
-- **UTM**: Consistent parameters for GA4 cross-check
-
-## Paid–Organic Cannibalization
-
-When you rank organically (position 4+) for a keyword and also run PPC, paid ads can absorb clicks that would go to organic. **Audit**: Cross-reference GSC organic rankings with Search Terms report. If organic ranks well, test pausing PPC on those terms to free budget for higher-impact keywords.
-
-**Reference**: [Backlinko – SEO and PPC: 8 Smart Ways to Align](https://backlinko.com/seo-and-ppc)
-
-## Pre-Launch Checklist
-
-- [ ] Conversion tracking tested with real conversion
-- [ ] Landing page loads &lt;3s; mobile-friendly
-- [ ] UTM parameters working
-- [ ] Negative keyword list built (include support terms from keyword-research)
-- [ ] Budget set; targeting matches audience
+- [Google Ads Help: Responsive Search Ads](https://support.google.com/google-ads/answer/7684791)
+- [Google Ads Help: Performance Max](https://support.google.com/google-ads/answer/10724817)
+- [Google Ads Help: Brand exclusions and search themes](https://support.google.com/google-ads/answer/13608525)
+- [Google Ads Help: Consent Mode](https://support.google.com/google-ads/answer/10000067)
+- [Google Ads Help: Enhanced Conversions](https://support.google.com/google-ads/answer/9888656)
 
 ## Related Skills
 
-- **pmf-strategy**: PMF validation framework; when to use PMF testing vs conversion-driven
-- **paid-ads-strategy**: Channel selection; budget allocation; ad-to-page alignment; competitor brand bidding
-- **alternatives-page-generator**: Competitor brand keyword ads → dedicated LP (not blog); comparison page structure
-- **keyword-research**: Keyword list, clusters, intent; support terms for negative keywords; PPC data feeds back SEO priority
-- **traffic-analysis**: UTM for attribution; paid–organic cannibalization audit
-- **landing-page-generator**: LP structure for paid traffic; PAA → FAQ
-- **analytics-tracking**: Conversion tracking; ROAS measurement
+- **paid-ads-strategy**: Cross-channel budget allocation, channel mix, and unit economics
+- **keyword-research**: Keyword discovery, clustering, and intent mapping
+- **pmf-strategy**: PMF validation framework before scaling acquisition
+- **display-ads**: Display network creative, targeting, and placement controls
+- **youtube-ads**: Video ad formats, hooks, and YouTube targeting

@@ -1,136 +1,79 @@
 ---
 name: indexing
-description: When the user wants to fix indexing issues from Search Console, use noindex, or implement Google Indexing API. Also use when the user mentions "fix indexing," "not indexed," "Crawled - currently not indexed," "discovered - currently not indexed," "index coverage," "noindex," "noindex tag," "pages not indexed," "why not indexed," "request indexing," or "Google Indexing API." For sitemap, use xml-sitemap.
+description: Troubleshoots search indexing status, noindex and X-Robots-Tag directives, soft-404 errors, page removals, and Google Indexing API eligibility. For robots.txt use robots-txt; for redirects/crawl budget use site-crawlability; for Bing push use indexnow.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# SEO Technical: Indexing
+# Indexing
 
-Guides indexing troubleshooting and fix actions. For how to find and diagnose issues in GSC, see `google-search-console` (Open Analytics).
+> Read `.context/{project}.md` first if present to align with framework stack, CDN/proxy layer, canonical host, and priority acquisition routes.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope (Technical SEO)
+| Concern | Owner |
+| --- | --- |
+| Index status triage, `noindex` / `X-Robots-Tag`, soft-404, removals, Indexing API policy | **indexing** |
+| Path-level `Disallow`/`Allow` and AI bot user-agent rules | **robots-txt** |
+| Redirect chains, HTTP status hygiene, pagination, crawl budget | **site-crawlability** |
+| Duplicate URL consolidation and canonical signal alignment | **canonical-tag** |
+| Canonical indexable URL discovery in XML sitemaps | **xml-sitemap** |
+| Initial-HTML visibility and SSR-to-CSR fallback debugging | **rendering-strategies** |
+| Bing/Yandex instant URL submission | **indexnow** |
+| Search Console Performance and Coverage reporting | [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`) |
 
-- **Fix actions**: noindex, canonical, content quality, URL Inspection; verify robots.txt does not block (see **robots-txt**)
-- **Noindex**: Page-level index control; which pages to exclude and how. Complements **robots-txt** (path-level crawl control) and `google-search-console` (Open Analytics) (Coverage diagnosis)
+Never treat `site:` search counts as an indexing verification gate, never use the Google Indexing API for general blogs or SaaS/product pages, and never alter production headers, robots, or redirects without explicit approval.
 
-## Initial Assessment
+## Inputs and GSC status triage
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Treat **Google Search Console Page Indexing** and **URL Inspection** as the authoritative truth source.
 
-Identify issue from GSC (see `google-search-console` (Open Analytics) for Coverage report, issue types, diagnosis workflow). Then apply fix below.
+| GSC status | Root cause | Primary fix |
+| --- | --- | --- |
+| **Discovered - currently not indexed** | URL known, not yet crawled (crawl-rate limits, weak internal links, or large low-value URL pool) | Strengthen contextual internal links, prune parameter traps, resolve `5xx` latency |
+| **Crawled - currently not indexed** | Fetched and declined (thin/duplicate copy, CSR empty shell, canonical conflict, site quality) | Improve uniqueness and SSR/initial HTML (**rendering-strategies**); align canonicals rather than spamming Request Indexing |
+| **Excluded by noindex** | HTML `meta robots` or HTTP `X-Robots-Tag` blocks indexing | Verify intentional vs. accidental preview/CDN rule; remove if public acquisition page |
+| **Soft 404** | HTTP `200` returning empty/error-like content | Return true `404`/`410` for missing URLs, or render substantive initial HTML for valid routes |
+| **Duplicate / Canonical** | Multiple URL variants competing | Consolidate via **canonical-tag** and 301s |
 
-## Crawled - Currently Not Indexed
+Framework build chunks or deploy-parameter URLs (e.g., `/_next/static/`, `?dpl=`) under `Crawled - currently not indexed` are expected and harmless—never disallow `/_next/` in `robots.txt` or CSS/JS rendering breaks.
 
-| Cause | Action |
-|-------|--------|
-| Low quality, duplicate, off-topic | Improve content, fix duplicates, set correct canonical |
-| Static assets (CSS/JS) | See below |
-| Feed, share URLs with params | Usually OK to ignore; or noindex, canonical to main URL |
-| Important content pages | Use URL Inspection, verify canonical/internal links/sitemap, Request indexing |
+## Noindex, X-Robots-Tag, and de-indexing workflow
 
-### Static Assets (Next.js / Vercel)
+- **Directive selection**: Use `<meta name="robots" content="noindex,follow">` in HTML templates, and HTTP `X-Robots-Tag: noindex` for PDFs, non-HTML assets, or staging/preview hostnames at the CDN/edge layer. Use `noindex,follow` for conversion/utility endpoints (thank-you, internal search, low-value filters) and `noindex,nofollow` for login, admin, or private staging paths.
+- **3-step safe de-indexing order**: (1) remove the URL from XML sitemaps and return `noindex` (`meta` or `X-Robots-Tag`) on an accessible HTTP `200` response; (2) wait until GSC confirms de-indexing; (3) optionally disallow the path in `robots.txt` afterward. Never block a `noindex` page in `robots.txt` prematurely—crawlers must fetch the URL to read `noindex`.
+- **GSC Removals tool**: Provides temporary (~6-month) search hiding only; always pair it with permanent `noindex`, `404`/`410`, or authentication.
 
-Vercel adds unique `dpl=` params to static assets per deploy, creating many "Crawled - currently not indexed" URLs.
+## Page removal and Google Indexing API policy
 
-| Do | Don't |
-|----|-------|
-| Keep robots.txt allowing `/_next/` | Do not block `/_next/` (breaks CSS/JS loading). See **robots-txt** |
-| Accept static assets in GSC as expected | Do not block `/_next/static/css/` or `?dpl=` |
-| Use X-Robots-Tag for static assets | CSS/JS should not be indexed; no SEO impact |
+- **Page removal decisions**: When an equivalent replacement or merged target exists, serve a single-hop `301`/`308` to that exact replacement (never mass-redirect removed pages to the homepage). When permanently removed with no replacement, return `410` or `404` and clean internal links and sitemaps. When still user-accessible without search value, apply `noindex`.
+- **Google Indexing API eligibility**: Google officially permits the Indexing API **only** for short-lived **`JobPosting`** pages and **`BroadcastEvent`** livestream pages nested in `VideoObject`. Submitting general articles, landing pages, or e-commerce URLs violates policy and risks API revocation. For general Google discovery, maintain XML sitemaps (`lastmod`) and internal links; use **indexnow** for Bing and Yandex.
 
-Static assets in "Crawled - currently not indexed" is **normal and expected**.
+## Verification commands and deliverable
 
-## Other Issue Types (from GSC Coverage)
+Inspect HTTP headers, `X-Robots-Tag`, and initial-HTML robots tags directly:
 
-| Issue | Fix |
-|-------|-----|
-| Excluded by «noindex» tag | Remove noindex if accidental; keep if intentional |
-| Blocked by robots.txt | See **robots-txt**; remove Disallow for important paths |
-| Redirect / 404 | Fix URL or add redirect |
-| Duplicate / Canonical | Set correct canonical; usually OK |
-| **Soft-404** | Page returns 200 but content says "not found" or empty—Google may treat as 404. Fix: return 404 status for truly missing pages; or add real content for 200 pages |
+```bash
+curl -sIL https://example.com/target-path | grep -iE "^HTTP/|^location:|^x-robots-tag:"
+curl -sL https://example.com/target-path | grep -iE "<meta[^>]+robots"
+```
 
-### Soft-404
+Cross-check with GSC URL Inspection (Live Test + Rendered HTML). Deliver findings separated into **observed** headers and GSC states, **inferred** causes, **proposed** fixes, and **unverified** post-deploy checks.
 
-A soft-404 occurs when a page returns HTTP 200 but the content indicates the page doesn't exist (e.g. "Page not found" message, empty state). Google may treat it as 404 and exclude from index.
+## Primary references
 
-| Fix | When |
-|-----|------|
-| **Return 404** | Page truly doesn't exist; use proper 404 status |
-| **Add content** | Page is intentional (e.g. empty search results); ensure substantive content or use noindex |
-| **Redirect** | If URL moved, use 301 to correct destination |
-
-## Noindex Usage
-
-- **How**: `metadata.robots = { index: false }` or `<meta name="robots" content="noindex">` or X-Robots-Tag
-- **Rationale**: Not all site content should be indexed; noindex is a valid choice for many pages
-- **Caution**: Avoid noindex on important content pages
-- **With robots.txt**: robots.txt = path-level crawl control; noindex = page-level index control. Do **not** block noindex pages in robots.txt—crawlers must access the page to read the directive. Use both: robots for /admin/, /api/; noindex for /login/, /thank-you/, etc. See **robots-txt** for when to use which.
-- **nofollow ≠ noindex**: nofollow controls link equity only; it does **not** prevent indexing. To exclude from search, use noindex. See **page-metadata** for meta robots implementation.
-
-### Page Types That Typically Need Noindex
-
-| Category | Page Types | Typical Meta | Reason |
-|----------|------------|--------------|--------|
-| **Auth & Account** | Login, Signup, Password reset, Account dashboard | Login: `noindex,nofollow`; Signup: `noindex,follow` | No search value; login indexed = security risk; signup follow allows crawl of Privacy/Terms links |
-| **Admin & Private** | Admin, Staging, Test pages, Internal tools | `noindex,nofollow` | Not for public; avoid discovery |
-| **Conversion Endpoints** | Thank-you, Confirmation, Checkout success, Download gate | `noindex,follow` | Post-conversion; no SERP value; allow link equity |
-| **System & Utility** | 404, Internal search results, Faceted/filter URLs | `noindex,follow` or `noindex,nofollow` | Thin/duplicate; 404 = error state |
-| **Legal** | Privacy, Terms, Cookie Policy (optional) | Often `noindex,follow` | Low-value indexed; reduces clutter |
-| **Duplicate & Thin** | Printer-friendly, Parameter URLs, Near-duplicate | `noindex,follow` or canonical | Duplicate content; canonical preferred when possible |
-| **Low-Value** | Media kit, Feedback board (external), Thin press | `noindex` or index for brand queries | Case-by-case |
-
-**noindex,follow vs noindex,nofollow**: Use `noindex,follow` for most cases—excludes from SERP but allows link equity. Use `noindex,nofollow` only for login (security), staging, or temporary test pages.
-
-## Page Removal Decision Framework
-
-When intentionally removing a page from the web, choose the method based on whether a relevant alternative exists and whether the page should remain accessible:
-
-| Scenario | Method | Rationale |
-|----------|--------|-----------|
-| Has a closely related replacement page | **301 redirect** | Preserves accumulated link signals and user flow |
-| Content merged into a new page | **301 redirect** | Direct old URL to the new canonical location |
-| Permanently deleted, no alternative | **410 Gone** | Explicitly signals permanent removal to search engines |
-| Deleted, uncertain if permanent | **404 Not Found** | Safe default; can reinstate later if needed |
-| Still accessible but should not be indexed | **noindex** | Page remains available to users; excluded from SERP |
-
-**Before removing**: Check the URL's search traffic, backlinks, internal links, and conversion value. If the page has value, consider updating or merging rather than removing.
-
-**Common mistakes**:
-- 404-ing pages that have relevant alternatives (wastes accumulated signals)
-- Redirecting all deleted pages to the homepage (breaks user intent)
-- Creating redirect chains (A → B → C) instead of direct redirects
-- Removing pages without cleaning up internal links pointing to them
-- Using `robots.txt` to block noindex pages (crawler must access the page to read the noindex directive)
-
-**Post-removal cleanup**:
-1. Remove deleted URLs from XML sitemap; update and resubmit
-2. Update internal links to point directly to the final URL (avoid relying on redirects)
-3. For 301 redirects, ensure the target URL is in the sitemap
-4. In GSC, use URL Inspection to verify important pages; use Removals tool for temporary quick-hide (not permanent — use proper HTTP status or noindex)
-
-## Google Indexing API
-
-| Type | Typical use |
-|------|-------------|
-| JobPosting | Job boards |
-| BroadcastEvent | Live platforms |
-
-**Requirements**: Enable Indexing API, create service account, add owner in Search Console, request quota (default 200 URLs/day).
-
-## Output Format
-
-- **Action items**: Prioritized fixes
-- **References**: [Page indexing report](https://support.google.com/webmasters/answer/7440203)
+- Google Search Central — Page Indexing report: https://support.google.com/webmasters/answer/7440203
+- Google Search Central — Block Search indexing with `noindex`: https://developers.google.com/search/docs/crawling-indexing/block-indexing
+- Google Search Central — Robots meta tag and `X-Robots-Tag` specifications: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- Google Search Central — Indexing API quickstart & eligibility: https://developers.google.com/search/apis/indexing-api/v3/quickstart
+- Google Search Central — HTTP status codes: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
 
 ## Related Skills
 
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): Find and diagnose indexing issues in GSC
-- **robots-txt**: Path-level crawl control; when to use robots.txt vs noindex; do not block /_next/ or noindex pages
-- **page-metadata**: Meta robots implementation; noindex vs nofollow
-- **xml-sitemap**: Submit and maintain sitemap
-- **indexnow**: Faster indexing for Bing
-- **canonical-tag**: Resolve duplicate content
+- **robots-txt** — path-level crawl control and AI bot access
+- **site-crawlability** — redirects, HTTP status hygiene, pagination, crawl budget
+- **canonical-tag** — duplicate URL consolidation
+- **xml-sitemap** — canonical indexable URL submission
+- **rendering-strategies** — initial-HTML content and hydration visibility
+- **indexnow** — Bing and Yandex instant URL notification
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`) — GSC Coverage and URL Inspection workflows

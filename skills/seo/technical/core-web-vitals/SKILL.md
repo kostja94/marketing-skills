@@ -1,97 +1,59 @@
 ---
 name: core-web-vitals
-description: When the user wants to optimize Core Web Vitals, fix LCP, INP, or CLS issues. Also use when the user mentions "Core Web Vitals," "CWV," "LCP," "INP," "CLS," "FID," "page speed," "page performance," "Largest Contentful Paint," "Interaction to Next Paint," "Cumulative Layout Shift," or "Page Experience." For GSC CWV, use Open Analytics (google-search-console).
+description: Audits and optimizes Core Web Vitals (LCP, INP, CLS) using CrUX field data and lab diagnostics to improve page experience. For asset compression use image-optimization; for SSR/hydration use rendering-strategies; for mobile parity use mobile-friendly.
 metadata:
-  version: 1.0.2
+  version: 2.0.0
 ---
 
-# SEO Technical: Core Web Vitals
+# Core Web Vitals
 
-Guides optimization of Core Web Vitals (CWV)—Google's user experience metrics that affect search ranking. CWV are confirmed ranking factors for mobile and desktop.
+> Read `.context/{project}.md` first if present to align with framework stack, CDN/hosting, critical templates, and mobile vs. desktop traffic mix.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope (Technical SEO)
+| Concern | Owner |
+| --- | --- |
+| LCP, INP, and CLS diagnosis, CrUX vs. lab prioritization, runtime tuning | **core-web-vitals** |
+| Modern image formats, responsive `srcset`, compression, lazy-loading policy | **image-optimization** |
+| Initial-HTML delivery, SSR/RSC/streaming boundaries, hydration delays | **rendering-strategies** |
+| Mobile-first parity, viewport config, responsive overflow hygiene | **mobile-friendly** |
+| Redirect chain collapse and server response health | **site-crawlability** |
+| Sitewide GSC CWV URL-group tracking | [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`) |
 
-- **LCP** (Largest Contentful Paint): Loading performance; time to render largest content element
-- **INP** (Interaction to Next Paint): Responsiveness; replaced FID on March 12, 2024
-- **CLS** (Cumulative Layout Shift): Visual stability; unexpected layout shifts
+Never treat a single desktop Lighthouse score as a substitute for real-user CrUX field performance, and never remove analytics/consent scripts or alter CDN caching rules without explicit approval.
 
-## Target Thresholds (75th percentile, field data)
+## Inputs and Field vs. Lab thresholds
 
-| Metric | Target | Good | Needs Improvement | Poor |
-|--------|--------|------|-------------------|------|
-| **LCP** | ≤2.5s | ≤2.5s | 2.5–4.0s | >4.0s |
-| **INP** | ≤200ms | ≤200ms | 200–500ms | >500ms |
-| **CLS** | <0.1 | ≤0.1 | 0.1–0.25 | >0.25 |
+Google evaluates Core Web Vitals from real-user **CrUX** field data at the **75th percentile (p75)**, tracked separately for mobile and desktop. A high Lighthouse lab score does not guarantee passing field metrics across real devices, networks, and full-session user interactions.
 
-**Source**: [Google Page Experience](https://developers.google.com/search/docs/appearance/page-experience)
+| Metric | Measures | Good (p75) | Needs improvement | Poor |
+| --- | --- | --- | --- | --- |
+| **LCP** | Loading of main above-the-fold element (supporting **TTFB** `<=800ms`) | `<=2.5s` | `2.5–4.0s` | `>4.0s` |
+| **INP** | Responsiveness across the entire page visit lifecycle | `<=200ms` | `200–500ms` | `>500ms` |
+| **CLS** | Unexpected visual layout shifts during load and interaction | `<=0.1` | `0.1–0.25` | `>0.25` |
 
-## Initial Assessment
+## LCP, INP, and CLS remediation levers
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- **LCP (`<=2.5s`)**: Reduce **TTFB** (`<=800ms` via edge caching, CDN, or static/ISR routes). Ensure the LCP hero image or text block is present in initial server HTML (**rendering-strategies**), add `fetchpriority="high"` (or `<link rel="preload" as="image" fetchpriority="high">` when discovered late via CSS/JS), never set `loading="lazy"` on above-the-fold LCP media, inline critical CSS / defer non-critical styles, and serve AVIF/WebP via **image-optimization**.
+- **INP (`<=200ms`)**: Profile **Long Animation Frames (LoAF)** to isolate slow event callbacks and main-thread scripts (`>50ms` tasks). Break up heavy synchronous work with `scheduler.yield()` (or fallback yielding) and framework concurrent transitions (`useTransition`), defer or facade heavy third-party widgets, and batch DOM reads/writes to avoid forced layout thrashing.
+- **CLS (`<=0.1`)**: Set explicit `width`/`height` attributes or CSS `aspect-ratio` on all images, videos, and iframes. Reserve `min-height` containers for async ads, banners, and consent dialogs. Use `font-display: swap` or `optional` with fallback metric matching, and animate only compositor properties (`transform`, `opacity`) instead of `top`/`left`/`width`.
 
-Identify:
-1. **Tools**: GSC Core Web Vitals report, PageSpeed Insights, Chrome DevTools
-2. **Metrics**: Which metric is failing (LCP, INP, CLS)
-3. **Page type**: Hero, article, product, list—LCP candidate differs
+## Verification workflow and deliverable
 
-## LCP Optimization
+Inspect **GSC Core Web Vitals** URL-group reports (`Open Analytics`), **PageSpeed Insights** (CrUX field + Lighthouse mobile diagnostics), and **Chrome DevTools Performance** (LCP candidate waterfall, LoAF script attribution, and Layout Shift overlays under mobile throttling). Deliver findings separated into **observed** CrUX/lab metrics, **inferred** template causes, **proposed** impact-ranked fixes, and **unverified** 28-day post-deploy CrUX validation.
 
-LCP measures the time until the largest content element (image, video, or text block) is visible.
+## Primary references
 
-| Cause | Fix |
-|-------|-----|
-| **Slow server response** | Reduce TTFB; use CDN; optimize server |
-| **Render-blocking resources** | Defer non-critical CSS/JS; inline critical CSS |
-| **Large images** | WebP/AVIF; compress; `width`/`height` to prevent CLS; see **image-optimization** |
-| **Client-side rendering** | SSR/SSG for above-fold content; see **rendering-strategies** |
-| **Third-party scripts** | Load async; defer non-critical |
-
-**LCP candidates**: Hero image, large text block, video poster. Ensure above-fold images use `loading="eager"` (default); never lazy-load LCP.
-
-## INP Optimization
-
-INP measures responsiveness—time from user interaction to next paint. Replaced FID on March 12, 2024.
-
-| Cause | Fix |
-|-------|-----|
-| **Long-running JS** | Break tasks >50ms; use `requestIdleCallback`; Web Workers |
-| **Heavy event handlers** | Debounce/throttle; defer non-critical work |
-| **Main thread blocking** | Reduce third-party scripts; defer non-critical JS |
-| **Layout thrashing** | Batch DOM reads/writes; avoid forced reflows |
-
-## CLS Optimization
-
-CLS measures unexpected layout shifts.
-
-| Cause | Fix |
-|-------|-----|
-| **Images without dimensions** | Always set `width` and `height` attributes |
-| **Dynamic content** | Reserve space for ads, embeds; use `min-height` |
-| **Web fonts** | `font-display: optional` or `swap`; preload critical fonts |
-| **Animations** | Use `transform` instead of `top`/`left`/`width` |
-
-**Reserve space**: For images, ads, embeds—define dimensions before load. Avoid inserting content above existing content without reserved space.
-
-## Tools & Monitoring
-
-| Tool | Use |
-|------|-----|
-| **GSC** | Core Web Vitals report; URL grouping; field data |
-| **PageSpeed Insights** | Lab + field data; mobile + desktop |
-| **Chrome DevTools** | Performance panel; LCP element; layout shift overlay |
-
-## Output Format
-
-- **Current state**: Which metrics fail (LCP, INP, CLS)
-- **Prioritized fixes**: By impact
-- **References**: [Web Vitals](https://web.dev/vitals/), [Page Experience](https://developers.google.com/search/docs/appearance/page-experience)
+- web.dev — Web Vitals overview: https://web.dev/articles/vitals
+- web.dev — Optimize Largest Contentful Paint (LCP): https://web.dev/articles/optimize-lcp
+- web.dev — Optimize Interaction to Next Paint (INP): https://web.dev/articles/optimize-inp
+- web.dev — Optimize Cumulative Layout Shift (CLS): https://web.dev/articles/optimize-cls
+- Google Search Central — Understanding page experience: https://developers.google.com/search/docs/appearance/page-experience
 
 ## Related Skills
 
-- **image-optimization**: LCP image optimization; WebP; lazy loading (below-fold only)
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): CWV report; field data monitoring
-- **mobile-friendly**: Mobile-first indexing; mobile CWV targets
-- **rendering-strategies**: SSR/SSG for LCP; content in initial HTML
-- **site-crawlability**: Redirect chains waste crawl; fix for performance
+- **image-optimization** — WebP/AVIF compression, `srcset`, below-fold lazy loading
+- **rendering-strategies** — initial-HTML LCP visibility and SSR/RSC boundaries
+- **mobile-friendly** — mobile-first parity and viewport hygiene
+- **site-crawlability** — redirect chain cleanup and server error reduction
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`) — CrUX URL-group monitoring

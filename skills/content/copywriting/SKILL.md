@@ -1,110 +1,72 @@
 ---
 name: copywriting
-description: When the user wants to write or optimize short-form marketing copy—headlines, CTAs, ad copy, landing page copy, email copy. Also use when the user mentions "copywriting," "headline," "CTA copy," "ad copy," "landing page copy," "sales copy," "conversion copy," "PAS," "AIDA," "BAB," "copy formula," or "differentiation." For long-form article bodies (blog posts, guides), use article-content.
+description: Writes conversion-focused short-form copy (headlines, value propositions, CTAs, ads, emails) aligned with brand voice and verified proof. Use for persuasive messaging; use article-content for long-form guides or Pagina for page layouts.
 metadata:
-  version: 1.2.0
+  version: 2.0.0
 ---
 
 # Content: Copywriting
 
-Guides **short-form marketing copy**—ads, landing pages, email, CTAs. Copywriting frameworks (PAS, AIDA, BAB) provide structure for conversion-focused copy. For **article body content** (blog posts, guides, long-form), see **article-content**.
+> Read .context/{project}.md first if present to align with project brand voice, ICP, positioning, and approved proof points before drafting copy.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---|---|
+| Short-form conversion copy (headlines, value props, CTAs, objection handling) | **copywriting** |
+| Long-form articles, guides, and editorial bodies | **article-content** |
+| Brand voice, tone rules, and positioning guidelines | **branding** |
+| Landing page structures and multi-section page specs | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) |
+| Hero, CTA, and testimonial UI component templates | [Bricks](https://github.com/kostja94/bricks) (`hero-generator`, `cta-generator`, `testimonials-generator`) |
+| Paid campaign structure, bidding, and live ad budgets | **paid-ads-strategy**, **google-ads**, **meta-ads** |
+| Funnel telemetry and experiment tracking | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- **No fabricated claims or urgency**: Never invent conversion lift benchmarks, pricing discounts, countdown timers, scarcity counts, or customer reviews.
+- **No unauthorized live mutations**: Never publish CMS updates, push production copy changes, or launch/modify live paid spend without explicit user approval.
 
-Identify:
-1. **Context**: Ad, landing page, email, CTA, or general
-2. **Goal**: Awareness, consideration, conversion, retention
-3. **Audience**: ICP, stage, pain points
+## Value Proposition and Above-the-Fold Hierarchy
 
-## Copywriting Frameworks
+- **Answer four questions immediately**: Above-the-fold copy must clarify what the offer is, who it is for, the core outcome it delivers, and the next action.
+- **Lead with the inverted pyramid**: Place the primary value proposition and takeaway in the headline and subhead so scanners grasp the point before scrolling, avoiding vague slogans or "false floor" hero gaps.
+- **Maintain ad-to-page message match**: Mirror the exact promise, offer terms, and audience qualifier from the referring ad or email in the landing hero to prevent bounce and policy disapprovals.
+- **Draft scannable micro-structure**: Keep hero subheads concise, pair one core benefit per bullet, and isolate a single primary CTA from secondary navigation links.
+
+## Persuasion Frameworks and Proof-Led Objection Handling
 
 | Framework | Structure | Best For |
-|-----------|-----------|----------|
-| **PAS** | Problem → Agitation → Solution | Direct-response; sales pages; landing pages |
-| **AIDA** | Attention → Interest → Desire → Action | Story-driven; ads; emails; editorials |
-| **BAB** | Before (problem) → After (outcome) → Bridge (how) | Transformation; testimonials; case studies |
-| **FAB** | Features → Advantages → Benefits | Product pages; feature lists |
-| **4 U's** | Useful, Urgent, Unique, Ultra-specific | Headlines; subject lines |
+|---|---|---|
+| **PAS** | Problem -> Agitation -> Solution | Pain-led landing heroes, direct-response emails |
+| **AIDA** | Attention -> Interest -> Desire -> Action | Narrative ads, launch emails, social hooks |
+| **BAB** | Before -> After -> Bridge | Transformation blocks, customer proof snippets |
+| **FAB** | Features -> Advantages -> Benefits | Product comparisons, capability sections |
 
-### PAS (Problem, Agitation, Solution)
+- **Proof over hype**: Replace unsubstantiated superlatives ("best-in-class", "guaranteed overnight") with concrete product mechanics, documented capabilities, and user-approved customer outcomes.
+- **Address friction at decision points**: Proactively resolve top objections (onboarding effort, billing/cancellation terms, security, compatibility) adjacent to the CTA without hiding mandatory fees or renewal conditions.
 
-- **Problem**: Identify the reader's pain point clearly
-- **Agitation**: Intensify the emotional impact; make the problem feel urgent
-- **Solution**: Present your product/service as the answer
+## Accessible CTAs and Compliance Guardrails
 
-### AIDA (Attention, Interest, Desire, Action)
+- **Descriptive, accessible CTAs (WCAG 2.2)**: Use specific action-plus-outcome labels ("Start Free Trial", "Get Your Audit Checklist") instead of generic "Submit" or "Click Here" (SC 2.4.4, SC 2.4.6), and ensure visible button text matches the accessible name (SC 2.5.3).
+- **Consumer reviews and endorsements (FTC 16 CFR Parts 465 & 255)**: Never generate fake or AI-invented testimonials, condition incentives on positive sentiment, omit insider/material connection disclosures, or suppress negative feedback; disclose typical results alongside atypical case outcomes.
+- **Platform editorial and pricing truthfulness**: Follow standard grammar, capitalization, and punctuation (avoiding gimmicky symbols or all-caps), state business names accurately, and disclose subscription or renewal terms upfront.
 
-- **Attention**: Grab with a powerful headline or opening
-- **Interest**: Build engagement through facts, storytelling, or emotional appeals
-- **Desire**: Highlight benefits and how the product solves problems
-- **Action**: Include a clear call-to-action
+## Verification and deliverable
 
-### BAB (Before, After, Bridge)
+- **Pre-delivery checks**: Confirm alignment with `.context/{project}.md`, trace every statistic, quote, or deadline to a verified source, check ad-to-page message match, verify CTA specificity/WCAG label clarity, and strip unverified percentages or artificial urgency.
+- **Structured output**: Deliver selected framework rationale, 2-3 headline/subhead options, objection-aware body structure, and primary/secondary CTA variants, separating facts into **observed** (provided brand docs, verified metrics), **inferred** (audience pain or objection hypotheses), **proposed** (copy variants and A/B test hypotheses), and **unverified** (claims or proof needing owner confirmation).
 
-- **Before**: Current problem state
-- **After**: Desired outcome
-- **Bridge**: How your solution bridges the gap
+## Primary references
 
-## Headline Formulas
-
-| Formula | Example |
-|---------|---------|
-| **How to [outcome]** | "How to Double Your Conversions in 30 Days" |
-| **[Number] Ways to [benefit]** | "7 Ways to Reduce Churn Without Hiring" |
-| **[Who] + [benefit]** | "For Marketers Who Want to Ship Faster" |
-| **[Problem]? Here's [solution]** | "Struggling with SEO? Here's the Fix" |
-| **[Before] → [After]** | "From 0 to 10K Users in 90 Days" |
-| **The [adjective] [noun] for [audience]** | "The Ultimate Guide for SaaS Founders" |
-
-**Rules**: Front-load keywords; keep under 60 chars for SERP; avoid clickbait; match ad-to-page alignment.
-
-**Information gain (differentiation)**: Copy that restates what competitors say adds zero value. Lead with unique angle, proprietary data, or contrarian insight. "What does this headline/promise add that others don't?" See **article-content** for full information gain strategy in long-form.
-
-## Copy by Context
-
-| Context | Focus | Skills |
-|---------|-------|--------|
-| **Ad copy** | Hook, benefit, CTA; platform limits | paid-ads-strategy, google-ads, meta-ads |
-| **Landing page** | Headline, value prop, CTA; above fold | landing-page-generator, hero-generator |
-| **Email** | Subject line, preview, body, CTA | email-marketing |
-| **CTA** | Value-focused; action verb; avoid "Submit" | cta-generator |
-| **Article / blog** | Headline formulas, CTA copy; body → **article-content** | article-content, article-page-generator |
-
-## Ad copy vs Landing page copy
-
-| Element | Ad | Landing Page |
-|---------|-----|--------------|
-| **Promise** | Must match page headline | Same promise; expand on it |
-| **Length** | Concise; platform limits | Enough to explain value |
-| **CTA** | Click-through; "Learn More" | Conversion; "Start Free Trial" |
-
-**Avoid**: Ad promise not visible on page; mismatch increases bounce.
-
-## CTA Copy Best Practices
-
-- **Value-focused**: "Start Free Trial" not "Submit"
-- **Action verb**: "Get," "Try," "Download," "Join"
-- **Specific**: "Get Your Free Audit" not "Click Here"
-- **A/B test**: Color, copy, placement, size
-
-## Output Format
-
-- **Framework** (PAS, AIDA, BAB) recommendation
-- **Headline** options (2–3 variants)
-- **Body** copy structure
-- **CTA** copy options
-- **A/B test** suggestions (if applicable)
+- https://www.ecfr.gov/current/title-16/part-465 (FTC Rule on the Use of Consumer Reviews and Testimonials, 16 CFR Part 465)
+- https://www.ftc.gov/business-guidance/ (FTC Business Guidance: Endorsements, Influencers, and Reviews)
+- https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context (W3C WCAG 2.2 Understanding SC 2.4.4 Link Purpose)
+- https://support.google.com/adspolicy/answer/6021546 (Google Ads Editorial Standards Policy)
+- https://www.nngroup.com/articles/how-users-read-on-the-web/ (Nielsen Norman Group: How Users Read on the Web)
 
 ## Related Skills
 
-- **article-content**: Article body creation; applies PAS, AIDA, BAB to long-form; headline formulas for article titles
-- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Landing page copy and structure
-- [Bricks](https://github.com/kostja94/bricks) (`hero-generator`): Hero headline, subheadline, CTA
-- [Bricks](https://github.com/kostja94/bricks) (`cta-generator`): CTA design and copy
-- **paid-ads-strategy**: Ad copy frameworks (PAS, BAB, Social Proof)
-- **email-marketing**: Email subject lines, body copy
-- **branding**: Brand voice, tone consistency
+- **article-content**: Long-form editorial bodies, guides, and information-gain strategy
+- **branding**: Brand voice, tone rules, and positioning architecture
+- **conversion-optimization**: Funnel friction audits, A/B test prioritization, and UX experimentation
+- **paid-ads-strategy**: Channel-specific ad copy adaptation and message-match workflows
+- **email-marketing**: Lifecycle email sequences, subject lines, and preheader copy
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) and [Bricks](https://github.com/kostja94/bricks) (`hero-generator`, `cta-generator`): Page templates and modular UI copy components

@@ -1,102 +1,72 @@
 ---
 name: url-slug-generator
-description: When the user wants to create, optimize, or validate URL slugs for content pages. Also use when the user mentions "URL slug," "URL path," "blog URL," "article URL," "short URL," "clean slug," "permalink," "slug optimization," "URL structure," "SEO-friendly URL," "create URL slug," or "SEO slug." For site-wide URL policy, use url-structure.
+description: Generates and audits concise, lowercase hyphenated URL slugs for individual pages when drafting or revising permalinks. For site-wide path hierarchies and parameter policy, use url-structure; for duplicate consolidation, use canonical-tag.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Components: URL Slug
+# URL Slug Generator
 
-Guides creation of SEO-friendly URL slugs for blog posts, articles, and content pages. Research on 11.8M Google results shows shorter URLs tend to rank higher; position #1 URLs average 50–60 characters.
+> Read `.context/{project}.md` first if present to align with brand terminology, target locale, and existing URL conventions.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Scope
+| Concern | Owner | Boundary |
+|---------|-------|----------|
+| Per-page slug wording, casing, hyphens, and transliteration | **url-slug-generator** | Single path segment only; no site-wide routing changes |
+| Directory depth, trailing slashes, and query parameters | **url-structure** | Governs folder taxonomy and parameter handling |
+| Duplicate URL consolidation and `rel="canonical"` tags | **canonical-tag** | Governs canonical hints across existing URL variants |
+| Page templates and CMS route scaffolding | [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`, `blog-page-generator`, `products-page-generator`) | Implements page templates consuming clean slugs |
 
-- **URL slug**: The path segment after the base (e.g., `ai-people-search` in `/blog/ai-people-search`)
-- **Applies to**: Blog posts, articles, guides, category pages, product pages
+Do not cite unverified ranking-length percentages or fabricated traffic guarantees, do not invent audit metrics, and never modify live CMS routes, server rewrite rules, or production redirect tables without explicit approval.
 
-## Best Practices
+## Formatting and character rules
 
-### Length
+| Rule | Standard | Avoid |
+|------|----------|-------|
+| **Word separator** | Hyphens (`-`) treated as word breaks by Google | Underscores (`_`), spaces, dots, or run-together words |
+| **Casing** | Lowercase only (`a-z`, `0-9`, `-`) | Mixed or uppercase paths (URL paths are case-sensitive) |
+| **Transliteration** | Map Latin accents to ASCII (`cafe`, `jalapeno`) | Raw symbols or unencoded spaces violating RFC 3986 |
+| **Non-Latin scripts** | Transliterate to ASCII unless localized UTF-8 IRIs are required | Mixed encoding schemes or broken percent-encoding |
+| **Opaque tokens** | Descriptive words reflecting target audience language | Auto-generated IDs (`/post/12847`), UTM tags, or session IDs |
 
-| Guideline | Target |
-|-----------|--------|
-| **Slug length** | Under 60 characters total (including path prefix) |
-| **Word count** | 3–5 words |
-| **Principle** | Shorter = easier to read, share, remember; less truncation in SERPs; see **serp-features** |
+## Intent, conciseness, and evergreen naming
 
-**Example**: "The Complete Guide to AI Search Engine for Finding People" → `ai-people-search` (3 words) or `ai-search-finding-people` (4 words), not `ai-search-engine-finding-people-speed-discovery-outreach` (9 words, 51 chars).
+- **One primary intent per slug**: Align the slug with the page's core topic, title, and H1 so sibling pages do not cannibalize the same target intent.
+- **Condense without losing meaning**: Distill long titles to core concepts (typically 3–5 descriptive words) instead of pasting full headlines or stuffing keywords.
+- **Stop-word discretion**: Drop filler words (`the`, `a`, `an`, `and`, `or`) when meaning stays intact, but keep structural phrases like `how-to` or `vs` when they clarify intent.
+- **Omit years on evergreen pages**: Exclude dates or years (e.g., `-2026`) on evergreen guides so annual content updates do not require changing the URL; reserve dates for news or dated event archives.
 
-### Format
+## Changing live slugs and redirect safety
 
-| Rule | Do | Avoid |
-|------|-----|-------|
-| **Separators** | Hyphens (`-`) | Underscores (`_`), spaces, periods |
-| **Case** | Lowercase only | Mixed case (causes duplicate content) |
-| **Characters** | Letters (a-z), numbers (0-9), hyphens | Special chars |
-| **Stop words** | Remove when possible: the, a, and, or, to | Keep when needed: "how-to" |
+- **Stage 1:1 permanent redirects**: Changing an indexed slug requires a single-hop `301` or `308` redirect to the exact equivalent target; never bulk-redirect deprecated slugs to a homepage or unrelated category (risks Soft 404).
+- **Avoid redirect chains**: Point legacy URLs directly to the final destination and keep redirects active for at least one year per Google Search Central guidance.
+- **Sync downstream signals**: Update internal links, XML sitemaps, and self-referencing `rel="canonical"` tags whenever a slug changes.
 
-### Content
+## Slug generation workflow
 
-| Rule | Guideline |
-|------|-----------|
-| **Primary keyword** | Include near start; one focus per URL |
-| **Descriptive** | Clear what page is about from slug alone |
-| **No keyword stuffing** | One keyword mention is enough |
-| **No dates** | Omit unless time-specific (news, annual roundups) |
+1. Extract the primary intent or target phrase from the page brief or title.
+2. Trim non-essential modifiers and stop words while preserving core intent words.
+3. Normalize to lowercase ASCII with single hyphens (`-`) and strip leading/trailing hyphens.
+4. Check site-wide uniqueness against existing slugs and sibling intent boundaries.
+5. If revising a published URL, output the 1:1 `301`/`308` redirect pair alongside sitemap and canonical updates.
 
-### Non-ASCII Characters
+## Verification and deliverable
 
-| Scenario | Rule |
-|----------|------|
-| **Accented letters** | Convert to ASCII: é→e, ü→u, ñ→n, ç→c |
-| **Non-Latin scripts** | Use UTF-8 percent-encoding if required; prefer ASCII for compatibility |
-| **Example** | `jalapeno` not `jalapeño`; `cafe` not `café` |
+Validate syntax locally (`python -c "import re; assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug)"`) and verify live redirects before deploying (`curl -I <old-url>` confirms single-hop `301`/`308` to `<new-url>` returning `200`). Structure deliverables into **observed** (existing slugs, HTTP statuses, canonicals), **inferred** (intent overlap or truncation risks), **proposed** (recommended slugs, alternatives, and 1:1 redirect map), and **unverified** (untested server rewrites or live search impact).
 
-### Common Mistakes
+## Primary references
 
-- **Copy-pasting full title**: Summarize instead — long title → short slug
-- **Auto-generated IDs**: `/post/12847` — always customize
-- **Tracking params in slug**: UTM, session IDs — use query params separately
-- **Changing without redirect**: Always 301 from old to new slug
-
-## Slug Generation Workflow
-
-1. **Extract primary keyword** from title or target keyword
-2. **Summarize** in 3–5 words (don't copy full title)
-3. **Remove stop words** (the, a, and, or) unless needed for readability
-4. **Lowercase, hyphenate**, validate length < 60 chars
-5. **Check uniqueness** — no duplicate slugs site-wide
-
-## Examples
-
-| Title / Topic | ❌ Too long | ✅ Recommended |
-|---------------|-------------|-----------------|
-| AI Search Engine for Finding People: Speed vs. Discovery | `ai-search-engine-finding-people-speed-discovery-outreach` | `ai-people-search` or `ai-search-finding-people` |
-| The Ultimate SEO Checklist for 2025 | `the-ultimate-seo-checklist-for-2025` | `seo-checklist-2025` |
-| How to Increase Website Traffic | `how-to-increase-the-traffic-to-your-website` | `increase-website-traffic` |
-| Best Running Shoes for Marathon Training | `best-running-shoes-for-marathon-training-in-2025` | `best-running-shoes-2025` |
-
-## Output Format
-
-When creating or auditing a slug:
-
-- **Recommended slug** (3–5 words)
-- **Character count** (slug only)
-- **Primary keyword** included
-- **Alternatives** if multiple valid options
-
-- **Reference**: [Google URL structure guidelines](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+- [Google Search Central: URL Structure Best Practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+- [Google Search Central: Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- [Google Search Central: Consolidate Duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [IETF RFC 3986: Uniform Resource Identifier (URI) Generic Syntax](https://datatracker.ietf.org/doc/html/rfc3986)
+- [IETF RFC 3987: Internationalized Resource Identifiers (IRIs)](https://datatracker.ietf.org/doc/html/rfc3987)
 
 ## Related Skills
 
-- **url-structure**: URL hierarchy, site structure; references this skill for slug conventions
-- **canonical-tag**: When changing slugs, set up 301 redirects
-- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Article URL slugs
-- [Pagina](https://github.com/kostja94/pagina) (`blog-page-generator`): Blog post URL slugs
-- [Pagina](https://github.com/kostja94/pagina) (`glossary-page-generator`): Glossary term slugs
-- [Pagina](https://github.com/kostja94/pagina) (`products-page-generator`): Product page slugs
-- [Pagina](https://github.com/kostja94/pagina) (`customer-stories-page-generator`): Case study page slugs
-- [Pagina](https://github.com/kostja94/pagina) (`resources-page-generator`): Resource page slugs
-- [Pagina](https://github.com/kostja94/pagina) (`features-page-generator`): Per-feature page slugs
+- **url-structure**: Site-wide URL hierarchy, directory depth, trailing slashes, and parameter rules
+- **canonical-tag**: Duplicate URL consolidation and `rel="canonical"` annotations
+- **xml-sitemap**: Updating sitemaps when new slugs launch or old slugs redirect
+- **internal-links**: Updating internal anchor targets to point directly to final canonical URLs
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`, `blog-page-generator`, `products-page-generator`): Page templates and route generation using clean slugs

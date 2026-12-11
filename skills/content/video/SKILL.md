@@ -1,84 +1,71 @@
 ---
 name: video-marketing
-description: When the user wants to plan video marketing, create video scripts, or optimize for short-form or long-form video. Also use when the user mentions "video marketing," "video script," "short-form video," "long-form video," "TikTok script," "Reels script," "YouTube script," "video hook," or "video content strategy." For on-site video SEO, use video-optimization.
+description: Plans multi-format video content strategy, scripting, short-form hooks, long-to-short repurposing, and caption accessibility. Use youtube-seo for YouTube metadata, tiktok-captions for TikTok SEO, or video-optimization for site embeds.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Content: Video Marketing
+# Video Marketing
 
-Guides video marketing strategy and script creation for short-form and long-form content. Short-form commands ~82% of internet traffic with 2.5× more engagement than long-form; 71% of viewers decide within 3 seconds whether to continue. Use this skill when planning video content, writing scripts, or optimizing for platforms.
+> Read `.context/{project}.md` first if present to align with brand positioning, target audience, product claims, compliance rules, and active video channels.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+| --- | --- |
+| Multi-format video strategy, scripting, hooks, repurposing, caption accessibility | **video-marketing** |
+| YouTube channel metadata, CTR packaging, chapters, Shorts funnels | **youtube-seo** |
+| TikTok organic scripts, 3-layer search captions, 9:16 safe zones | **tiktok-captions** |
+| Website video Watch Pages, `VideoObject` schema, video sitemaps | **video-optimization** |
+| Paid video creative testing, bidding, and ad placements | **youtube-ads**, **tiktok-ads** |
+| Cross-channel video traffic and conversion attribution | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`, `traffic-analysis`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- Never cite unverified static engagement uplifts, retention percentages, or production pricing estimates as guarantees.
+- Never fabricate testimonials, customer reviews, product capabilities, or undisclosed paid or synthetic endorsements.
+- Never publish directly to live social accounts, mutate production video assets, or commit ad spend without explicit user approval.
 
-Identify:
-1. **Format**: Short-form (TikTok, Reels, Shorts) vs long-form (YouTube, webinar)
-2. **Goal**: Awareness, consideration, conversion, education
-3. **Platform**: TikTok, Instagram Reels, YouTube Shorts, YouTube long-form
+## Format Strategy: Short-Form Hooks vs. Deep Demos & Webinars
 
-## Short-Form vs Long-Form
+Select the video format by buyer stage and information density rather than forcing one edit across every channel:
 
-| Format | Length | Use | Platforms |
-|--------|--------|-----|-----------|
-| **Short-form** | 15–60 sec | Hooks, tips, UGC-style; 90% watch daily | TikTok, Reels, Shorts |
-| **Long-form** | 3–15+ min | Deep dives; tutorials; Gen Z discovers via short, engages with long | YouTube |
+| Format | Primary goal | Opening window | Core structure | Primary channels |
+| --- | --- | --- | --- | --- |
+| Short-form clip (`9:16` / `1:1`) | Top-of-funnel discovery, single takeaway | `0-3s` visual + verbal hook | Hook -> Context -> Proof/Payoff -> Next-step CTA | TikTok, Reels, YouTube Shorts |
+| Product demo / explainer | Feature evaluation, objection handling | `0-15s` outcome promise | Problem -> Live walkthrough -> Differentiator -> CTA | YouTube long-form, product pages |
+| Webinar / workshop | Authority building, multi-stakeholder education | `0-60s` agenda + stakes | Stakes -> Modular chapters -> Live Q&A -> Resource CTA | Live stream + on-demand replay |
 
-**Optimal short-form length**: 31–60 seconds for higher completion rates.
+- Keep short-form clips focused on one concrete problem or payoff; YouTube Shorts supports vertical and square uploads up to 3 minutes, while feed-first platforms favor tighter pacing when the takeaway is simple.
+- Use long-form demos and webinars where buyers need workflow proof, pricing context, or technical depth before converting.
 
-## Critical First 3 Seconds
+## Narrative Scripting & Long-to-Short Repurposing
 
-71% of viewers decide within 3 seconds whether to continue. Hook types:
+- **Short-form scripting (`0-3s` hook)**: Open with a specific visual state change or concrete claim (story-driven, contrarian, question, or result-focused) and skip channel intros. Pair PAS (Problem-Agitate-Solve) or Hook-Value-CTA with clean `9:16` framing so captions and focal subjects stay inside platform UI safe zones.
+- **Long-form scripting (`0-30s` hook)**: Confirm the title promise immediately, preview the core deliverable in the opening 30 seconds, and organize the body into self-contained modular sections so timestamps map cleanly to chapters for **youtube-seo** and Key Moments for **video-optimization**.
+- **Long-to-short repurposing pipeline**: Design webinars, interviews, and demos with clean isolated vocal audio and centered subject framing so discrete 20-60s insights stand alone without missing context. Export clean masters without cross-platform watermarks and re-time on-screen hooks rather than uploading raw horizontal crops.
 
-| Hook Type | Example |
-|-----------|---------|
-| **Story-driven** | "Three months ago, I had zero subscribers..." |
-| **Contrarian** | "Everyone says X. Here's why they're wrong." |
-| **Question** | "Why do 90% of startups fail at this?" |
-| **Result-focused** | "I went from 0 to 10K in 30 days. Here's how." |
+## Caption Accessibility & 2025-2026 Disclosure Compliance
 
-## Script Structure (Short-Form)
+- **WCAG 2.2 captioning and alternatives**: Provide accurate synchronized closed captions (`.srt`/`.vtt` or proofread platform tracks capturing dialogue, speaker changes, and meaningful sound cues) for prerecorded video (Level A) and live streams or webinars (Level AA). Add audio description or a descriptive transcript when on-screen actions or charts carry essential meaning (Level A/AA).
+- **Synthetic and altered media labels**: Disclose realistic AI-generated or meaningfully altered people, voices, places, or events using native platform controls (YouTube Studio altered/synthetic content settings; TikTok AI-generated content toggles and C2PA metadata). Routine edits such as color grading, noise cleanup, script brainstorming, and clearly stylized animation do not require realistic-media labels.
+- **Commercial and FTC endorsements**: For paid sponsorships, affiliate links, gifted products, or employee endorsements, place clear, plain-language disclosures (`Ad`, `Paid partnership`, `Sponsored`) inside the video itself—both verbally and as readable on-screen text—alongside native platform branded-content toggles rather than relying on buried captions or vague abbreviations.
 
-**Hook (0–3 sec)** → **Problem (3–15 sec)** → **Solution (15–45 sec)** → **CTA (final 5 sec)**
+## Verification and deliverable
 
-Achieves 70%+ completion for algorithmic boost. Frameworks: Hook-Value-CTA, AIDA, PAS, BAB.
+Before finalizing a video plan or script, check: (1) format-to-funnel alignment, (2) 2-3 hook variants matching the `0-3s` or `0-30s` opening window, (3) clean clip boundaries for long-to-short repurposing, (4) verified caption/transcript parity and safe-zone legibility, and (5) explicit commercial and synthetic-media disclosure flags. Separate final reporting into **observed** (existing channel assets, scripts, platform specs), **inferred** (retention risks, repurposing gaps), **proposed** (format mix, scripts, hooks, compliance edits), and **unverified** (post-publish watch time, completion rate, and conversion lift).
 
-## Platform-Specific Hooks
+## Primary references
 
-| Platform | Hook Length | Notes |
-|----------|-------------|-------|
-| **TikTok** | 2 seconds | High energy; 4,000-char captions for SEO |
-| **Instagram Reels** | 3 seconds | Polished aesthetics; penalizes TikTok watermarks |
-| **YouTube Shorts** | 3–5 seconds | Searchable titles; keyword-rich descriptions |
-
-## UGC-Style Content
-
-- **Authenticity > polish**: UGC-style generates 50%+ of engagement
-- **Trust**: 86% of consumers trust brands publishing UGC more than polished ads
-
-## Long-Form Script Structure
-
-- **Hook** (0–30 sec): Promise; why watch
-- **Intro** (30–60 sec): Context; what you'll cover
-- **Body**: Sections with clear transitions
-- **CTA**: Subscribe; link; next step
-- **Outro**: Recap; repeat CTA
-
-## Output Format
-
-- **Format** (short vs long) recommendation
-- **Hook** options (2–3 variants)
-- **Script** (timestamped if long-form)
-- **CTA** placement
-- **Platform** optimization notes
+- [YouTube Help: Get started creating YouTube Shorts](https://support.google.com/youtube/answer/10059070)
+- [YouTube Help: Disclosing use of altered or synthetic content](https://support.google.com/youtube/answer/14328491)
+- [W3C WCAG 2.2: Guideline 1.2 Time-based Media](https://www.w3.org/TR/WCAG22/#time-based-media)
+- [W3C WAI: Making Audio and Video Media Accessible](https://www.w3.org/WAI/media/av/)
+- [FTC: Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers)
 
 ## Related Skills
 
-- **tiktok-captions**: TikTok caption, video specs, script
-- **tiktok-ads**: TikTok ad creative
-- **content-marketing**: Video as content format; repurposing
-- **youtube-seo**: YouTube SEO, description, thumbnail (platform skill)
-- **video-optimization**: Website video SEO; VideoObject; video sitemap; Google prioritizes YouTube
+- **youtube-seo**: YouTube titles, thumbnails, descriptions, chapters, and Shorts-to-long-form funnels
+- **tiktok-captions**: TikTok organic scripts, 3-layer search captions, and `9:16` safe zones
+- **video-optimization**: Website video Watch Pages, `VideoObject` schema, and video sitemaps
+- **content-marketing**: Cross-channel editorial planning, distribution, and content repurposing
+- **podcast-marketing**: Audio-first episodes and video-podcast repurposing workflows
+- **influencer-marketing**: Creator briefs, UGC sourcing, and endorsement compliance

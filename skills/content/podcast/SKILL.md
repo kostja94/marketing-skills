@@ -1,87 +1,67 @@
 ---
 name: podcast-marketing
-description: When the user wants to plan, create, or market a podcast. Also use when the user mentions "podcast," "podcast strategy," "podcast SEO," "show notes," "podcast distribution," "Spotify podcast," "Apple Podcasts," "podcast discoverability," "PodcastEpisode schema," or "podcast repurposing." For show notes, use article-content.
+description: Plans owned podcast launches, guest pitching tours, show-note SEO, transcripts, video clip repurposing, and listener attribution. Use for podcast growth, RSS distribution, or sponsorship compliance; for long-form companion articles, use article-content.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Content: Podcast
+# Podcast Marketing
 
-Guides podcast strategy, content creation, distribution, marketing, and SEO. Podcasts compete in a crowded space (3M+ active shows, 500M+ listeners globally); discoverability is the primary challenge. Discovery channels: ~32% search engines, ~28% podcast apps, ~24% social media, ~16% word-of-mouth.
+> Read `.context/{project}.md` first if present to align with target listener personas, show goals, hosting stack, and compliance rules; do not invent a parallel context store.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---------|-------|
+| Owned show positioning, launch cadence, and guest pitching tours | **podcast-marketing** |
+| Show-note structure, `<podcast:transcript>` RSS setup, and clip repurposing | **podcast-marketing** |
+| Vanity-URL, promo-code, and survey attribution design | **podcast-marketing** |
+| Long-form companion blog posts and editorial articles | **article-content** |
+| `PodcastSeries` / `PodcastEpisode` JSON-LD implementation | **schema-markup** |
+| Video production workflows, YouTube optimization, and PR outreach | **video-marketing**, **youtube-seo**, **public-relations** |
+| Show landing/media-kit pages and web conversion/survey telemetry | [Pagina](https://github.com/kostja94/pagina), [Open Analytics](https://github.com/kostja94/open-analytics) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Do not invent download, listener-share, or CPM/ROI benchmarks as guarantees, fabricate guest/listener reviews or unsubstantiated product claims, or mutate live RSS feeds, directory settings, or paid sponsorship spends without explicit user approval.
 
-Identify:
-1. **Stage**: Planning, launching, growing
-2. **Format**: Interview, solo, co-hosted, narrative
-3. **Niche**: Target audience, listener personas
-4. **Goals**: Downloads, authority, lead gen, repurposing
+## Owned Show Launch vs. Guest Pitching Tour
 
-## Content Strategy
+Choose the motion that matches resources and timeline before producing assets:
+- **Owned show launch**: Builds durable subscriber equity and first-party feed control; requires consistent episode packaging (premise, recurring segment structure, cover art, RSS host, and show-note hub) plus cross-promotion via feed swaps and trailer drops.
+- **Guest pitching tour**: Captures existing niche audiences without production overhead; build a targeted show shortlist, pitch episode-specific angles tied to recent host topics (not generic bios), deliver concrete listener takeaways, and route listeners to one dedicated campaign URL on [Pagina](https://github.com/kostja94/pagina) (campaign landing pages).
 
-| Element | Guideline |
-|---------|-----------|
-| **Niche focus** | Define audience through listener personas; tailored content cuts through noise |
-| **Quality over gimmicks** | Sticky, unique, valuable content; most hosts see major growth after 5–6 months of consistency |
-| **Episode structure** | Intro, main content, CTA; consistent format aids retention |
+## Show-Note SEO, Transcripts, and Multi-Platform Distribution
 
-## Distribution & Discovery
+- **Web SEO and schema**: Publish crawlable show-note pages with episode summaries, named entities, timestamps, and `PodcastSeries` / `PodcastEpisode` markup (**schema-markup**). Keep concise episode copy aligned with **copywriting** and expand pillar topics via **article-content**.
+- **RSS transcripts (`<podcast:transcript>`)**: Add `<podcast:transcript>` inside each RSS `<item>` using publicly reachable ASCII URLs; WebVTT (`text/vtt`) is preferred over SRT. In Apple Podcasts Connect, set **Display transcripts I provide** when supplying custom VTT files, and note that dynamically inserted ads can desync fixed timestamps. Verify each app's current listener vs. creator transcript features in official docs rather than assuming a directory lacks native support.
+- **Video-podcast distribution**: YouTube RSS ingestion converts audio feeds into static-image videos, does not auto-sync post-publish RSS edits, and prohibits traditional embedded ad breaks in ingested feeds. Spotify for Creators native video stays on Spotify while outbound RSS carries audio only. Upload full video natively to YouTube Studio and Spotify for Creators, and repurpose vertical highlights with **video-marketing** and **youtube-seo**.
 
-| Channel | Share | Optimization |
-|---------|-------|---------------|
-| **Search engines** | ~32% | Transcripts, show notes, SEO-optimized titles/descriptions |
-| **Podcast apps** | ~28% | Title, description, cover art; category selection |
-| **Social media** | ~24% | Clips, quotes, repurposed content |
-| **Word-of-mouth** | ~16% | Cross-promotion, guest appearances |
+## Attribution, Measurement, and Sponsorship Compliance
 
-**Multi-channel**: Repurpose across platforms to multiply discovery surface.
+- **Attribution stack**: Pair memorable vanity redirects (`domain.com/podcast`), episode or show-specific promo codes, and a mandatory post-purchase or signup survey ("How did you hear about us?") tracked in [Open Analytics](https://github.com/kostja94/open-analytics) (funnel and survey attribution). Keep RSS download/listen metrics strictly separate from self-reported survey share rather than merging them into one channel ranking.
+- **FTC Endorsement Guides (16 CFR Part 255)**: Disclose material connections (paid host-read ads, gifted products, affiliate links/codes, equity) clearly and audibly *before or during* the spoken endorsement—show-note disclosures alone are insufficient. Carry unambiguous sponsorship disclosures onto clipped social videos, and ensure host claims remain honest and substantiated.
 
-## SEO for Podcasts
+## Verification and deliverable
 
-Search engines cannot listen to audio. Text-based content is essential:
+Before finalizing a plan or launch package, run concrete checks where applicable:
+1. Inspect live RSS headers and `<podcast:transcript>` URLs (`curl -sI <feed_or_vtt_url>`) for `200 OK` and valid `text/vtt` MIME delivery.
+2. Validate `PodcastSeries` / `PodcastEpisode` JSON-LD on published show-note URLs and confirm transcript/video settings in Apple Podcasts Connect, Spotify for Creators, and YouTube Studio.
+3. Audit sponsorship scripts and clip cuts for audible + visual 16 CFR Part 255 disclosures and live vanity-URL redirects.
 
-| Element | Guideline |
-|---------|-----------|
-| **Transcripts** | Full or key-moment transcripts; indexable, accessible |
-| **Show notes** | SEO-optimized; pull organic search traffic; include keywords naturally |
-| **Titles** | ≤60 chars; keywords; engaging language |
-| **Descriptions** | Episode-specific; keywords; voice-search friendly |
-| **Backlinks** | Build links to show notes, guest posts, directory listings |
+Report findings and recommendations separated into **observed** (verified feed/page/platform state), **inferred** (audience/channel trade-offs), **proposed** (editable rollout plan), and **unverified** (platform behaviors or attribution baselines not yet tested).
 
-**Schema**: Use **PodcastEpisode** and **PodcastSeries** for rich results. See **schema-markup** for implementation.
+## Primary references
 
-## Cross-Promotion & Partnerships
-
-| Tactic | Use |
-|--------|-----|
-| **Feed drops** | Swap episodes with similar-sized podcasts |
-| **Ad swaps** | Promote each other's shows |
-| **Guest appearances** | Tap into pre-existing engaged audiences |
-
-## Repurposing
-
-| Format | Use |
-|--------|-----|
-| **Clips** | Short-form for social (TikTok, YouTube Shorts, X) |
-| **Blog posts** | Expand show notes; pillar content |
-| **Newsletter** | Episode summaries, key takeaways |
-| **Quotes** | Pull quotable moments for social |
-
-## Output Format
-
-- **Strategy** (niche, format, distribution mix)
-- **SEO checklist** (transcripts, show notes, schema)
-- **Launch checklist** (cover art, description, category, RSS)
-- **Repurposing plan** (clips, blog, newsletter)
+- [Apple Podcasts: Transcripts on Apple Podcasts](https://podcasters.apple.com/support/5316-transcripts-on-apple-podcasts)
+- [Spotify for Creators: Managing Episode Transcripts](https://support.spotify.com/us/creators/article/managing-episode-transcripts-on-spotify/)
+- [Podcast Index: Podcast Namespace Specification](https://github.com/Podcastindex-org/podcast-namespace)
+- [Schema.org: PodcastEpisode](https://schema.org/PodcastEpisode)
+- [FTC: Endorsements, Influencers, and Reviews (16 CFR Part 255)](https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews)
 
 ## Related Skills
 
-- **schema-markup**: PodcastEpisode, PodcastSeries schema
-- **video-marketing**: Video content; podcast-to-video repurposing
-- **copywriting**: Show notes, episode descriptions, social copy
-- **content-marketing**: Content strategy, repurposing framework
-- **youtube-seo**: If publishing podcast to YouTube
+- **article-content**: Expanding episode insights into standalone SEO articles
+- **schema-markup**: Implementing `PodcastSeries` and `PodcastEpisode` structured data
+- **video-marketing**: Video-podcast production and short-form clip workflows
+- **youtube-seo**: Optimizing native video-podcast episodes and Shorts on YouTube
+- **public-relations**: Guest-tour media pitching and host outreach
+- **copywriting**: Episode titles, hooks, show notes, and host-read CTA scripts

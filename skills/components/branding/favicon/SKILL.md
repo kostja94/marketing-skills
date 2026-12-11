@@ -1,103 +1,75 @@
 ---
 name: favicon-generator
-description: When the user wants to implement, optimize, or audit favicon and app icons. Also use when the user mentions "favicon," "app icon," "browser icon," "touch icon," "PWA icon," "favicon sizes," "apple-touch-icon," "favicon.ico," "site icon," or "tab icon." For visual system, use brand-visual-generator.
+description: Generates and audits multi-platform favicons, touch icons, and web manifest icons. Use when implementing browser tab, iOS home screen, PWA, or Google Search icons. For brand mark creation, use brand-visual-generator; for logo components, use Bricks.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Components: Favicon
+# Favicon Generator
 
-Guides favicon and app icon implementation for brand consistency across browser tabs, bookmarks, mobile home screens, and **Google Search results**. Favicons help users identify sites; missing or incorrect icons hurt trust.
+> Read `.context/{project}.md` first if present to align with active brand visual guidelines, framework routing, and domain architecture.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---------|-------|
+| Multi-platform tab, iOS touch, PWA manifest, and SERP icon setup | `favicon-generator` (this skill) |
+| Core brand mark design, palette, and typography rules | **brand-visual-generator** |
+| Reusable UI logo components and layout primitives | [Bricks](https://github.com/kostja94/bricks) (`logo-generator`) |
+| Social link preview cards (OG / X) | **open-graph**, **twitter-cards** |
+| Crawl permissions and homepage URL indexing | **robots-txt**, **indexing** |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Do not invent static CTR/ranking benchmarks, fabricate audit results or user claims, or push live DNS, CDN, or production repository mutations without explicit user approval.
 
-Identify:
-1. **Tech stack**: Next.js, WordPress, static HTML, etc.
-2. **PWA**: Is the site a PWA or planning to be?
-3. **Existing assets**: Logo, icon files
+## Minimal multi-platform icon stack
 
-## Required Sizes
+Ship a lean, standards-compliant set instead of legacy multi-dozen PNG bundles:
 
-| Size | Use |
-|------|-----|
-| **16x16** | Browser tabs, standard displays |
-| **32x32** | Retina/HiDPI browser tabs |
-| **180x180** | Apple Touch Icon (iOS home screen); no transparency |
-| **192x192** | Android Chrome home screen, PWA launcher |
-| **512x512** | PWA splash screens, adaptive icons |
+| Asset | Spec | Purpose |
+|-------|------|---------|
+| `icon.svg` | Square vector, embedded `@media (prefers-color-scheme: dark)` CSS | Crisp scaling across modern desktop tabs |
+| `favicon.ico` | Multi-resolution 16x16, 32x32, and 48x48 (or 32x32+48x48) | Legacy desktop fallback |
+| `apple-touch-icon.png` | 180x180 PNG, opaque background, sharp corners | iOS/iPadOS Home Screen (OS masks corners) |
+| `icon-192.png` / `icon-512.png` | Square PNGs (`"purpose": "any"`) in `site.webmanifest` | Android/Chrome/PWA install surfaces |
+| `icon-maskable-512.png` | 512x512 opaque PNG (`"purpose": "maskable"`), logo in center 80% | Adaptive OS icon masks without clipping |
 
-**Optional**: 48x48, 96x96, 120x120, 152x152, 167x167, 256x256 for broader coverage.
-
-## Formats
-
-| Format | Use |
-|--------|-----|
-| **SVG** | Modern browsers; scalable; supports dark mode via media queries; lightweight |
-| **PNG** | High-DPI; explicit sizes; easy to generate; required for Apple Touch Icon |
-| **ICO** | Legacy; bundles multiple sizes; fallback for older browsers |
-
-**Recommended**: Provide SVG + PNG fallbacks. Never skip Apple Touch Icon (180x180); iOS shows a generic screenshot without it.
-
-## Google Search (SERP Display)
-
-See **serp-features** for SERP feature types and optimization.
-
-Favicons can appear in Google Search results next to your site's listings. [Google Search Central](https://developers.google.com/search/docs/appearance/favicon-in-search) requirements:
-
-| Requirement | Guideline |
-|-------------|-----------|
-| **Placement** | Add `<link rel="icon" href="/path/to/favicon.ico">` to **homepage** header |
-| **One per hostname** | One favicon per hostname; `example.com` and `code.example.com` are separate; `example.com/sub-site` shares the same favicon |
-| **Crawlability** | Googlebot-Image must crawl favicon; Googlebot must crawl homepage; do not block either in robots.txt |
-| **Shape** | Square (1:1 aspect ratio); minimum 8x8px; **preferably >48x48px** for quality across platforms |
-| **Stable URL** | Do not change favicon URL frequently |
-| **Appropriate** | No inappropriate content (pornography, hate symbols); Google may replace with default icon |
-| **Timing** | Crawling can take days to weeks; use Search Console URL Inspection to request indexing |
-
-**Supported rel values**: `icon`, `shortcut icon`, `apple-touch-icon`, `apple-touch-icon-precomposed`. **href** can be relative (`/favicon.ico`) or absolute; favicon can be hosted on CDN.
-
-## Implementation
-
-### HTML Link Tags
+HTML `<head>` reference markup (declare `sizes="32x32"` on the `.ico` link so Chromium prefers `icon.svg`):
 
 ```html
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 ```
 
-### Next.js
+In Next.js App Router, place `favicon.ico` at `app/favicon.ico` and `icon.svg` / `apple-icon.png` / `manifest.ts` inside `app/` so metadata routes emit tags automatically.
 
-Place in `/app`: `favicon.ico`, `icon.png`, `apple-icon.png`. Next.js auto-generates tags.
+## Google Search SERP favicon rules
 
-### PWA Manifest
+- **Placement and scope**: Declare `<link rel="icon">` (or `shortcut icon` / `apple-touch-icon`) in the **homepage** `<head>`. One favicon applies per hostname (`news.example.com` can differ from `example.com`; `/blog` cannot).
+- **Dimensions and formats**: Square `1:1` aspect ratio, minimum `8x8`px, and a multiple of `48x48`px (48, 96, 144) recommended for raster icons; SVG requires no fixed pixel size. Supported raster formats include ICO, PNG, GIF, JPEG, BMP, PPM, and TIFF.
+- **Crawlability and stability**: Both `Googlebot` (homepage) and `Googlebot-Image` (icon file or CDN URL) must be unblocked in `robots.txt` and require no auth. Keep the icon URL stable and appropriate; meeting guidelines confers eligibility, not guaranteed SERP display.
 
-Include `icons` array in `manifest.json` with 192x192 and 512x512 for maskable icons.
+## Verification and deliverable
 
-## Best Practices
+Run targeted local checks before handoff:
+1. Verify `<head>` emits `icon.svg`, `favicon.ico`, `apple-touch-icon`, and `manifest` links, and confirm HTTP `200` with matching `Content-Type` (`image/svg+xml`, `image/x-icon`, `image/png`, `application/manifest+json`) via `curl -I`.
+2. Inspect `site.webmanifest` in Chrome DevTools (`Application > Manifest`) for separate `"any"` and `"maskable"` entries, test SVG `prefers-color-scheme: dark` contrast, and check `robots.txt` + URL Inspection for crawlability.
 
-- **Simplicity**: At 16x16, complex details are illegible; use simplified logo mark; design for brand recognition in SERPs
-- **Consistency**: Favicon should match logo/brand (logo-generator, brand-visual-generator)
-- **Cache**: Use long cache; version for updates (e.g. `/favicon.ico?v=2`)
-- **Tools**: RealFaviconGenerator, favicon.io, or favicons npm package for automation
-- **Test**: Check across browsers, dark mode, and Search Console (favicon may take days to weeks to appear)
+Structure every audit or implementation report into four distinct sections: **observed** (inspected files, headers, and manifest output), **inferred** (likely browser/SERP rendering behavior from config), **proposed** (exact tag, asset, or manifest edits), and **unverified** (live Google SERP re-crawl timing or uninspected production CDN headers).
 
-## Output Format
+## Primary references
 
-- **Size** checklist (16, 32, 180, 192, 512; >48x48 for Google Search)
-- **Format** recommendations (SVG, PNG, ICO)
-- **Implementation** notes per tech stack (homepage header placement)
-- **Google Search** checklist (crawlability, stable URL, appropriate content)
-- **Manifest** (if PWA)
+- [Google Search Central: Define a favicon](https://developers.google.com/search/docs/appearance/favicon-in-search)
+- [MDN: Web App Manifest icons](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/icons)
+- [web.dev: Adaptive icon support with maskable icons](https://web.dev/articles/maskable-icon)
+- [Next.js: App Icons file conventions](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons)
 
 ## Related Skills
 
-- [Bricks](https://github.com/kostja94/bricks) (`logo-generator`): Favicon typically derived from logo; consistent branding
-- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Media kit should include favicon or link to brand assets
-- **brand-visual-generator**: Visual identity; favicon aligns with brand colors and mark
-- **indexing**: Favicon requires crawlable homepage; URL Inspection for indexing
+- **brand-visual-generator**: Define source logo mark and light/dark color tokens before exporting icons
+- **serp-features**: Audit broader SERP presentation alongside site favicons
+- **robots-txt**: Ensure `Googlebot` and `Googlebot-Image` can crawl homepage and icon paths
+- **indexing**: Request homepage re-indexing after stable favicon updates
+- **open-graph**: Configure social share preview images separately from tab and PWA icons
+- [Bricks](https://github.com/kostja94/bricks) (`logo-generator`): Build reusable UI logo components matching the icon mark

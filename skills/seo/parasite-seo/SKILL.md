@@ -1,127 +1,65 @@
 ---
 name: parasite-seo
-description: When the user wants to choose or execute third-party platform SEO (high-authority sites for rankings or backlinks). Also use when the user mentions "parasite SEO," "parasitic SEO," "barnacle SEO," "hosted content," "third-party publishing," "Medium SEO," "Reddit SEO," "GitHub parasite SEO," "LinkedIn Pulse SEO," "high-authority platforms," "distributed authority," "borrow domain authority," or "rank without own website." For GitHub-specific playbooks, use github. For Medium.com posts, use medium-posts. For Grokipedia, use grokipedia-recommendations. For AI answer-engine visibility (not platform selection), use generative-engine-optimization.
+description: Evaluates and plans third-party hosted publishing where pages rank or earn citations on external host domains, while avoiding Google Site Reputation Abuse. For earning backlinks to your own domain, use link-building.
 metadata:
-  version: 1.1.0
+  version: 2.0.0
 ---
 
-# SEO: Parasite SEO
+# Parasite SEO and third-party hosted visibility
 
-Guides parasite SEO (also "barnacle SEO")—publishing optimized content on high-authority third-party platforms (Medium, Reddit, LinkedIn, Grokipedia, etc.) to leverage their domain strength for rankings and backlinks, bypassing the need to build your own site's authority from scratch.
+Third-party hosted visibility evaluates when publishing on an external host domain can safely earn search rankings or AI citations for the host URL itself—strictly as a supplement to, never a substitute for, building owned-domain authority.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## What Is Parasite SEO
+| Concern | Owner |
+|---|---|
+| Site Reputation Abuse / separate-section risk, host durability, compliant third-party surface selection | **parasite-seo** |
+| Earning inbound backlinks, outreach, guest-posting-for-links, Digital PR, referring-domain growth | **link-building** |
+| Auditing existing inbound link profiles and anchor distributions | **backlink-analysis** |
+| Platform-specific publishing execution | **github**, **linkedin-posts**, **youtube-seo**, **reddit-posts**, **medium-posts** |
+| Community participation and broader non-search distribution mix | **community-forum**, **distribution-channels** |
 
-**Parasite SEO** = Placing content on high-authority platforms to leverage their domain strength for rankings and AI citation. Part of "Distributed Authority Engineering."
+Do not handle backlink outreach or link-acquisition campaigns here; route owned-domain link building to **link-building**. Never recommend multi-tier link schemes, link buying, rented spam directories, or stealth manipulation of public share URLs or AI wikis, and never promise page-one rankings within days.
 
-Instead of waiting months for your own domain to gain trust, you publish on established platforms that Google already trusts. Content can rank on page one within days rather than months because Google crawls these platforms frequently and inherits their domain trust.
+## Policy reality and host durability
 
-**Best for**: Beginners testing niches; local businesses needing quick leads; demand validation; supplementing traditional SEO.
+- **Google Site Reputation Abuse**: publishing third-party pages on a host domain to exploit the host's ranking signals violates Google spam policy **regardless of first-party involvement or editorial oversight**. Manual actions suppress violating sections (outside the EEA; inside the EEA, enforcement separates affected sections so they rank independently on their own merits).
+- **Independent section evaluation**: apart from spam penalties, Google's ranking systems algorithmically isolate sections that are independent or starkly different from a host's main content as standalone sites—stripping site-wide authority inheritance without issuing a manual action notice.
+- **Short-window hosts and AI citation volatility**: public AI chat/notebook share URLs and speculative AI wikis (such as Grokipedia, which suffered steep visibility losses) behave as temporary inventory that hosts frequently `noindex`, gate, or shut down, or that collapses in core updates. In AI search, **citation does not equal recommendation**: self-promotional third-party listicles often lose AI citations when Google visibility drops and frequently get cited while competitors are recommended.
+- **Structural host risks**: default `nofollow`/`ugc` outbound links, abrupt account bans or paywalls, loss of brand control, and zero compounding equity on your own domain.
 
-## Why It Works
+## Inputs and compliant host selection
 
-| Factor | Effect |
-|--------|--------|
-| **Domain authority** | Platforms (DA 90+) rank faster than new sites |
-| **Crawl frequency** | Google crawls Reddit, Medium, LinkedIn often |
-| **AI citation** | ChatGPT, Perplexity cite Reddit, Quora, wikis |
-| **UGC preference** | Algorithm updates favor UGC platforms as trustworthy |
-| **Technical foundation** | High-authority sites have strong technical SEO, fast load, good UX |
+Read root `{project}.md` when present and load only relevant modules; otherwise use verified project material and record unknowns (target audience, B2B/dev/consumer model, owned-site baseline, and whether the goal is host-URL visibility vs. owned-domain backlinks—if backlinks are the goal, stop and route to **link-building**).
 
-## Platform Tiers
+Favor **compliant first-party presence under owned brand or creator identities** over rented/parasitic directories:
 
-*Platform examples are illustrative only. No endorsement implied.*
+| Platform | Best fit | Execution skill & guardrails |
+|---|---|---|
+| **GitHub** | Open-source tooling, technical docs, releases, awesome-list contributions | **github**; genuine code/docs utility only |
+| **YouTube** | Product demos, tutorials, visual comparisons | **youtube-seo**; video search and AI discovery |
+| **LinkedIn Articles** | B2B thought leadership under verified company/founder profiles | **linkedin-posts**; follow platform and editorial standards |
+| **Reddit & vertical communities** | Authentic discussions, benchmarks, and problem-solving | **reddit-posts**, **community-forum**; obey sub rules and disclose affiliations |
+| **Medium / syndication** | Long-form essays or cross-posted guides | **medium-posts**; set `canonical` to owned original when republishing and account for paywall/crawler limits |
 
-| Tier | Platform type | Examples | GEO / AI citation |
-|------|---------------|----------|-------------------|
-| **Tier 1** | GEO authority | Medium, Reddit, LinkedIn Articles, Quora | Very high |
-| **Tier 2** | Technical authority | GitHub, Stack Overflow, Dev.to | High; expertise signals |
-| **Tier 3–6** | Controlled / entity / wiki | WordPress.com, Blogger, HN, Grokipedia | Varies |
+Keep core commercial and comparison pages canonical on your own domain, disclose commercial relationships clearly, and never treat external host URLs as owned-domain competitive baselines.
 
-### Platform Notes
+## Deliverable
 
-| Platform | Use case | Notes |
-|----------|----------|-------|
-| **LinkedIn Pulse** | B2B, agencies, professional content | Keywords in headlines; often ranks above corporate blogs |
-| **Medium** | How-to, thought leadership | Use canonical link if reposting; storytelling works |
-| **Reddit** | Product reviews, alternatives, discussions | Comprehensive guides; upvoted threads rank well |
-| **Quora** | Q&A, long-tail informational | Answer industry questions; link to resources naturally |
-| **YouTube** | Video search, how-to, reviews | Titles, descriptions, tags; watch time matters |
-| **GitHub** | Repos, README, Pages, gists, awesome lists | Tier 2 technical authority; very high AI citation; see **github** |
-| **Grokipedia** | AI encyclopedia | See **grokipedia-recommendations** for contribution flow |
-| **Free web builders** | WordPress.com, Wix | Indexable content; lower authority than above |
+Report scope, policy and durability verdict (Site Reputation Abuse, separate-section, and short-window host risk check), explicit boundary routing (confirming owned-domain link goals route to **link-building**), recommended compliant host platforms with native formats, owned-site conversion/canonical flow, and platform lock-in mitigations (*observed* vs. *proposed*).
 
-## Keyword & Content Strategy
+## Primary references
 
-| Element | Practice |
-|---------|----------|
-| **Keyword targeting** | Intent-driven; mid-competition and long-tail; clear monetization potential |
-| **Content depth** | 1,500+ words for competitive keywords; comprehensive coverage |
-| **Keyword placement** | Primary keyword in title and first 100 words; headers, subheadings, body |
-| **Semantic relevance** | Natural language; avoid keyword stuffing |
-| **Content clustering** | Create clusters around topics; link related articles within platform |
-
-## On-Page Optimization
-
-| Element | Practice |
-|---------|----------|
-| **Title** | Target keyword; platform + search-optimized |
-| **Meta / description** | Where allowed; keyword usage |
-| **Internal links** | Link to other parasite content on same platform |
-| **Visuals** | Images, infographics, videos improve engagement |
-| **CTA** | Strong, relevant call-to-action |
-
-## Link Building Through Parasite SEO
-
-| Tactic | Purpose |
-|--------|---------|
-| **Tier-2 backlinks** | Build links from Web 2.0s, guest posts pointing to your parasite content |
-| **Strategic linking** | Link from parasite content to owned site; natural, not spammed |
-| **Cross-platform linking** | Link related content across platforms; network effect |
-
-## Advanced Techniques
-
-| Technique | Use |
-|-----------|-----|
-| **Content clustering** | Multiple related articles on same platform; topical authority |
-| **Cross-platform syndication** | Adapt core content per platform; different keywords; avoid duplicate content |
-| **Keyword layering** | Multiple related keywords in one piece; maximize ranking potential |
-
-## Risks & Compliance
-
-| Risk | Mitigation |
-|------|------------|
-| **Google Site Reputation Abuse (2024)** | Targets manipulative third-party content. Ensure genuinely useful content; not purely for link/mention manipulation. |
-| **Platform bans** | Spammy, promotional content gets removed; accounts suspended |
-| **Duplicate content** | Use canonical when republishing; avoid thin content |
-| **Over-optimization** | Prioritize user value over aggressive optimization |
-
-## Common Mistakes
-
-| Mistake | Avoid |
-|---------|-------|
-| **Quality neglect** | Low-quality, thin content doesn't sustain; harms SEO |
-| **Policy violations** | Check platform guidelines; adhere to policies |
-| **Short-term tactics** | Build sustainable relationships; create value consistently |
-
-## Output Format
-
-- **Platform selection** (match to intent and audience)
-- **Keyword strategy** (intent, long-tail, placement)
-- **Content structure** (depth, clustering, per-platform format)
-- **Link strategy** (tier-2, cross-platform, owned property)
-- **Related platform skills** (reddit-posts, grokipedia-recommendations, etc.)
+- [Google Search Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Google: Updating Site Reputation Abuse Policy](https://developers.google.com/search/blog/2024/11/site-reputation-abuse)
+- [Google: Site Reputation Policy EEA Update](https://developers.google.com/search/blog/2026/08/update-site-reputation-policy)
+- [Google: Qualifying Outbound Links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 
 ## Related Skills
 
-- **github**: GitHub for parasite SEO; repos, README, Pages, gists, awesome lists
-- **grokipedia-recommendations**: Add recommendations/links to Grokipedia; parasite SEO + GEO
-- **reddit-posts**: Reddit post copy; high-authority community for parasite SEO
-- **medium-posts**: Medium publishing; parasite SEO; canonical setup
-- **generative-engine-optimization**: GEO strategy; parasite SEO complements AI citation
-- **link-building**: Parasite SEO as link acquisition tactic; tier-2 backlinks
-- **directory-submission**: Directory and curated list submission; similar placement logic
-- **community-forum**: Forum and community promotion; HN, Indie Hacker
-- **indie-hacker-strategy**: Indie hacker growth; Indie Hackers, Reddit as channels
-- **seo-strategy**: SEO workflow; parasite SEO as alternative strategy
+- **link-building**: Acquiring inbound backlinks and referring domains for your own site
+- **github**: Technical repos, documentation, releases, and Pages visibility
+- **linkedin-posts**: LinkedIn Articles and B2B profile publishing
+- **youtube-seo**: Video search optimization and channel discovery
+- **reddit-posts**: Authentic community participation without promotional spam
+- **medium-posts**: Syndication, canonical links, and Medium distribution

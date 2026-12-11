@@ -1,130 +1,68 @@
 ---
 name: referral-program
-description: When the user wants to plan, implement, or optimize referral program strategy. Also use when the user mentions "referral program," "referral marketing," "user referral," "refer-a-friend," "word-of-mouth growth," "referral rewards," "referral tracking," "referral code," "referral incentives," or "viral loop." For referral landing copy, use Pagina (landing-page-generator).
+description: Designs two-sided customer referral loops, incentive unit economics, attribution links, and fraud guardrails. Use for refer-a-friend flows, aha-moment triggers, and deep links. For creator commissions, use affiliate-marketing; for page copy, use Pagina.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Channels: Referral
+# Referral Program
 
-Guides referral program strategy for AI/SaaS products. Leverage existing users to drive growth; 3%-5% conversion vs 1%-2% for ads; CAC 50%-70% lower; referred users LTV 30%-50% higher, retention 20%-30% higher. Referral is necessity in overseas markets, not alternative.
+> Read `.context/{project}.md` first if present to align with product unit economics, billing model, and regional compliance rules.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---------|-------|
+| Customer referral loops, aha-moment triggers, reward unit economics, deep-link attribution, anti-fraud | **referral-program** |
+| External publisher/partner commission programs | **affiliate-marketing** |
+| Discount sizing, promo margin guardrails, and expiry rules | **discount-marketing-strategy** |
+| Lifecycle trigger emails and post-activation invite sequences | **email-marketing** |
+| Referral landing pages and share UI widgets | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`), [Bricks](https://github.com/kostja94/bricks) (`social-share-generator`) |
+| Referral UTM taxonomy and cohort attribution dashboards | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- Do not cite static third-party conversion lifts, CAC reductions, or fixed reward amounts as guarantees; derive thresholds from `.context/{project}.md` or live cohort data.
+- Do not fabricate user reviews, social proof, or unverified outcome claims inside referral share copy.
+- Do not mutate production billing coupons, live credit ledgers, or payout webhooks without explicit user approval.
 
-Identify:
-1. **Product type**: SaaS, AI tool, subscription
-2. **User base**: Size, engagement, retention
-3. **Goal**: Signups, purchases, or both
+## Loop architecture and unit economics
 
-## Referral vs. Affiliate vs. Influencer
+- **Trigger at the aha-moment**: Prompt sharing immediately after a verified value milestone (first successful workflow output, high NPS score, or post-purchase activation) rather than gating onboarding behind pre-value invite walls.
+- **Incentive design**: Prefer two-sided rewards tied to core product value (account credits, usage grants, or subscription time) over raw cash to protect margins and self-select high-intent users.
+- **Unit economics guardrail**: Size rewards so `(referrer_reward + referee_discount + estimated_fraud_leakage)` stays below target blended CAC and preserves positive payback against referred-cohort LTV.
+- **Payout gating and billing primitives**: Issue referee discounts via first-time-customer Promotion Codes, and release referrer rewards (negative Customer Balance adjustments or expiring Billing Credit Grants) only after qualifying payment events (`invoice.payment_succeeded`) clear refund windows; void pending credits on refunds or chargebacks.
 
-| Dimension | Referral | Affiliate | Influencer |
-|-----------|----------|-----------|------------|
-| **Who** | Existing users | Professional promoters | KOLs |
-| **Incentive** | Discounts, credits | Commission | Fees, product |
-| **Barrier** | Low (all users) | Medium | High |
-| **Conversion** | 3%-5% | Varies | Varies |
+## Deep linking and attribution (2025-2026)
 
-**Referral vs affiliate**: Referral needs no landing page or application; integrated in dashboard. Affiliate requires landing page and approval.
+- **Firebase Dynamic Links replacement**: Firebase Dynamic Links shut down on August 25, 2025 (`*.page.link` URLs return 404). Route referrals through first-party HTTPS URLs using **iOS Universal Links** (`/.well-known/apple-app-site-association` + Associated Domains) and **Android App Links** (`/.well-known/assetlinks.json` + `android:autoVerify="true"`).
+- **Mobile deferred attribution**: On Android, fetch deterministic referrer strings plus click and install-begin timestamps via the **Google Play Install Referrer API** (`InstallReferrerClient`). On iOS, account for low ATT opt-in rates by pairing **Apple AdAttributionKit** with first-party domain context or an attribution SDK when cross-store deferred routing is needed.
+- **Web and cross-device fallback**: Pair persistent URL parameters and server-side first-touch attribution windows with memorable referral codes (`FRIEND20`) for offline or cross-device redemption.
 
-## Reward Models
+## Anti-fraud guardrails and FTC compliance
 
-| Model | Use |
-|-------|-----|
-| **Two-way** | Both referrer and referee get rewards; highest participation |
-| **One-way** | Only referrer rewarded; cost control |
-| **Tiered** | Rewards increase with referral count (e.g. $10 for 1-5, $15 for 6-10, $20 for 11+); incentivizes volume |
+- **Self-referral and abuse checks**: Block normalized email aliases (`+` tags), shared payment fingerprints, overlapping IP/device velocity spikes, and disposable email domains; enforce per-user reward caps and cooldowns.
+- **FTC Endorsement Guides (16 CFR Part 255)**: Referral incentives create a material connection. Any public share, social post, or pre-populated invite template must include clear, conspicuous disclosure (e.g., `#Ad`, `#PaidPartner`, or "I earn credit if you sign up") placed before truncation and delivered both visually and audibly in video.
+- **Brand oversight and privacy**: Document disclosure obligations in program terms, spot-check public advocate channels, avoid automated messaging to non-opted-in contacts, and gate cash payouts on regional tax and privacy compliance.
 
-**Benchmark**: Rewards typically 10%-30% of product price; ~11% off or ~$21 value; weak incentives = low participation. Triggers: signup, purchase, activation, or sustained use.
+## Verification and deliverable
 
-## Mechanism Types
+1. **Deep-link endpoints**: Confirm `/.well-known/apple-app-site-association` and `/.well-known/assetlinks.json` serve HTTP 200 JSON without redirects, and verify Android App Links via `adb shell pm get-app-links <package>`.
+2. **Billing and fraud dry run**: Test promo redemption (`first_time_transaction`), webhook idempotency, refund clawbacks, and self-referral blocks in sandbox/test mode before live launch.
+3. **Compliance check**: Inspect default share templates on mobile and desktop viewports to verify disclosure text is visible without expanding "more" toggles.
+4. **Structured output**: Report findings and plans in four explicit buckets—**observed** (verified configs, endpoints, and cohort inputs), **inferred** (modeled K-factor `invites * conversion_rate` or breakage), **proposed** (reward rules, triggers, and rollout steps), and **unverified** (untested deferred-link match rates or legal/tax sign-offs).
 
-| Type | Use |
-|------|-----|
-| **Link-based** | Unique referral link; easy to implement; accurate tracking; share via email, social, SMS; works for web and app |
-| **Code-based** | Referral code (e.g. FRIEND20); memorable; offline events; mobile-friendly input |
-| **Social referral** | Share buttons (Facebook, X, LinkedIn); viral spread; friend trust; young users |
+## Primary references
 
-## Tracking & Attribution
-
-| Method | Use |
-|-------|-----|
-| **Cookie** | Web apps; 30-90 day window |
-| **URL params** | All platforms; persistent in link |
-| **Referral code** | Mobile, offline; manual entry |
-| **Account association** | Long-term tracking; subscription products |
-
-**Attribution window**: 30-90 days typical; 180 days for subscription. First-touch attribution to avoid double-counting.
-
-## Fraud Prevention
-
-| Risk | Action |
-|------|--------|
-| **Self-referral** | Detect same device, payment, IP |
-| **Fake accounts** | Validate email, payment; monitor patterns |
-| **Bulk/automation** | Rate limits; anomaly detection |
-| **Per-user cap** | e.g. Max 10 referrals per user |
-
-Use tool anti-fraud features; audit referrals regularly.
-
-## Design Framework
-
-1. **Reward structure**: Type (cash, discount, credits, free service); amount (10%-30% of price); trigger; cap
-2. **Tracking**: Choose method; set attribution window; first-touch rule
-3. **UX**: One-click share; clear rules; dashboard with referral data; notify on success
-4. **Fraud prevention**: See above
-5. **Monitor & optimize**: Referral rate, conversion, CAC, LTV; A/B test rewards and flow
-
-## Best Practices
-
-- **Run multiple programs**: Target different audiences, stages, goals
-- **Tiered rewards**: Motivate top performers; progressive incentives
-- **Friction-free sharing**: Mobile-friendly; one-click share
-- **Time-boxed incentives**: "Refer this week for $15 off" creates urgency
-- **Placement**: Web, email, app, in-product touchpoints; dashboard integration primary
-
-## Implementation
-
-| Approach | Use |
-|----------|-----|
-| **Self-build** | Full control; low cost; URL params or cookie + reward logic + fraud checks; open-source (e.g. RefRef) for faster start |
-| **Third-party** | Fast launch; Cello, Viral Loops, ReferralCandy (e-commerce), Impact (enterprise); monthly fee |
-
-**Placement**: Most programs integrate in product dashboard; no landing page or application needed. Optional landing page for value prop, rewards, and case studies.
-
-**Startup cost**: Typically hundreds for tools + dev.
-
-## Tools
-
-| Tool | Use |
-|------|-----|
-| **Cello** | SaaS; AI-driven automation |
-| **Viral Loops** | Referral + waitlist + contests |
-| **ReferralCandy** | Shopify, e-commerce |
-| **Impact** | Enterprise; unified platform |
-| **RefRef** | Open-source; self-hosted |
-
-## KPIs
-
-Referral rate, conversion, CAC, LTV of referred users, referred-user retention.
-
-## Output Format
-
-- **Reward model** and mechanism type (link/code/social)
-- **Tracking** approach and attribution window
-- **Placement** (dashboard vs landing page)
-- **Fraud prevention** measures
-- **Tool** selection (self-build vs third-party)
-- **KPI** framework
+- [FTC's Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
+- [Firebase Dynamic Links Deprecation FAQ](https://firebase.google.com/support/dynamic-links-faq)
+- [Android Play Install Referrer Library](https://developer.android.com/google/play/installreferrer/library.html)
+- [Apple Supporting Associated Domains](https://developer.apple.com/documentation/xcode/supporting-associated-domains)
+- [Stripe Billing Credits & Customer Balance](https://docs.stripe.com/billing/subscriptions/usage-based/billing-credits)
 
 ## Related Skills
 
-- **discount-marketing-strategy**: Referral rewards (discounts, credits); 10–30% benchmark; campaign design
-- **affiliate-marketing**: Different audience; can run both
-- **influencer-marketing**: Brand building vs. user-driven growth
-- **directory-submission**: Directory submission for discovery; referral for user-driven growth
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Referral link tracking, UTM
+- **affiliate-marketing**: External publisher and creator commission programs vs. customer referral loops
+- **discount-marketing-strategy**: Promo code rules, margin caps, and incentive sizing
+- **email-marketing**: Behavior-triggered referral invites and lifecycle follow-ups
+- **retention-strategy**: Post-aha-moment activation and expansion loops
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Dedicated referral landing page and program FAQ copy
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Referral UTM taxonomy and cohort attribution tracking

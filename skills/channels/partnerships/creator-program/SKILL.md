@@ -1,92 +1,65 @@
 ---
 name: creator-program
-description: When the user wants to plan, implement, or optimize creator program strategy. Also use when the user mentions "creator program," "creator partnership," "content co-creation," "creator ambassador," "creator economy," "creator collaboration," "UGC program," "creator incentives," or "creator community." For influencers, use influencer-marketing.
+description: Plans and operates ongoing ambassador and UGC creator cohorts, including recruiting, tiered retainers vs. performance bounties, content QA, Spark Ads/Partnership Ads whitelisting, and matrix testing. For one-off influencer buys, use influencer-marketing.
 metadata:
-  version: 1.1.1
+  version: 2.0.0
 ---
 
-# Channels: Creator Program
+# Creator Program
 
-Guides creator program strategy for AI/SaaS products. Long-term partnerships with creators for content co-creation and brand building. Differs from affiliate (sales focus) and influencer (paid promotion focus).
+> Read .context/{project}.md first if present to align with product positioning, legal terms, approved creative claims, and channel constraints.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner | Boundary |
+|---------|-------|----------|
+| Ongoing UGC & ambassador cohorts | **creator-program** | No one-off paid KOL sponsorships or pure commission networks |
+| One-off paid influencer campaigns | **influencer-marketing** | External talent media buys outside cohort governance |
+| Commission links & payout tiers | **affiliate-marketing** | Separate terms and attribution when layered onto creators |
+| Paid ad bidding & budget scaling | **tiktok-ads** / **meta-ads** | Never modify live ad spend or publish ads without explicit approval |
+| Signup pages & analytics tooling | [Pagina](https://github.com/kostja94/pagina) / [Open Analytics](https://github.com/kostja94/open-analytics) | UI pages (`landing-page-generator`) and attribution tracking (`analytics-tracking`) live outside this skill |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Explicit prohibitions: never cite unverified industry conversion rates, ROI multiples, or creator pricing benchmarks as guarantees; never fabricate product results, reviews, screenshots, or synthetic endorsements; never mutate production portals, contracts, or live ad accounts without operator sign-off.
 
-Identify:
-1. **Product type**: AI tool, design tool, CMS, marketplace
-2. **Content need**: Tutorials, templates, use cases
-3. **Creator target**: Followers, niche, content quality
+## Cohort recruiting, tiers, and compensation
 
-## Creator vs. Affiliate vs. Influencer
+1. **Curated cohort intake**: Screen applicants on actual product comprehension, hook execution, and audience fit rather than follower count alone; onboard cohorts in controlled batches before scaling headcount.
+2. **Tiered incentives by commitment**:
+   - **Access & credits tier**: Product seats, usage credits, early beta access, and official channel spotlights for emerging creators producing tutorials and workflows.
+   - **Base retainer + deliverable tier**: Predictable monthly fee for a defined cadence of raw UGC assets, hooks, and variant cuts.
+   - **Performance bounty tier**: Incremental bonuses tied to verified qualified views, signups, or conversions, layered only with clear anti-fraud caps and settlement SLAs.
+3. **Contractual separation**: Price content production separately from paid-usage/whitelisting rights, specifying duration, territories, exclusivity, and renewal terms before posting.
 
-| Dimension | Creator Program | Affiliate | Influencer |
-|-----------|-----------------|-----------|------------|
-| **Goal** | Brand + content co-creation | Direct sales | Brand exposure |
-| **Incentive** | Credits, free use, revenue share | Commission | Paid, product |
-| **Content** | Must use product to create | Links | Influencer original |
-| **Relationship** | Long-term | Transactional | Flexible |
+## Content QA, disclosure, and compliance
 
-## Incentive Models
+- **Truthful endorsement baseline (16 CFR Part 255)**: Creators must reflect genuine product experience; brands remain liable for unsubstantiated claims, atypical results without typical-outcome context, and manipulated reviews.
+- **Clear and conspicuous disclosures**: Require plain-language disclosure (`#Ad`, `Paid Partnership`, or spoken equivalents) placed above the fold in captions and both visually and audibly in video. When a creator receives both a fee and affiliate commission, disclose both material connections.
+- **Platform & synthetic checks**: Enforce native commercial-content toggles (TikTok Commercial Content Disclosure, YouTube Paid Promotion checkbox) and label AI-generated or synthetic avatar segments where applicable. Reject stock footage misrepresented as personal use or fabricated UI proof.
 
-| Model | Use | Examples |
-|-------|-----|----------|
-| **Credits** | AI tools; cost control | Credit-based AI tools |
-| **Payment** | High-quality content; budget available | Paid creator programs |
-| **Hybrid** | Credits + commission, brand partnership | Common for SaaS |
-| **Marketplace** | Template/plugin sales; revenue share | Design tools, CMS marketplaces |
+## Whitelisting and creative matrix testing
 
-## Implementation Phases
+1. **TikTok Spark Ads workflow**: Require creators to enable Ad Authorization on a Business/Creator account and share a post-level Spark Ads code for the contracted window (platform options: 7, 30, 60, or 365 days). Note that captions lock and posts cannot be set private or deleted while active in a campaign.
+2. **Meta Partnership Ads workflow**: Use either post-level Partnership Ad codes or account-level permissions via Meta Creator Marketing Hub (`instagram_branded_content_ads_brand` scope for Marketing API `AdCreative` with `source_instagram_media_id` and `sponsor_id`). Platform permission grants technical delivery only and does not replace a signed rights agreement.
+3. **Matrix testing cadence**: Validate organic hook retention first, then test winning creator cuts across a structured hook × angle × CTA matrix in paid social rather than guessing creative winners upfront.
 
-| Phase | Weeks | Tasks |
-|-------|-------|-------|
-| **Plan** | 1–2 | Goals, incentives, application form, resources |
-| **Launch** | 3–4 | Landing page, promotion, tracking |
-| **Recruit** | 5–8 | Screen applications, outreach, onboarding |
-| **Co-create** | 9–12 | Content publishing, support, promotion |
-| **Optimize** | Ongoing | Metrics, feedback, incentive tweaks |
+## Verification and deliverable
 
-## Best Practices
+- Confirm every brief includes: cohort tiering rules, itemized compensation/rights terms, mandatory disclosure language, whitelisting authorization steps, and QA rejection criteria.
+- Validate any referenced tracking URLs, Spark/Partnership ad IDs, or API fields against live platform documentation or dry-run read checks before campaign launch.
+- Structure final deliverables into four explicit buckets: **observed** (verified repo context, contracts, or platform outputs), **inferred** (cohort sizing or creative hypotheses derived from observed data), **proposed** (briefs, compensation models, and test matrices), and **unverified** (assumptions requiring legal review or live test validation).
 
-- **Showcase creator work**: Dedicated page; recognize top creators
-- **Quality over quantity**: 1K+ followers + high content quality for AI tools
-- **Clear terms**: Content policy, NSFW rules, brand guidelines
-- **Communication**: Community chat, email; regular updates
-- **Timeline**: 3–6 months to see results; patience required
+## Primary references
 
-## Ecosystem Operations
-
-| Principle | Use |
-|-----------|-----|
-| **Value for all** | Each participant (creators, content, integrations) gains value—not just the platform |
-| **Integrations** | Product must integrate with upstream/downstream tools; enables solution bundling |
-| **Multi-product** | Form solution suites; support partners including you in their stacks |
-
-**Creators + community**: Free tools + high-quality creator content; mutual promotion; user-generated quality often exceeds in-house.
-
-## Common Challenges
-
-| Challenge | Solution |
-|-----------|----------|
-| Content quality | Clear standards; review; suspend non-compliant |
-| Brand consistency | Guidelines; content review; unified tags |
-| Measurement | UTM; KPIs: applications, approval rate, content output |
-| Cost control | Credit model; tier incentives; limit creator count |
-
-## Output Format
-
-- **Incentive model** recommendation
-- **Landing page** elements
-- **Recruitment** approach
-- **Phase** timeline
-- **KPI** framework
+- [FTC Endorsement Guides (16 CFR Part 255)](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-H/part-255)
+- [FTC Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
+- [TikTok Business Help Center: About Spark Ads](https://ads.tiktok.com/help/article/spark-ads)
+- [Meta Marketing API: Partnership Ads](https://developers.facebook.com/docs/marketing-api/partnership-ads)
+- [YouTube Help: Paid product placements, sponsorships and endorsements](https://support.google.com/youtube/answer/154235)
 
 ## Related Skills
 
-- **affiliate-marketing**: Can run both; different goals
-- **influencer-marketing**: Influencers can join creator program
-- **employee-generated-content**: Employee content; creator program is external
-- [Pagina](https://github.com/kostja94/pagina) (`affiliate-page-generator`): If creator program has commission component
-- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Creator program signup page; apply landing page structure
+- **influencer-marketing**: One-off sponsored creator activations and talent campaign management.
+- **affiliate-marketing**: Commission-only partner links, attribution windows, and payout structures.
+- **employee-generated-content**: Internal employee advocacy workflows vs. external creator cohorts.
+- **tiktok-ads** / **meta-ads**: Paid media buying, audience targeting, and budget scaling for whitelisted posts.
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`, `disclosure-page-generator`): Creator program application pages and legal disclosure templates.

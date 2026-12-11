@@ -1,83 +1,68 @@
 ---
 name: employee-generated-content
-description: When the user wants to plan, implement, or optimize employee-generated content (EGC) or employee advocacy. Also use when the user mentions "EGC," "employee advocacy," "employee content," "internal brand ambassadors," "employee social media," "employee advocacy program," "staff advocacy," "LinkedIn employee posts," or "brand ambassador program." For LinkedIn, use linkedin-posts.
+description: Plans and structures founder and employee-generated content (EGC) advocacy programs across LinkedIn and X, covering editorial enablement, proof banks, Thought Leader Ads, and disclosure compliance. For post-level LinkedIn copywriting, use linkedin-posts.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Channels: EGC (Employee-Generated Content)
+# Employee-Generated Content (EGC)
 
-Guides EGC and employee advocacy strategy for AI/SaaS products. EGC is content created by employees (social posts, videos, blogs, testimonials) that reflects authentic workplace and product insights. Employee-shared content generates ~8x more engagement than brand posts; LinkedIn employee posts reach ~561% more than brand content.
+> Read .context/{project}.md first if present to align with brand voice, product claims, compliance rules, and active channels.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner | Notes |
+|---------|-------|-------|
+| Advocacy strategy, voice tiers, proof bank | **employee-generated-content** | Internal voices; distinct from paid external creators |
+| LinkedIn or X post-level copy and hooks | **linkedin-posts** / **twitter-x-posts** | Individual post structure and cadence |
+| Paid campaign setup and targeting | **linkedin-ads** | Campaign Manager budgets and audience lists |
+| Link attribution and UTM analytics | [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`) | Tracking employee-shared destination links |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- Never invent engagement lifts, reach multipliers, conversion percentages, or pricing benchmarks as guaranteed outcomes.
+- Never fabricate employee testimonials, product reviews, or customer endorsements, and never mandate identical copy-paste posting across employee accounts.
+- Never publish to live personal profiles or mutate live ad spend in Campaign Manager without explicit author consent and stakeholder approval.
 
-Identify:
-1. **Goal**: Brand trust, thought leadership, recruitment, or conversion
-2. **Platform**: LinkedIn (B2B primary), X, Instagram, TikTok
-3. **Employee base**: Size, roles, existing social presence
+## Program architecture and enablement
 
-## EGC vs. UGC vs. Creator Program
+1. **Separate voice tiers cleanly**:
+   - **Signature Voices (1-3 leads)**: Founders or product-line leads handling major launches, technical direction, and transparent incident updates.
+   - **Practitioners (5-20 builders)**: Engineers, PMs, DevRel, and solutions staff sharing real workflows, architecture lessons, and dogfooding notes.
+   - **Voluntary Advocates**: Broad staff opting in to amplify milestones with personal commentary rather than mandated quotas.
+2. **Replace copy-paste templates with a shared proof bank**:
+   - Maintain a centralized proof bank of verified product facts, changelogs, redacted diagrams, and customer-safe metrics with multiple angle prompts instead of one-click identical scripts.
+   - Run 15-minute practitioner interviews to extract raw stories and provide 2-3 tone-matched draft options while preserving each author's natural cadence.
+3. **Define permissive guardrails**: Document what staff may share freely (public docs, workflow learnings, sanitized architecture) versus restricted items (unannounced pricing/roadmap, customer PII, unverified claims).
 
-| Dimension | EGC | UGC | Creator Program |
-|-----------|-----|-----|-----------------|
-| **Source** | Employees | Customers | External creators |
-| **Trust** | Company experts (66% vs 47% for ads) | Peer reviews | Influencer reach |
-| **Cost** | Low; leverage workforce | Incentives, curation | Credits, payment |
-| **Best for** | B2B, SaaS, professional services | Social proof, reviews | Content scale, tutorials |
+## Channel execution and amplification
 
-## Why EGC Works
+- **LinkedIn organic & Company Page limits**: LinkedIn retired its native My Company tab, Employee Advocacy tab, and Curator admin role in late 2024 (migrating Curators to Analysts). Page admins can still trigger `Notify employees` (rate-limited) for key Company Page updates or rely on lightweight third-party workflows.
+- **LinkedIn Thought Leader Ads**: Sponsor high-signal organic employee posts in Campaign Manager after requesting and receiving explicit member consent. Advertisers cannot add custom intro copy, headlines, or separate CTA buttons inside the ad unit, and multi-image, poll, document, or reshared posts are ineligible; place any tracked destination link directly inside the author's original post before promotion.
+- **X (Twitter) practitioner cadence**: Treat X as a primary real-time surface for product demos, workflow threads, and incident transparency, paired with single-owner messaging during outages to avoid conflicting statements. Avoid coordinated copy-paste bursts or automated mass-amplification that violate X's platform manipulation rules.
 
-- **Algorithm favor**: Social platforms prioritize personal accounts over brand pages
-- **Authenticity**: 92% trust recommendations from individuals over branded content; 81% need to trust before buying
-- **B2B fit**: LinkedIn is primary; employees share industry expertise and product insights
-- **Results**: 27% engagement increase, 19% sales increase in first year; 24% higher conversion vs traditional content
+## Disclosure compliance and measurement
 
-## Content Formats
+- **Material connection disclosures**: Under FTC Endorsement Guides, employment is a material connection. Staff endorsing employer products on personal social accounts or third-party review sites must include clear, conspicuous in-post disclosures (such as naming their role or company); profile bios alone and ambiguous tags are insufficient.
+- **Native commercial labels**: When posts involve compensated promotions or sponsored partnerships on X, enable X's native Paid Partnership disclosure where required alongside plain-language clarity.
+- **Outcome measurement**: Track directional signals rather than vanity impressions alone—UTM-tagged referrals to docs or landing pages via [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`), branded search lift, qualified demo citations, and community thread references.
 
-| Format | Use | Platform |
-|-------|-----|----------|
-| **Day-in-the-life** | Culture, behind-the-scenes | LinkedIn, TikTok, Instagram |
-| **Industry insights** | Thought leadership, expertise | LinkedIn |
-| **Short-form video** | Quick tips, demos | TikTok, LinkedIn, Instagram |
-| **Testimonials** | Product experience | Website, case studies |
-| **Serialized content** | Consistent presence | Personal + brand accounts |
+## Verification and deliverable
 
-## Implementation Best Practices
+- Confirm every planned campaign step verifies: author consent recorded (for Thought Leader Ads), eligible post format selected, in-post employment disclosure present, and non-duplicate drafts across participants.
+- When advising or auditing an EGC program, separate findings into **observed** (existing profiles, live posts, analytics), **inferred** (audience fit, channel gaps), **proposed** (tiering, proof bank workflow, ad amplification), and **unverified** (untested conversion lift or platform reach assumptions).
 
-**Do not force participation.** Recognize and nurture organic content from employees already sharing about work. Volunteer participation outperforms mandated programs.
+## Primary references
 
-| Practice | Purpose |
-|----------|---------|
-| **Tiered framework** | Map employees by engagement (nano, micro, macro); treat like internal influencer tiers |
-| **Brief templates** | Content objectives, brand voice, mandatory disclosures (FTC/ASA) |
-| **Advocacy platforms** | Sociabble, EveryoneSocial for brief distribution and tracking |
-| **Incentives** | Leaderboards, recognition; avoid heavy-handed quotas |
-| **Training** | Improve quality and consistency; keep approval simple |
-| **Centralized hub** | Branded hashtags, content library, approval workflow |
-
-## B2B / SaaS Specifics
-
-- **LinkedIn first**: Algorithm favors personal posts; employees as thought leaders
-- **Cost-effective**: Leverage existing workforce vs hiring external creators
-- **Diverse perspectives**: Sales, support, dev create varied content for different segments
-- **Recruitment**: 79% of job seekers check social before applying; EGC attracts 58% more top talent, 20% retention boost
-
-## Output Format
-
-- **Platform** and content format selection
-- **Employee** identification and tier approach
-- **Content** strategy and brief template
-- **Governance** (approval, disclosure, brand guidelines)
-- **Measurement** plan (engagement, reach, conversions)
+- [LinkedIn Marketing Solutions Help](https://www.linkedin.com/help/lms) — Thought Leader Ads eligibility, member approval workflow, and Campaign Manager creative constraints.
+- [FTC Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) — Material connection disclosure rules for employees on personal accounts and review sites.
+- [FTC Endorsements, Influencers, and Reviews Hub](https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews) — Regulatory framework for truthful endorsements and review compliance.
+- [X Platform Manipulation and Spam Policy](https://help.x.com/en/rules-and-policies/platform-manipulation) — Rules against coordinated inauthentic amplification and artificial engagement.
+- [X Paid Partnerships Policy](https://help.x.com/en/rules-and-policies/paid-partnerships) — Native commercial disclosure requirements on X.
 
 ## Related Skills
 
-- **influencer-marketing**: External influencers; EGC is internal
-- **creator-program**: External creators; EGC is employee-driven
-- **linkedin-posts**: Primary EGC platform for B2B
-- **integrated-marketing**: EGC as part of PESO shared/earned media
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM tagging for employee-shared links
+- **linkedin-posts**: Post-level hooks, formatting, and cadence for LinkedIn personal profiles.
+- **twitter-x-posts**: Thread structure and native publishing practices on X.
+- **linkedin-ads**: Campaign Manager setup, ICP targeting, and Thought Leader Ads budgeting.
+- **creator-program**: External creator and ambassador pipelines distinct from internal employees.
+- **integrated-marketing**: Aligning employee voices across owned, earned, and paid media.
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM tagging and attribution for employee-shared links.

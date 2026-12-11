@@ -1,129 +1,73 @@
 ---
 name: community-forum
-description: When the user wants to promote via forums, communities, or invite users to join a community. Also use when the user mentions "forum promotion," "Indie Hacker," "Hacker News," "community growth," "Discord promotion," "vertical community," "brand encyclopedia," "Wikipedia," "Quora," "Reddit community," "community building," "forum marketing," or "community invite." For Reddit copy, use reddit-posts. For strategy, use integrated-marketing.
+description: Plans authentic multi-forum launches and value-first technical engagement across Hacker News, Indie Hackers, Slack/Discord, and vertical forums. Use for Show HN framing, forum teardowns, and disclosure-compliant outreach; use reddit-posts for Reddit copy.
 metadata:
-  version: 1.1.1
+  version: 2.0.0
 ---
 
-# Channels: Community & Forum Promotion
+# Community & Forum Engagement
 
-Guides forum promotion, community invitation, and vertical community marketing. Community-led growth (CLG) costs ~90% less than paid acquisition with ~3.2x higher customer LTV. Indie Hackers delivers ~23% conversion vs Product Hunt ~3%; HN and Reddit require sustained engagement. For cold start planning (first users, launch channels), see **cold-start-strategy**. For indie hacker strategy (first 100 users, Build in Public content framework, Indie Hackers tactics), see **indie-hacker-strategy**.
+> Read `.context/{project}.md` first if present to align with product positioning, target developer or niche communities, and brand disclosure rules; proceed with user-provided facts otherwise.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---|---|
+| Show HN framing, Indie Hackers posts, Slack/Discord & vertical forums | **community-forum** |
+| Reddit-specific copy, subreddit rules, and karma building | **reddit-posts** |
+| Build-in-public narrative and indie founder GTM context | **indie-hacker-strategy** |
+| Multi-channel cold start and Product Hunt launch sequencing | **cold-start-strategy**, **product-hunt-launch** |
+| Community CTA banners, signup embeds, and forum traffic attribution | [Bricks](https://github.com/kostja94/bricks) (`top-banner-generator`, `newsletter-signup-generator`), [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- **No unverified benchmarks**: Do not cite static conversion rates, LTV multipliers, or traffic guarantees as universal baselines.
+- **No fabricated claims or astroturfing**: Never invent testimonials, synthetic upvotes, sockpuppet personas, or undisclosed sponsored posts.
+- **No unauthorized live mutations**: Draft copy, schemas, and launch plans for review; never publish posts, invite spam, or modify production forum settings without explicit approval.
 
-Identify:
-1. **Goal**: Leads, community growth, brand awareness
-2. **Platform fit**: Indie Hacker, HN, Reddit, Discord, vertical forums
-3. **Timeline**: One-time launch vs sustained (4-6 months for Indie Hackers)
+## Platform Playbooks
 
-## Forum Types
+| Platform | Eligible Artifact & Framing | Execution Rules |
+|---|---|---|
+| **Hacker News (`Show HN`)** | Working product, open-source repo, or interactive demo anyone can test without a signup wall or waitlist | Prefix `Show HN:`; factual title without marketing hype; immediate founder comment covering architecture, trade-offs, and limitations; zero vote solicitation |
+| **Indie Hackers** | Honest founder milestones, technical teardowns, and revenue/lesson retrospectives | Build standing via thoughtful comments before posting; weave product context naturally into the narrative rather than posting pure promotional billboards |
+| **Slack & Discord** | Peer help, live office hours, bug triage, and opt-in release notes | Respect server solicitation bans; keep self-promotion strictly inside designated channels (`#introductions`, `#show-your-work`, `#feedback`); answer threads before sharing links |
+| **Vertical & Dev Forums** | Reproducible solutions, benchmark methodology, and standalone Q&A answers | Tailor every post to local moderation norms; never cross-post identical copy across communities; make answers useful even if the reader never clicks through |
 
-| Platform | Audience | Use |
-|----------|----------|-----|
-| **Indie Hacker** | Indie makers, founders | Sustained engagement; authentic journey posts; ~23% conversion vs PH 3% |
-| **Hacker News** | Tech, startups | Show HN launch; ~1,300 posts/day; front page = luck + timing |
-| **Hackernoon** | Dev, tech readers | Content distribution |
-| **Industry forums** | Niche verticals | Discount codes for leads; search "[industry] forum"; post event/activity promotion; see **discount-marketing-strategy** for code strategy |
-| **Reddit** | Subreddit-specific | See **reddit-posts**; 90/10 rule; 29+ posts for traction |
-| **Discourse (self-hosted forum)** | Community-specific | Owned forum; full SEO/GEO control; see Discourse SEO section below |
+## Owned Forum Architecture & Chat Sync
 
-## Discourse (Self-Hosted Forum) SEO
+Pair real-time chat with an owned asynchronous forum when support answers repeat:
 
-If you run a Discourse forum (or similar self-hosted forum), SEO/GEO considerations differ from posting on third-party platforms:
+- **Synchronous vs. searchable layer**: Keep Discord or Slack for live discussion, events, and triage; host long-lived guides, feature voting, and solved threads on an owned forum (e.g., Discourse on a `community.` subdomain).
+- **Indexability & structured data**: Allow guest read access on public support/guide categories so search crawlers can index threads, expose XML sitemaps, and mark up threads with `DiscussionForumPosting` and `ProfilePage` schema (coordinate with **schema-markup**).
+- **Chat-to-forum loop**: Summarize recurring chat questions weekly into canonical solved forum topics and link back to those URLs from pinned chat channel descriptions.
 
-| Practice | Guideline |
-|----------|-----------|
-| **Guest access** | Allow anonymous reading for categories meant to attract traffic; login-only mode severely limits indexed pages |
-| **Topic structure** | First post carries SEO weight; write clear titles and substantive opening posts; avoid fragmented short topics |
-| **Sitemap & robots** | Discourse generates sitemaps automatically; monitor in GSC as a separate property (subdomain or subdirectory) |
-| **Content quality** | Merge duplicates, mark resolved threads, surface FAQ topics—forum-level quality signals affect crawl and citation |
-| **GEO** | Structured topic titles and well-formed opening posts are extractable by AI tools; forum format with timelines and accepted answers lends credibility |
-| **Subdomain vs subdirectory** | Discourse recommends subdomain for operational reasons; search engines do not inherently favor either for ranking—choose based on infrastructure, not SEO alone |
+## Disclosure & Compliance
 
-## Hacker News Launch
+- **Material connection disclosure (16 CFR Part 255)**: Require employees, founders, advisors, and incentivized advocates to state their affiliation clearly in plain text inside every forum post or comment—do not rely on subtle profile bios or buried hashtags.
+- **Consumer Reviews Rule (16 CFR Part 465)**: Prohibit buying, incentivizing, AI-generating, or suppressing reviews and testimonials, and never present brand-controlled sites or threads as independent community consensus.
+- **Platform integrity**: Avoid upvote rings, coordinated comment brigades, and automated DM outreach; violations risk permanent domain bans on Hacker News and server removals on Slack/Discord.
 
-| Practice | Guideline |
-|----------|-----------|
-| **Title** | "Show HN: [Product] - [specific problem solved]"; honest, no clickbait |
-| **Timing** | Tue-Thu; peak US hours; avoid weekends, Mon, Fri |
-| **First comment** | Invitation to engage; product status (beta/MVP); differentiated solution; try-it link |
-| **Assets** | Live demo, GIFs, screenshots, 30-60s demo video |
-| **Expectation** | Traffic spike, not sustained growth; partly luck-dependent |
+## Verification and deliverable
 
-## Indie Hackers Best Practices
+Before publishing or recommending a community rollout, verify:
+1. Live demo accessibility (`curl -IL <demo-url>` returns `200` with no forced signup/waitlist gate blocking Show HN evaluation).
+2. Explicit affiliation disclosure present in every drafted founder, team, or advocate post.
+3. Owned forum crawlability (if applicable): public categories readable without auth and `sitemap.xml` reachable.
 
-- **Sustained engagement**: 4–6 months; not a one-time launch
-- **Content**: Authentic journey posts; product "sprinkled within"; avoid heavy promotion
-- **Result**: ~23% conversion vs Product Hunt ~3%; organic traffic from authentic sharing
+Separate all outputs into **observed** (inspected URLs, rules, or existing community threads), **inferred** (audience fit or channel positioning derived from context), **proposed** (post drafts, engagement cadence, or schema changes), and **unverified** (post performance, moderation outcomes, or unmeasured conversion impact).
 
-For full Indie Hackers tactics, Build in Public content framework (40/30/20/10), first 100 users → **indie-hacker-strategy**.
+## Primary references
 
-## Community Invitation Tactics
-
-| Channel | Method |
-|---------|--------|
-| **Welcome email** | Post-signup automation; 4x open, 5x CTR vs regular campaigns |
-| **Homepage CTA** | Button, popup, banner; above-the-fold upgrade CTA |
-| **In-site placement** | High-visibility areas; user-focused sections (e.g. dashboard, settings) |
-| **Banner** | Homepage, carousel below hero |
-| **Registration emails** | Success/confirmation email with community link |
-| **EDM campaign** | Newsletter + banner, interview-for-membership |
-| **Discord** | Post event/community info; founder engagement 2-3h/day |
-| **Vertical forums** | Search "[industry] forum"; post event/activity promotion |
-| **Post-login form** | In-app signup form shown after login; high-intent placement |
-
-**Welcome email best practices**: One clear CTA per email; front-load value in subject; personalize (signup source, interests); link to best content, events; ask questions (~75% reply rate). Automated 2-4 email sequence.
-
-## Vertical Community Channels
-
-| Principle | Guideline |
-|-----------|-----------|
-| **Target** | Find channels where target audience gathers |
-| **Niche over broad** | Industry-specific subgroups; avoid mass posting |
-| **Caution** | Mass posting risks removal; match community tone; choose wording carefully |
-| **Examples** | Reddit subreddits, Discord servers, Quora, X, Hacker News, Stack Overflow, niche B2B communities |
-| **Regional** | Large communities by locale—event/activity promotion; target vertical channels within each; see **localization-strategy** |
-
-**Community-led growth**: Engage before promoting; build trust; contribute value first.
-
-## Natural Traffic (Complementary)
-
-| Channel | Use |
-|---------|-----|
-| **Hashtags** | Social tag optimization |
-| **Facebook groups** | Indirect referral |
-| **Giveaways** | Attention and conversion |
-
-## Brand Basics (Encyclopedia, Q&A)
-
-| Platform | Use |
-|----------|-----|
-| **Wikipedia** | Global; neutral, cited content; brand credibility |
-| **Quora** | Q&A; brand discussion, thought leadership, long-term SEO |
-| **Stack Overflow** | Tech/dev; expertise signals, backlinks |
-| **Regional** | Local encyclopedias and Q&A by locale; verified credentials; see **localization-strategy** |
-
-**Wikipedia**: Neutral language, credible references, no promotional content. Regional platforms require verified credentials; prioritize local search share. Free and sustainable; supports long-term conversion while search habits persist.
-
-## Output Format
-
-- **Forum** selection and approach (HN vs IH vs industry)
-- **Community invitation** plan (welcome email, CTA, banner, EDM, Discord)
-- **Vertical channel** targeting
-- **Content** strategy (authentic vs promotional mix)
-- **Timeline** (launch vs sustained)
+- [Hacker News Show HN Guidelines](https://news.ycombinator.com/showhn.html)
+- [Hacker News Guidelines](https://news.ycombinator.com/newsguidelines.html)
+- [Discord Community Guidelines](https://discord.com/guidelines)
+- [FTC Consumer Reviews and Testimonials Rule (16 CFR Part 465)](https://www.ftc.gov/legal-library/browse/rules/consumer-reviews-testimonials-rule)
+- [Google Search Central: Discussion Forum Structured Data](https://developers.google.com/search/docs/appearance/structured-data/discussion-forum)
 
 ## Related Skills
 
-- **reddit-posts**: Reddit post copy, subreddit rules
-- **cold-start-strategy**: Cold start orchestrates Product Hunt, Reddit, Indie Hackers, directories; this skill handles forum/community tactics
-- **indie-hacker-strategy**: Indie hacker first 100 users; Build in Public; Indie Hackers tactics; this skill = forum/community tactics; indie-hacker = strategy + context
-- **directory-submission**: Product Hunt, Taaft; different from forum community
-- **affiliate-marketing**: Communities as recruitment channel
-- **top-banner-generator, popup-generator**: Homepage CTA, banner
-- [Bricks](https://github.com/kostja94/bricks) (`newsletter-signup-generator`): EDM, welcome email
-- **localization-strategy**: Regional markets (local platforms by locale)
+- **reddit-posts**: Subreddit-specific copy, rules, and comment engagement
+- **indie-hacker-strategy**: Build-in-public narrative and early-user strategy
+- **cold-start-strategy**: Sequencing communities, launches, and initial traction
+- **open-source-strategy**: Contributor growth, GitHub Discussions, and dev ecosystems
+- **localization-strategy**: Regional forum norms and localized community outreach
+- [Bricks](https://github.com/kostja94/bricks) (`newsletter-signup-generator`): Community email capture and onboarding flows

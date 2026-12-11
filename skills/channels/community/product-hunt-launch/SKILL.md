@@ -1,90 +1,70 @@
 ---
 name: product-hunt-launch
-description: When the user wants to launch on Product Hunt, prepare a PH submission, or plan launch day (hunter, first comment, timing, upvotes). Also use when the user mentions "Product Hunt," "launch on Product Hunt," "PH launch," "Product Hunt submission," "hunter," "Product of the Day," "upvotes," or "Product Hunt first comment." For multi-platform directory listings and paste-ready copy beyond PH, use directory-submission.
+description: Plans and executes compliant Product Hunt launches, covering asset specs, maker comments, launch-day triage, and badge capture. Use when preparing or running a PH submission. For multi-directory listings beyond PH, use directory-submission.
 metadata:
-  version: 1.1.0
+  version: 2.0.0
 ---
 
-# Channels: Product Hunt Launch
+# Product Hunt Launch
 
-Guides preparing and executing a Product Hunt launch. Product Hunt is a community-driven product discovery platform; only ~10% of submissions get featured on the homepage. Best for SaaS, developer tools, AI/ML products, and productivity software. Physical products and service businesses have limited success.
+> Read .context/{project}.md first if present to align with project positioning, audience, launch timing, and conversion goals.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner | Boundary |
+|---------|-------|----------|
+| PH readiness, listing copy, maker comment, launch-day triage, badges | **product-hunt-launch** | PH is a single-day discovery spike, not a sustained acquisition channel |
+| Multi-platform software directories and listing copy beyond PH | **directory-submission** | Use for G2, Capterra, TAAFT, and curated lists |
+| Broader zero-to-one launch sequencing across channels | **cold-start-strategy** | Use for channel selection outside PH |
+| Post-click signup flow and activation | **conversion-optimization** | Use for landing page and onboarding changes |
+| Standalone waitlist pages and launch press kits | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`, `media-kit-page-generator`) | External repo owns page generation |
+| UTM attribution and referral funnel tracking | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) | External repo owns analytics setup |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- Never fabricate upvote counts, placement guarantees, traffic lifts, or user reviews; never publish or mutate live submissions, ads, or production pages without explicit user approval.
 
-Identify:
-1. **Product type**: SaaS, AI tool, app, Chrome extension
-2. **Launch readiness**: Landing page, screenshots, tagline, first comment
-3. **Hunter**: Self-hunt or Top Hunter (optional but helps)
+## Pre-launch readiness and 2025-2026 changes
 
-## 30-Day Preparation Plan
+- **Teaser deprecation**: Product Hunt retired Ship earlier and discontinued **Coming Soon** teaser pages in August 2025; scheduled launches stay hidden until live, while draft submissions can create a forum thread for pre-launch updates. Capture pre-launch emails on an owned waitlist page via [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) instead of relying on platform teaser notifications.
+- **Account and scheduling**: Self-hunting from a personal, verified account is standard; company or brand accounts cannot post or comment. Launches go live at 12:01 AM Pacific Time for 24 hours; schedule at least 48 hours ahead for curation review, picking a day when makers can actively engage.
 
-| Phase | Days | Actions |
-|-------|------|---------|
-| **Teaser** | 30–21 | Build "notify me" page; decide self-hunt vs hunter; engage in community |
-| **Supporters** | 20–11 | Build list of 200+ (makers, industry contacts, followers, users) |
-| **Assets** | 10–3 | Finalize tagline (≤60 chars), gallery images (1270×760), demo video (<2 min), maker comment, 3–5 topic tags; build awareness on X/LinkedIn 2–4 weeks before |
-| **Launch day** | 2–1 | Clear calendar for 16+ hours; Product Hunt runs midnight–midnight Pacific |
+| Listing field | Requirement and guidance |
+|---------------|--------------------------|
+| **Launch name** | Up to 40 characters; product name only, without taglines or emojis |
+| **Tagline** | Up to 60 characters; plain benefit statement, avoiding hype claims (`#1`, `best`) |
+| **Description** | Up to 500 characters; problem solved and core value |
+| **Logo and gallery** | Clean JPG/GIF logo plus 1270x760 px screenshots showing product in use (3+ visuals and a <2-minute demo video or walkthrough recommended) |
+| **Metadata** | Relevant launch tags, co-makers, and clear pricing tier disclosure |
 
-## Product Hunt Fields
+## Maker comment and compliant outreach
 
-| Field | Spec |
-|-------|------|
-| **Tagline** | ≤60 chars; no emojis unless part of product name; catchy, benefit-focused |
-| **Gallery** | 1270×760 px recommended; readable, show product value |
-| **Demo video** | <2 minutes; optional but recommended |
-| **First comment** | Post immediately; story-driven, not feature list; significantly impacts engagement |
-| **Topic tags** | 3–5 relevant; match Product Hunt taxonomy |
+- **Pinned maker comment**: Publish immediately at launch covering who you are, the origin problem, 2-3 core capabilities in plain language, target audience, and an open feedback question.
+- **Anti-manipulation rules**: Never ask or incentivize users to upvote (`Please upvote us`), join upvote-exchange pods, or trigger new-account vote bursts. Product Hunt weights account credibility and genuine engagement over raw vote counts and filters or penalizes coordinated voting. Invite supporters to test the product and share honest feedback.
 
-## Launch Day Strategy
+## Launch-day triage and post-launch capture
 
-| Practice | Guideline |
-|----------|-----------|
-| **Timing** | Tuesday–Thursday; 12:01am Pacific works best |
-| **Narrative** | Create story (problem → solution), not feature list |
-| **Engagement** | Reply to every comment; thank supporters; answer questions |
-| **Avoid** | Begging for upvotes (risk of shadowban) |
+- **Launch-day triage**: Monitor comments throughout the 24-hour Pacific window, answer questions substantively rather than posting generic thanks, log feature requests, and fix broken onboarding or links immediately.
+- **Post-launch conversion and badges**: Generate **Featured** or **Top Post** HTML embeds directly from the live post's **Embed** menu (Light, Neutral, or Dark theme), follow up with launch signups, and track referral conversion with UTM parameters via [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`).
+- **API and relaunches**: Read posts, makers, and comments programmatically via the GraphQL API v2 (`https://api.producthunt.com/v2/api/graphql`) using OAuth 2.0 or a Developer Token. Only relaunch after a major product redesign or pivot and an extended cooldown.
 
-**Principle**: Product Hunt is a visibility amplifier and credibility boost—not primarily a customer acquisition channel.
+## Verification and deliverable
 
-## Realistic Expectations
+1. Verify listing field character limits (`name` <= 40, `tagline` <= 60, `description` <= 500), gallery readability at 1270x760 px, and active personal maker account access.
+2. Audit the maker comment and all outreach messages to confirm zero upvote solicitation, zero fabricated claims, and working UTM destination links.
+3. Separate final launch-plan reporting into **observed** (live URLs, verified asset dimensions, official PH guidelines), **inferred** (audience fit, launch-day timing trade-offs), **proposed** (tagline options, maker comment draft, triage checklist), and **unverified** (leaderboard rank, weighted vote impact, conversion rate).
 
-| Outcome | Upvotes | Placement |
-|---------|---------|-----------|
-| Poor | 50–100 | — |
-| Average | 200–400 | Top 10 |
-| Good | 500–800 | Top 5 |
-| Great | 800+ | Product of the Day |
+## Primary references
 
-## Beyond Listing
-
-| Offering | Use When |
-|----------|----------|
-| **Product Hunt Daily** | Newsletter feature; high-intent audience |
-| **Social promotion** | PH shares on X, LinkedIn; launch-day amplification |
-| **Featured placement** | Paid promotion options |
-
-## Post-Launch
-
-- Continue engaging with new users
-- Thank-you emails to supporters
-- Ask for feedback
-- See **directory-submission** for other directories; **cold-start-strategy** for full launch plan
-
-## Output Format
-
-- **Readiness checklist** (tagline, gallery, first comment, topic tags)
-- **First comment** draft (story-driven)
-- **Tagline** options (≤60 chars)
-- **30-day timeline** (if planning ahead)
+- [Product Hunt Help Center](https://help.producthunt.com/)
+- [Product Hunt Launch Guide](https://help.producthunt.com/en/collections/331393-launch-guide)
+- [Product Hunt Launch Submission](https://www.producthunt.com/launch)
+- [Product Hunt GraphQL API v2 Docs](https://api.producthunt.com/v2/docs)
+- [Product Hunt Terms of Service](https://www.producthunt.com/terms)
 
 ## Related Skills
 
-- **directory-submission**: Taaft, G2, curated lists; Product Hunt is one directory—see for multi-platform submission
-- **cold-start-strategy**: Full launch plan; Product Hunt as channel
-- **indie-hacker-strategy**: Indie hacker Product Hunt, first 100 users
-- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Press kit, screenshots for launch
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): UTM for Product Hunt traffic attribution
+- **directory-submission**: Multi-platform directory submissions and paste-ready copy outside Product Hunt
+- **cold-start-strategy**: Broader early-traction sequencing across channels
+- **indie-hacker-strategy**: Community-led launches and early adopter feedback loops
+- **conversion-optimization**: Post-launch landing page activation and signup conversion
+- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Launch press kits, screenshots, and waitlist pages
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): UTM tagging and Product Hunt referral attribution

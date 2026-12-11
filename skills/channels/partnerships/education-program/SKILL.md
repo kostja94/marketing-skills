@@ -1,108 +1,64 @@
 ---
 name: education-program
-description: When the user wants to plan, implement, or optimize student and education discount programs. Also use when the user mentions "student discount," "education discount," "student plan," "for students," ".edu discount," "academic pricing," "student verification," "SheerID," "UNiDAYS," or "education program." For startup pricing page, use Pagina (startups-page-generator).
+description: Designs student, educator, and campus growth programs covering eligibility verification, abuse controls, classroom adoption, and graduation conversion. Use for .edu, SheerID, or UNiDAYS flows. For general promo guardrails, use discount-marketing-strategy.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
 # Channels: Education Program
 
-Guides student and education discount programs as an acquisition channel. Targets students and educators; common for SaaS, dev tools, and productivity apps. ~65% of students who use professional tools in school continue using them in their first jobs—education discounts are long-term customer acquisition, not just revenue loss.
+> Read `.context/{project}.md` first if present to align with product ICP, pricing model, billing stack, and data-privacy posture before designing an education program.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner | Boundary |
+|---|---|---|
+| Eligibility, verification & campus GTM | **education-program** | No static unverified conversion/retention percentages or fabricated testimonials |
+| Promo unit economics & margin caps | **discount-marketing-strategy** | Do not mutate live Stripe/billing coupons or paid ad spend without approval |
+| Tier architecture & base rates | **pricing-strategy** | Never invent compliance certifications ("FERPA-certified" / "COPPA-certified") |
+| Signup, pricing & banner pages | [Pagina](https://github.com/kostja94/pagina) (`pricing-page-generator`), [Bricks](https://github.com/kostja94/bricks) (`top-banner-generator`) | Keep standalone `/student-discount` pages only when persona pages do not duplicate intent |
+| Cohort telemetry & funnel tracking | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) | Strip third-party ad pixels from authenticated student/classroom portals |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+## Verification Architecture and Abuse Controls
 
-Identify:
-1. **Product type**: SaaS, dev tool, design tool, productivity
-2. **Student fit**: Is your ICP or future ICP student-aged?
-3. **Discount structure**: First-time vs renewal; % or fixed
-4. **Verification**: .edu, student ID, third-party (SheerID, UNiDAYS)
+Select the verification tier matching target geography, margin sensitivity, and user friction:
+- **Academic domain check (`.edu` / institution allowlists):** Lowest friction for instant signup discounts, but misses international students, alumni-retained domains, and community colleges without `.edu` mail; block disposable mailers and require domain verification before provisioning.
+- **SheerID REST API v2:** Initiate sessions via `POST /rest/v2/verification` with Bearer token auth (`services.sheerid.com/rest/v2/`), submit attributes to `collectStudentInfo`, and handle state transitions (`success`, `docUpload` via single-use asset token, or `pending` manual review). Set HTTP timeouts to at least 11 seconds for upstream registrar checks and validate against Test Mode programs before launch.
+- **UNiDAYS Partner Integration:** Use `CodelessUrlVerifier` (`ud_s` student ID, `ud_t` timestamp, `ud_h` Base64 HMAC hash) for verified referral traffic and Direct Tracking APIs to attribute basket totals and new-customer flags.
+- **Abuse prevention:** Enforce one active student benefit per verified identity, cap seat/API quotas on free academic tiers, require annual re-verification (or term-dated enrollment proof such as student ID, transcript, or enrollment letter), and revoke privileges cleanly upon failed renewal.
 
-## Education Program vs Other Channels
+## Classroom, Hackathon, and Graduation Funnel
 
-| Dimension | Education Program | Startups Program | Referral |
-|-----------|-------------------|------------------|----------|
-| **Audience** | Students, educators | Founders, early-stage | Existing users |
-| **Incentive** | Discount, free tier | Discount, credits | Discount, credits |
-| **Verification** | .edu, student ID, SheerID/UNiDAYS | Revenue, team size | None (user-driven) |
-| **LTV focus** | Future customers; 65% continue post-grad | Early adopters | Referred users |
+1. **Classroom & educator adoption:** Offer faculty/educator verification separately from student self-serve so instructors can provision time-boxed cohort workspaces or hackathon sandboxes without exposing personal billing credentials.
+2. **Placement priority:** Surface the student offer at registration (P0 when verified at signup) and inside the pricing page Special Programs block (P1); avoid duplicating standalone `/student-discount` pages unless capturing dedicated search or paid acquisition intent.
+3. **Graduation conversion:** Track academic-term expiration dates, trigger pre-graduation notices 30–60 days before eligibility lapses, and present an alumni step-down transition offer alongside workspace/data export options so users convert to standard **pricing-strategy** tiers rather than churning abruptly.
 
-## Discount Structures
+## Privacy and EdTech Compliance (2025–2026)
 
-| Type | Typical Range | Use |
-|------|---------------|-----|
-| **First-time / registration** | 30–50% off | Apply at signup; drives conversion |
-| **Ongoing / renewal** | 15–25% off | Retain students; lower than first-time |
-| **Free tier** | Full access free | JetBrains, GitHub Education; highest adoption |
-| **Flat academic rate** | Simplified pricing | Easier for students to understand |
+- **FTC Amended COPPA Rule (enforceable April 22, 2026):** For users under 13, bundle-free separate verifiable parental consent is required before any third-party sharing or secondary marketing; behavioral advertising is prohibited, biometric identifiers (voiceprints, face geometry) fall under personal information, and written data retention/deletion schedules are mandatory. School consent applies strictly to core educational delivery—never AI model training or commercial profiling.
+- **FERPA & tracking hygiene:** Operating under the FERPA "school official" exception prohibits using education records for commercial marketing. Audit authenticated student portals and LMS embeds to ensure Meta/Google ad pixels and session-replay widgets do not leak PII or URLs.
+- **Honest compliance claims:** Neither the FTC nor the U.S. Department of Education grants official "COPPA-certified" or "FERPA-certified" seals; document binding Data Processing Agreements (DPAs) and actual technical controls instead.
 
-**Example**: 30% off on registration day; 15% off on renewal. Align with **discount-marketing-strategy** for financial guardrails (LTV:CAC, qualification criteria).
+## Verification and deliverable
 
-## Verification
+Validate every proposed program before rollout:
+1. Run verification smoke tests against SheerID Test Mode or UNiDAYS sandbox endpoints (`curl` / backend test suite) confirming `success`, `docUpload`, rejection, and HMAC signature-tampering cases.
+2. Inspect authenticated student routes in browser DevTools or tag audits to confirm zero third-party ad-tech pixels fire on underage or classroom pages.
+3. Deliver a concise program spec separating **observed** (existing pricing, auth, and tracking setup), **inferred** (ICP/campus fit), **proposed** (verification flow, abuse rules, graduation sequence), and **unverified** (legal DPA review, live conversion lift, and margin impact pending telemetry).
 
-| Method | Use |
-|--------|-----|
-| **.edu email** | Instant; low friction; US-centric |
-| **Student ID upload** | Manual review; global; document must show name, institution, expiry |
-| **SheerID** | Third-party; 200K+ data sources; verify → promo code at checkout |
-| **UNiDAYS** | Third-party; 98%+ automated; 800+ brands; marketplace reach |
+## Primary references
 
-**When to verify**: At registration (recommended when discount applies at signup) or at checkout. Registration-time verification = single decision point; user claims discount where they convert.
-
-## Placement Priority
-
-| Priority | Location | Purpose |
-|----------|----------|---------|
-| **P0** | Registration / signup flow | User claims discount here; must show when discount applies at signup |
-| **P1** | Pricing page | Student tier or "Student discount" block; keeps single decision point |
-| **P1** | Homepage banner or CTA | "Students: 30% off today, 15% off ongoing"; top-banner-generator |
-| **P2** | Standalone page /student-discount | Optional; for "student discount" SEO or paid ad landing page |
-
-**Principle**: When discount applies at registration, core placement is registration flow. Pricing page and homepage support discovery. Standalone page only if needed for SEO or ads—avoid duplication when persona pages (e.g. "for students") already exist.
-
-## Page Strategy
-
-| Approach | When |
-|----------|------|
-| **Embed in pricing** | Student as tier or block; link to full pricing; no separate page |
-| **Registration only** | Discount claimed at signup; pricing page shows "Student discount available—verify at signup" |
-| **Standalone /student-discount** | "Student discount" search intent; paid ad landing; persona page would duplicate |
-
-See `startups-page-generator` (Pagina) for page structure when a standalone education page is needed; `pricing-page-generator` (Pagina) for Special programs section.
-
-## Implementation Flow
-
-1. **Define discount**: First-time %, renewal %; align with **pricing-strategy**, **discount-marketing-strategy**
-2. **Choose verification**: .edu (instant) vs SheerID/UNiDAYS (broader, automated)
-3. **Placement**: Registration (P0); pricing page (P1); homepage banner (P1); standalone page (P2 if needed)
-4. **Graduation transition**: Plan how students convert to full price when eligibility ends
-5. **Track**: Student signups, conversion rate, LTV of student cohort
-
-## Best Practices
-
-- **Low friction**: .edu = instant; ID upload = clear requirements; third-party = one-click verify
-- **Abuse prevention**: Revoke if ineligible; annual re-verification; limit per person
-- **Messaging**: "We've been there"; "Grow with us"; social proof ("X students use [Product]")
-- **Graduation**: Email before expiry; offer transition discount to full plan
-
-## Output Format
-
-- **Discount structure** (first-time, renewal)
-- **Verification** method
-- **Placement** (registration, pricing, homepage, standalone)
-- **Page strategy** (embed vs standalone)
-- **Related** skills for execution (pricing-page, startups-page, top-banner, discount-marketing)
+- [SheerID REST API v2 Documentation](https://developer.sheerid.com/docs/rest-api)
+- [UNiDAYS Official Node SDK (Codeless & Direct Tracking)](https://github.com/MyUNiDAYS/unidays-node)
+- [GitHub Education Student Application & Proof Requirements](https://docs.github.com/en/education/explore-the-benefits-of-teaching-and-learning-with-github-education/use-github-education-as-a-student/apply-to-github-education-as-a-student)
+- [FTC Children's Privacy (COPPA) Compliance Hub](https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy)
+- [U.S. Department of Education FERPA Student Privacy Portal](https://studentprivacy.ed.gov/)
 
 ## Related Skills
 
-- **discount-marketing-strategy**: Discount structure, financial guardrails; education is a campaign type
-- **pricing-strategy**: Base price; education discount applies on top
-- [Pagina](https://github.com/kostja94/pagina) (`pricing-page-generator`): Special programs section; Student tier or block; placement P1
-- [Pagina](https://github.com/kostja94/pagina) (`startups-page-generator`): Standalone education page when needed; same structure for startups + education
-- [Bricks](https://github.com/kostja94/bricks) (`top-banner-generator`): Homepage banner "Students: X% off"; placement P1
-- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): /student-discount landing page when used for SEO or ads
-- [Pagina](https://github.com/kostja94/pagina) (`signup-login-page-generator`): Signup is P0 for student discount; discount block, verification at registration
-- [Pagina](https://github.com/kostja94/pagina) (`use-cases-page-generator`): "For students" use case; avoid duplicate "for students" page
+- **discount-marketing-strategy**: Promotional guardrails, margin thresholds, and campaign rules
+- **pricing-strategy**: Base tier structure and post-graduation full-price conversion targets
+- **retention-strategy**: Cohort lifecycle messaging and graduation step-down retention
+- **growth-funnel**: Signup-to-activation funnel instrumentation for campus cohorts
+- [Pagina](https://github.com/kostja94/pagina) (`pricing-page-generator`): Special programs block and student tier layout
+- [Pagina](https://github.com/kostja94/pagina) (`signup-login-page-generator`): Registration-time verification and discount claim UI

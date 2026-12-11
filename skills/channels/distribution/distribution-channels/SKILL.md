@@ -1,69 +1,73 @@
 ---
 name: distribution-channels
-description: When the user wants to plan product distribution via marketplaces, app stores, or third-party platforms. Also use when the user mentions "distribution channels," "marketplace listing," "app store listing," "Figma plugin," "Chrome extension marketplace," "AWS Marketplace," "Shopify app," "GPTs store," "app distribution," or "third-party marketplace." For channel mix, use integrated-marketing.
+description: Triages owned, earned, paid, and marketplace distribution channels by product ACV and buying cycle, and builds repeatable distribution loops. Use when selecting or sequencing channels; use integrated-marketing for cross-channel campaign orchestration.
 metadata:
-  version: 1.1.1
+  version: 2.0.0
 ---
 
 # Channels: Distribution Channels
 
-Guides product distribution via third-party marketplaces and app stores. Distinct from **directory-submission** (curated lists, Product Hunt, Taaft)—marketplaces are storefronts where customers discover and purchase apps, plugins, or integrations. Hyperscaler marketplaces (AWS, Azure, GCP) alone are projected to process $85B+ in software sales by 2028.
+> Read `.context/{project}.md` first if present to align with target ICP, ACV tier, existing channel baselines, and compliance constraints.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Channel Types
+| Concern | Owner | Boundary / Routing |
+|---|---|---|
+| Channel triage & loop design | **distribution-channels** | Prioritizes channels by ACV, buying cycle, and product surface |
+| Cross-channel campaign mix | **integrated-marketing** | Owns unified launch calendars and multi-channel execution |
+| Go-to-market sequencing | **gtm-strategy** / **cold-start-strategy** | Owns launch thesis, early traction wedges, and ICP entry |
+| Curated lists & directories | **directory-submission** | Owns Product Hunt, G2, and directory profile submissions |
+| Paid media & bid execution | **paid-ads-strategy** | Owns ad account setup, budgets, and channel-specific bidding |
+| Funnel analytics & landing pages | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) / [Pagina](https://github.com/kostja94/pagina) (`integrations-page-generator`) | Companion repos own site telemetry and marketplace/integration landing pages |
 
-| Type | Definition | Examples |
-|------|------------|----------|
-| **Direct** | Company sells via own assets | Website, eCommerce, sales team |
-| **Indirect** | Third parties sell on your behalf | Marketplaces, app stores, resellers |
+- Never cite unverified ROI percentages, CAC/CPC estimates, or market-size figures as guarantees; mark external assumptions as **unverified**.
+- Never fabricate reviews, testimonials, or social-proof metrics, and never execute live ad spend, marketplace billing changes, or production tags without explicit user authorization.
 
-**Marketplaces** = Digital storefronts where customers discover and buy; often pre-approved budgets (cloud spend), consolidated billing, faster procurement.
+## Channel Triage by ACV and Buying Cycle
 
-## Marketplace Categories
+| ACV & Buying Motion | Buying Cycle | Primary Channel Mix | Cadence & Conversion Mechanism |
+|---|---|---|---|
+| Self-serve / PLG (low ACV) | Hours to days | Product-led viral loops, **seo-strategy**, **community-forum**, browser/plugin stores | Weekly content/template drops; frictionless trial or freemium install |
+| Prosumer / SMB (mid ACV) | Days to weeks | **content-marketing**, **email-marketing**, **reddit-posts**, **linkedin-posts**, vertical app stores | Bi-weekly educational assets; comparison pages and trial-to-paid nurture |
+| Mid-market / Hybrid | Weeks to months | **youtube-seo**, **podcast-marketing**, **partner/integration ecosystems**, targeted **linkedin-ads** | Monthly webinars/case studies; multi-stakeholder demos and security packs |
+| Enterprise / Cloud (high ACV) | Months to quarters | Cloud marketplaces (AWS, Azure, GCP), **public-relations**, **employee-generated-content**, co-sell | Quarterly executive briefs; private offers and committed cloud-spend drawdown |
 
-| Category | Platforms | Product fit |
-|----------|-----------|-------------|
-| **Design & collaboration** | Figma Community, Canva Apps, Adobe Exchange | Design tools, templates |
-| **Browser extensions** | Chrome Web Store, Firefox Add-ons | Extensions, dev tools |
-| **Cloud & enterprise** | AWS Marketplace, Google Cloud Marketplace, Azure Marketplace | SaaS, data, infra |
-| **Mobile** | App Store, Google Play, Microsoft Store | Mobile apps, cross-platform |
-| **Vertical** | Shopify App Store, Slack App Directory, Salesforce AppExchange, Zoom Marketplace | E-commerce, collaboration, CRM |
-| **Developer** | GitHub Marketplace, WordPress Plugins | Dev tools, integrations |
-| **AI** | GPTs (OpenAI), emerging AI app stores | AI apps, agents |
-| **Social commerce** | Pinterest Product Pins | E-commerce, design tools, templates; Product Schema or Pinterest Catalog |
+## Owned, Earned, Paid, and Shared Loops
 
-**Pinterest Product Pins**: Configure product links; shopping tags; link to site. Requires Product Schema or Pinterest Catalog. See **pinterest-posts**.
+1. **Owned channels** (**content-marketing**, **email-marketing**, **github**): Compound long-term equity without platform gatekeepers; treat owned docs, changelogs, and newsletters as the canonical destination.
+2. **Earned channels** (**public-relations**, **community-forum**, **influencer-marketing**, **referral-program**): Build third-party credibility through authentic participation; respect forum rules and avoid drop-and-run link spam.
+3. **Paid channels** (**paid-ads-strategy**, **google-ads**, **linkedin-ads**, **reddit-ads**): Accelerate validated messages only after landing conversion and unit economics are verified on owned surfaces.
+4. **Shared & Marketplace storefronts**: Map product surface to storefront procurement rules—design/collab (Figma, Canva), browser (Chrome Web Store, Firefox), vertical SaaS (Shopify, Slack, Salesforce), mobile (App Store, Google Play), and cloud (AWS, Azure, GCP)—and align in-app vs. marketplace entitlement verification early.
 
-## Listing Optimization
+## Attribution, Tagging, and Compliance Guardrails
 
-| Practice | Guideline |
-|----------|-----------|
-| **Reduce procurement friction** | Vendor Insights, standard contracts; streamline enterprise buying |
-| **Pricing models** | Free trials, pay-as-you-go, private offers for enterprise |
-| **Trust signals** | Verified reviews, partner badges, clear taxonomy |
-| **Discoverability** | Optimize for marketplace search; clear descriptions, tags |
-| **Co-sell** | Partner with platform field teams when available |
+- **UTM hygiene**: Standardize lowercase `utm_source`, `utm_medium`, and `utm_campaign` (plus optional `utm_content` and `utm_term`) across non-auto-tagged links to prevent GA4 channel fragmentation.
+- **Reporting scope awareness**: In GA4, selectable attribution models (such as Data-driven attribution) apply to event-scoped key-event reports, whereas standard user- and session-scoped Traffic Acquisition tables rely on paid and organic last-click; reconcile trends rather than expecting exact 1:1 daily parity across ad platforms, Search Console, and analytics.
+- **Disclosures & review authenticity**: Under FTC Endorsement Guides (16 CFR Part 255) and the Final Rule on Consumer Reviews and Testimonials (16 CFR Part 465), disclose material connections clearly and proximately, and prohibit paid-for-sentiment reviews, undisclosed insider reviews, review suppression, or fake engagement indicators.
 
-**Listing as asset**: Your marketplace page is both storefront and onboarding tool; prospects validate, customers discover integrations.
+## Verification and deliverable
 
-## Platform Selection by Product Type
+1. Confirm each recommended channel pairs an explicit ICP trigger, a conversion destination, and a measurable tagging scheme (`utm_*` or marketplace referral tracking).
+2. Verify all routed skill references belong to active specialists or companion repos, and check every factual claim against session inputs or official docs.
+3. Present the final plan separated clearly into:
+   - **Observed**: Facts taken directly from `.context/{project}.md`, existing channel metrics, or read files.
+   - **Inferred**: Channel fit and cadence deduced from product type, ACV, and buying motion.
+   - **Proposed**: Prioritized channel roadmap, loop design, and UTM/compliance checklist.
+   - **Unverified**: Any external conversion benchmark, marketplace fee assumption, or unmeasured channel baseline requiring validation.
 
-| Product type | Prioritize |
-|--------------|------------|
-| Design / collaboration | Figma, Canva, Adobe |
-| Browser extension | Chrome, Firefox |
-| Cloud / enterprise SaaS | AWS, GCP, Azure |
-| Mobile app | App Store, Google Play, Microsoft Store |
-| E-commerce | Shopify |
-| Collaboration | Slack, Zoom |
-| Developer tools | GitHub, WordPress |
-| AI application | GPTs, emerging AI stores |
-| E-commerce / templates | Pinterest Product Pins |
+## Primary references
+
+- [FTC Rulemaking: Consumer Reviews and Testimonials (16 CFR Part 465)](https://www.ftc.gov/legal-library/browse/rules/rulemaking-use-consumer-reviews-testimonials)
+- [eCFR: 16 CFR Part 465](https://www.ecfr.gov/current/title-16/part-465)
+- [GA4 Help: Traffic-source dimensions and manual tagging](https://support.google.com/analytics/answer/15567068)
+- [AWS Marketplace User Guide](https://docs.aws.amazon.com/marketplace/latest/userguide)
+- [Chrome Web Store Developer Documentation](https://developer.chrome.com/docs/webstore)
 
 ## Related Skills
 
-- **directory-submission**: Curated lists (Taaft, Product Hunt, G2)—different from marketplaces; both are distribution
-- [Pagina](https://github.com/kostja94/pagina) (`integrations-page-generator`): Integrations page content; marketplace listing drives discovery
-- **cold-start-strategy**: Distribution as cold-start channel
-- **localization-strategy**: Regional marketplaces by locale
+- **integrated-marketing**: Unified cross-channel campaign orchestration and sequencing
+- **gtm-strategy**: Launch positioning, ICP wedges, and market-entry sequencing
+- **cold-start-strategy**: Zero-to-one traction loops before repeatable channels scale
+- **directory-submission**: Curated software directories and launch aggregators
+- **paid-ads-strategy**: Paid acquisition channel selection, bidding, and budget allocation
+- [Pagina](https://github.com/kostja94/pagina) (`integrations-page-generator`): Dedicated integration and marketplace landing page content

@@ -1,67 +1,78 @@
 ---
 name: app-ads
-description: When the user wants to run app install ads, user acquisition (UA), or promote mobile apps. Also use when the user mentions "app ads," "app install ads," "UA," "user acquisition," "Google App Campaigns," "Apple Search Ads," "ASA," "UAC," "App Store ads," "Play Store ads," "CPI," or "app promotion." For store listings, use distribution-channels.
+description: Plans, structures, and audits mobile app campaigns across Apple Ads, Google App Campaigns (ACi/ACe/ACpre), MMPs, SKAdNetwork/AdAttributionKit, store creative parity, and deep links. Use for UA or re-engagement; use paid-ads-strategy for channel mix.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
 # Paid Ads: App Ads
 
-Guides app advertising: app install campaigns, user acquisition (UA), and in-app promotion. Use when promoting mobile apps (iOS, Android); conversion = install or in-app action, not landing page.
+> Read .context/{project}.md first if present to align with target app stores, MMP/SDK instrumentation, attribution priorities, and live spend guardrails.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+Plans and audits mobile user acquisition (UA), pre-registration, and re-engagement campaigns where the conversion occurs inside an app store or mobile app rather than a standalone web checkout.
 
-## Key Platforms
+## Scope and boundaries
 
-| Platform | Best for | Conversion |
-|----------|----------|------------|
-| **Google App Campaigns** | Android + iOS; automated across Search, YouTube, Display, Play, Discover | Install, in-app event |
-| **Apple Search Ads (ASA)** | iOS only; high-intent App Store search | Install |
-| **Meta App Install** | Facebook/Instagram; demand gen for apps | Install, in-app event |
-| **TikTok App Install** | Younger users; viral creative | Install |
+| Concern | Primary owner |
+| --- | --- |
+| Apple Ads, Google App Campaigns (ACi/ACe/ACpre), MMP/SKAN/AAK, deep links | **app-ads** (this skill) |
+| Cross-channel paid budget split and web vs. app funnel mix | **paid-ads-strategy** |
+| Store-page ASO, metadata, and organic distribution channels | **distribution-channels** |
+| Web Search, Meta, or TikTok campaign execution outside app stores | **google-ads**, **meta-ads**, **tiktok-ads** |
+| In-app event telemetry and cross-channel UTM/funnel reporting | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`, `traffic-analysis`) |
 
-## Google App Campaigns
+- Never fabricate CPI, CPA, ROAS, or conversion-rate benchmarks as guaranteed outcomes; treat historical or third-party figures as unverified until measured in the account.
+- Never invent app reviews, ratings, user quotes, or compliance claims.
+- Never mutate live ad accounts, budgets, bids, SKAN schemas, or production `assetlinks.json` / `apple-app-site-association` files without explicit user approval.
 
-- **Reach**: Search, YouTube, Display, Google Play, Discover
-- **Bidding**: Maximize Conversions (automated) or Target CPI/CPA (30+ conversions/week)
-- **Creative**: Provide diverse assets (videos, images, text); algorithm tests combinations
-- **iOS**: SKAdNetwork; conversion value mapping; Firebase for in-app events
-- **Bid–budget ratio**: ≥10× for CPI, ≥15× for CPA
+## Platform architecture: Apple Ads and Google App Campaigns
 
-## Apple Search Ads
+- **Apple Ads (formerly Apple Search Ads)**: Separate brand, competitor, category, and discovery campaigns across App Store search results, Search tab, Today tab, product pages, and eligible Apple placements. Use Exact Match for core intent, Search Match or Broad Match for discovery with negative-keyword promotion rules, and link keyword themes to App Store Custom Product Pages (CPPs).
+- **Google App Campaigns (`MULTI_CHANNEL`)**:
+  - **ACi (`APP_CAMPAIGN`)**: Automates delivery across Search, Play, YouTube, Discover, and Display for installs (`tCPI`), in-app actions (`tCPA`), or value (`tROAS`). Supply diverse text, image, HTML5, and multi-orientation video assets; maintain platform bid-to-budget headroom (for example 10x target CPI or 15x target CPA) so learning stabilizes.
+  - **ACe (`APP_CAMPAIGN_FOR_ENGAGEMENT`)**: Re-engages existing users. Requires an install base threshold (50,000+ installs), remarketing audience lists, Firebase or approved App Attribution Partner (AAP) conversion tracking, and working deep links; ACe does not rely on SKAdNetwork.
+  - **ACpre (`APP_CAMPAIGN_FOR_PRE_REGISTRATION`)**: Android/Google Play only. Requires uploading an APK/app bundle to a Play Console track, launching in targeted countries within 90 days, and setting `tCPpre` budgets (around 50x target pre-registration bid).
 
-- **Placements**: App Store search results, Today tab, Search tab, product pages
-- **Modes**: Basic (automated) or Advanced (keywords, audiences, bids)
-- **Audience**: High-intent users actively searching in App Store
-- **ASO benefit**: Can improve keyword rankings as secondary effect
+## Attribution, iOS privacy, and deep linking
 
-## Metrics
+- **iOS privacy and attribution**: Enforce App Tracking Transparency (ATT) consent before reading IDFA and declare ad/analytics SDK domains in App Privacy Manifests. Configure **SKAdNetwork 4** (64 conversion values `0-63`, coarse values, 3 postback windows, crowd anonymity tiers) and plan migration/interoperability with **AdAttributionKit** (overlapping re-engagement conversion tags, cooldowns, country storefront geo data, and alternative marketplace support).
+- **Android attribution**: Capture deterministic install context via the **Google Play Install Referrer API** and track **Privacy Sandbox on Android** updates (Attribution Reporting, SDK Runtime) as cross-app identifier policies evolve.
+- **MMP governance and Web-to-App**: Use an MMP (AppsFlyer, Adjust, Branch) or Firebase to unify SKAN/AAK schemas, deduplicate network claims, and keep platform attribution windows (for example 7-day click vs. SKAN postbacks) separate in reporting. If routing paid clicks to web landing pages before app handoff to preserve UTM/click-ID (`gclid`, `fbclid`) signals and server-side Conversions API reporting, execute web checkout in the system browser, preserve App Store/Play Billing parity where required, and never treat missing UTM parameters as organic traffic.
+- **Deep linking**: Configure iOS Universal Links (`apple-app-site-association`) and Android App Links / Dynamic App Links (`assetlinks.json` supporting server-side path and exclusion rules), plus deferred deep linking through the MMP or Play Install Referrer for post-install routing.
 
-| Metric | Use |
-|--------|-----|
-| **CPI** | Cost per install |
-| **CPA** | Cost per acquisition (in-app action) |
-| **LTV** | Lifetime value; iOS often higher than Android |
-| **Retention** | D1, D7, D30; quality signal |
+## Store-listing creative parity and pre-launch checks
 
-**iOS vs Android**: iOS typically higher LTV, higher CPI; Android greater scale, lower CPI.
+- Align ad headlines, video hooks, and value propositions with App Store **Custom Product Pages** (`ppid`) and Google Play **Custom Store Listings** so post-click store visuals match the ad creative.
+- Verify creative specs across portrait, landscape, and square placements before upload, and exclude converted or subscribed cohorts from acquisition and re-engagement ad sets.
 
-## Tracking
+## Verification and deliverable
 
-- **Firebase**: In-app events, audiences, value-based optimization (Google)
-- **SKAdNetwork**: iOS attribution; configure conversion value mapping
-- **UTM**: Use `utm_medium=app` or `cpc` with `utm_source` for app campaigns in GA4
+Run deterministic read-only checks before recommending launch:
+```bash
+curl -fsSLI "https://<domain>/.well-known/apple-app-site-association"
+curl -fsSL "https://<domain>/.well-known/assetlinks.json" | python -m json.tool
+```
+Confirm SKAN/AAK conversion-value mappings, MMP postback endpoints, Play Install Referrer integration, and UTM query templates on any web-to-app URLs.
 
-## Pre-Launch Checklist
+Present deliverables separated into:
+- **Observed**: Verified store listings, deep-link JSON responses, SDK/MMP configurations, and account settings actually inspected.
+- **Inferred**: Bottlenecks or structural gaps deduced from asset mix, attribution windows, or funnel drop-off.
+- **Proposed**: Draft campaign structures, CPP/CSL parity matrices, SKAN/AAK mapping tables, and test plans awaiting approval.
+- **Unverified**: Any CPI/CPA/ROAS expectations, ATT opt-in rates, or uninspected ad account / console metrics.
 
-- [ ] App Store / Play Store listing optimized (ASO)
-- [ ] Firebase or equivalent connected; in-app events defined
-- [ ] Creative assets (video, images, text) prepared
-- [ ] Conversion events (install, signup, purchase) configured
-- [ ] Bid–budget ratio meets minimum (10× CPI, 15× CPA)
+## Primary references
+
+- [Apple Ads Help — Create Ad Variations](https://ads.apple.com/help/ads/create-ad-variations)
+- [Apple Developer — AdAttributionKit](https://developer.apple.com/documentation/adattributionkit)
+- [Apple Developer — Custom Product Pages](https://developer.apple.com/app-store/custom-product-pages/)
+- [Google Ads API — App Campaigns](https://developers.google.com/google-ads/api/docs/app-campaigns)
+- [Android Developers — App Links](https://developer.android.com/training/app-links)
 
 ## Related Skills
 
-- **paid-ads-strategy**: Ad formats by medium; when to use app vs web
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): In-app events; conversion setup
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM for app campaigns; attribution
+- **paid-ads-strategy**: Cross-channel budget allocation and web vs. app funnel selection
+- **distribution-channels**: App Store / Play Store listing optimization (ASO) and organic distribution
+- **google-ads**: Broader Google Search, Performance Max, and YouTube campaigns
+- **meta-ads**: Paid social app install and Conversions API execution on Meta
+- **tiktok-ads**: Short-form video user acquisition and creative testing on TikTok
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`, `traffic-analysis`): In-app event instrumentation and UTM attribution

@@ -1,68 +1,73 @@
 ---
 name: reddit-ads
-description: When the user wants to set up, optimize, or manage Reddit Ads. Also use when the user mentions "Reddit Ads," "Promoted Posts," "subreddit targeting," "Reddit advertising," or "Reddit communities." For organic Reddit, use reddit-posts.
+description: Plans and audits Reddit Ads using Free-Form Ads, Conversation Placement, keyword and subreddit targeting, comment moderation, and Pixel plus CAPI deduplication. Use for paid Reddit campaigns and tracking. For organic Reddit threads, use reddit-posts.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
 # Paid Ads: Reddit Ads
 
-Guides Reddit Ads setup, subreddit targeting, and creative best practices. Reddit excels at niche communities and discussion-driven audiences; use when your audience is active in specific subreddits and values authentic, value-first messaging.
+> Read `.context/{project}.md` first if present to align with project positioning, restricted verticals, approved target subreddits, and conversion events.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Why Reddit
+| Concern | Owner |
+|---|---|
+| Paid campaign architecture, Free-Form Ads, Conversation Placement, Pixel + CAPI deduplication | **reddit-ads** |
+| Cross-channel paid budget split and channel selection | **paid-ads-strategy** |
+| Organic community posts, AMAs, and non-paid thread participation | **reddit-posts** |
+| Paid landing page messaging and post-click conversion UX | **copywriting**, **conversion-optimization**, [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) |
+| Cross-channel attribution and web event instrumentation | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-- **High engagement**: ~34 min/session; users seek solutions, not passive scroll
-- **Lower competition**: vs Facebook/Instagram for niche audiences
-- **100K+ subreddits**: Precise community targeting
-- **Cost**: CPM $2–10; CPC $0.50–3.00; min $5/day
+Negative boundaries:
+- Do not cite static CPC/CPM/CTR benchmarks, conversion lifts, or unverified minimums as guarantees.
+- Do not fabricate testimonials, user reviews, endorsements, or bypass Reddit advertising policies, age gates, or special-vertical restrictions.
+- Do not mutate live campaigns, budgets, ad statuses, or production tracking tags without explicit operator approval.
 
-## Ad Formats
+## Placements, Formats, and Targeting
 
-| Format | Use |
-|--------|-----|
-| **Promoted Posts** | Image, video, carousel, text; native to feed |
-| **Conversation Ads** | Inbox messages; lead gen; direct response |
-| **Video Ads** | Autoplay; captions supported |
-| **Takeover Ads** | Homepage; premium; major campaigns |
+- **Free-Form Ads**: Native long-form post ads supporting rich text (bold, bullets, blockquotes, spoilers), inline links, and mixed media (images, GIFs, video). Always upload a dedicated thumbnail (square, 4:3, or 16:9) because Free-Form Ads do not auto-generate feed/conversation previews.
+- **Conversation Placement**: Renders ads inside active discussion pages—beneath the post and nested between comments—where high-intent readers evaluate solutions. This is comment-thread placement, **not** inbox DMs. Pair feed and conversation placements unless isolation testing requires splitting them.
+- **Keyword + Subreddit Targeting**: Combine **contextual keyword targeting** in Conversation Placement (matching live discussion terms) with **behavioral keyword targeting** in Feed and curated subreddit lists. Layer negative keywords, community blocklists, and inventory exclusions to protect brand safety.
+- **Policy & Vertical Guardrails**: Prohibited claims and banned categories apply across all keywords. Sensitive support communities (e.g., addiction, mental health, trauma support) are off-limits, and restricted verticals (finance/crypto, healthcare, alcohol, gambling, housing, employment) require required disclosures, certifications, or restricted audience settings.
 
-## Targeting
+## Comment Moderation SOP (On vs. Off)
 
-| Type | Use |
-|------|-----|
-| **Subreddit** | Primary; 5–10 relevant subreddits to start; expand by performance |
-| **Interests** | Broader; interest-based |
-| **Lookalike** | Based on converters or engagers |
-| **Retargeting** | Website visitors |
+New Reddit ads default to **comments off**. Keep comments off unless an administrator-role moderator is staffed to monitor the live thread.
 
-**Principle**: Subreddit targeting is Reddit's strength; choose communities where your audience already discusses relevant topics.
+1. **Pre-launch**: Only check **Allow comments on Reddit post** in the New Post editor when FAQ handling or community proof outweighs moderation overhead.
+2. **Active moderation** (`Ads Dashboard -> More Options -> View Post -> Open URL`, requires business account administrator access):
+   - Pin and **distinguish** one official reply at the top with clear product facts, disclosures, and support links.
+   - Delete off-topic derailment or spam; approve false-positive removals where appropriate.
+   - Use **Lock comments** immediately if off-brand hostility, misinformation, or unstaffed hours create risk; **Unlock comments** only when coverage resumes.
 
-## Creative Best Practices
+## Reddit Pixel and CAPI Deduplication
 
-- **Native feel**: Ads must blend with organic content; avoid sales-heavy language
-- **Value-first**: Offer genuine value; respect community norms
-- **Authentic**: Redditors reject spam-like or inauthentic ads quickly
-- **No clickbait**: Transparent; honest headlines
+When running the browser-side Reddit Pixel alongside the server-side Conversions API (CAPI), deduplicate every shared conversion event:
 
-## Budget Guidance
+- Pass the exact same unique string identifier as `conversionId` in the Pixel call and `metadata.conversion_id` in the CAPI JSON payload (e.g., unique order/transaction ID—never a static string).
+- Ensure event type (and exact custom event name) matches across both paths and arrives within **48 hours**; Reddit evaluates deduplication **hourly**.
+- When duplicates match, Reddit retains the event with richer metadata and match keys; on equal quality, the earliest received event wins.
 
-| Phase | Budget |
-|-------|--------|
-| **Testing** | $150–300 over 30 days for statistical significance |
-| **Scaling** | $500–2,000+/month by category |
+## Verification and deliverable
 
-## Pre-Launch Checklist
+- Confirm in Reddit Ads Manager / Events Manager that `conversionId` and `metadata.conversion_id` share identical non-empty per-event IDs, pixel + CAPI match keys align, comment toggle matches the moderation staffing decision, and restricted subreddits/disclosures are checked.
+- Inspect local codebase Pixel/CAPI emitters (e.g., `rg -n "conversionId|conversion_id|rdt\("`) before proposing edits.
+- Present every audit or campaign plan separated cleanly into **observed** (verified in files, Ads Manager, or tool output), **inferred** (derived from architecture or logs), **proposed** (recommended changes awaiting approval), and **unverified** (missing live data, placement splits, or policy approval status).
 
-- [ ] Subreddits researched; rules checked (some prohibit ads)
-- [ ] Creative feels native; no misleading claims
-- [ ] Conversion tracking set
-- [ ] Landing page aligned with ad promise
-- [ ] Minimum $5/day budget
+## Primary references
+
+- https://business.reddithelp.com/s/article/Free-form-Ads
+- https://business.reddithelp.com/s/article/free-form-ad-specifications
+- https://business.reddithelp.com/s/article/Managing-ads-with-comments-on
+- https://business.reddithelp.com/s/article/Install-the-Reddit-Pixel-on-your-website
+- https://business.reddithelp.com/s/article/event-deduplication
 
 ## Related Skills
 
-- **reddit-posts**: Organic Reddit content; native ad creative should align with post style and subreddit norms
-- **paid-ads-strategy**: Channel selection; when Reddit fits
-- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): LP for paid traffic
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Conversion tracking; ROAS
+- **reddit-posts**: Organic subreddit participation and community-native copy alignment
+- **paid-ads-strategy**: Channel selection, funnel fit, and budget allocation across paid platforms
+- **copywriting**: Value-first headlines and rich-text narrative matching Reddit tone
+- **conversion-optimization**: Post-click landing page alignment and friction reduction
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Dedicated landing pages for paid traffic
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Cross-channel conversion tracking setup

@@ -1,60 +1,70 @@
 ---
 name: youtube-ads
-description: When the user wants to run YouTube ads, set up TrueView or Bumper campaigns, or optimize video ad creative. Also use when the user mentions "YouTube ads," "TrueView," "Bumper ads," "YouTube Discovery," "video ads," "YouTube campaign," or "in-feed ads." For organic YouTube, use youtube-seo.
+description: Plans and audits YouTube Ads across In-Stream, In-Feed, Bumper, Shorts, and Demand Gen. Use when configuring video formats, ABCD creative, Enhanced Conversions, or placement exclusions. For Search or PMax use google-ads; for organic use youtube-seo.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
 # Paid Ads: YouTube Ads
 
-Guides YouTube advertising: TrueView, Bumper, and Discovery (in-feed) formats. Use this skill when planning or optimizing YouTube ad campaigns. For Google Search/Display/PMax, see **google-ads**. For organic YouTube optimization, see **youtube-seo**.
+> Read `.context/{project}.md` first if present to align with campaign goals, conversion definitions, brand suitability tiers, and approved budgets before proposing YouTube Ads changes.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---|---|
+| Video formats, Demand Gen, ABCD creative, suitability exclusions | **youtube-ads** |
+| Google Search, Display, Shopping, and Performance Max | **google-ads** |
+| Organic channel growth, video metadata, and search ranking | **youtube-seo** |
+| Cross-channel budget allocation and paid media mix | **paid-ads-strategy** |
+| Post-click destination pages and conversion UX | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) |
+| Sitewide analytics, UTM reconciliation, and attribution | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+- Do not cite static third-party CPM/CPV/ROAS benchmarks or fabricated lift numbers as expected results.
+- Do not fabricate testimonials, ad-compliance approvals, or synthetic performance metrics.
+- Do not mutate live Google Ads campaigns, budgets, bids, or billing settings without explicit user authorization and dry-run review.
 
-Identify:
-1. **Goal**: Awareness, consideration, conversion
-2. **Budget**: Bumper cheaper; TrueView for scale
-3. **Creative**: Existing video or net-new
+## Campaign architecture and ad formats
 
-## Ad Formats
+- **Demand Gen (successor to Video Action Campaigns):** Legacy Video Action Campaigns (VAC) ceased new creation in April 2025, began auto-upgrading in July 2025, and completed forced migration by April 2026 (incompatible campaigns migrated paused). Build conversion-driven video under **Demand Gen**, pairing video and image/carousel assets across YouTube (including Shorts), Discover, and Gmail. Note that Demand Gen optimizes across multi-surface inventory and does not allow isolating Shorts-only delivery manually; verify that legacy shared budgets, lead-form assets, and new-customer goals carried over if auditing a migrated campaign.
+- **Format selection by objective:**
+  - **Skippable In-Stream:** 12s+ video skippable after 5s; use for broad reach, consideration, or View-to-action setups with strong 5s hooks.
+  - **Non-Skippable In-Stream:** Up to 15s (or 20s in select markets) non-skippable; use when guaranteed full-message delivery justifies higher CPM friction.
+  - **Bumper:** 6s or shorter, non-skippable; use for high-frequency brand recall and sequential retargeting reinforcement.
+  - **In-Feed Video:** Thumbnail plus headline/description on YouTube Search, Home, and Watch Next; use for active-intent discovery without interrupting playback.
+  - **YouTube Shorts Ads:** Native `9:16` vertical video (up to 3 minutes total, with the first 60s playing natively in the swipe feed); avoid horizontal padding and place key visual cues inside mobile safe zones.
 
-| Format | Length | Skippable | Best For |
-|--------|--------|-----------|----------|
-| **TrueView Skippable** | 12 sec+ | After 5 sec | Reach; large audiences |
-| **TrueView Non-skippable** | 15–20 sec | No | Full message; guaranteed view |
-| **TrueView for Action** | — | — | Conversions; CTA-focused |
-| **Bumper** | 6 sec or less | No | Brand awareness; memorable; lower cost |
-| **Discovery (In-Feed)** | Thumbnail + text | — | Search, related videos, homepage; interest targeting |
+## ABCD creative and compliance
 
-## Format Selection
+- Apply Google's **ABCD** structure across aspect ratios (`16:9` horizontal, `9:16` vertical, `1:1` square):
+  - **Attention:** Hook within the first 2–3s on Shorts and before the 5s skip threshold on In-Stream using motion, tight framing, and audio cues.
+  - **Branding:** Introduce brand marks, product-in-use, or sonic cues early and naturally rather than hiding logos until an end card.
+  - **Connection:** Anchor on relatable user problems, clear demonstrations, or human emotion instead of feature lists alone.
+  - **Direction:** Pair spoken audio CTAs with high-contrast visual end cards and deep-linked landing URLs.
+- **Compliance and disclosures:** Verify destination pages match ad claims, enforce YouTube/Google Ads policies for regulated verticals (finance, healthcare, political), and disclose realistic altered or synthetic media when required by YouTube creator/advertiser rules.
 
-| Goal | Format |
-|------|--------|
-| **Brand awareness** | Bumper |
-| **Website traffic** | TrueView |
-| **Conversions** | TrueView for Action |
-| **Interested audiences** | Discovery |
+## Measurement and brand suitability
 
-## Creative Guidelines
+- **Enhanced Conversions and Data Manager API (CAPI):** Configure the unified **Enhanced Conversions** setting (combining Web and Leads) using SHA-256 hashed first-party identifiers (email, phone, address) alongside Google tag / server-side GTM and session attributes for cookieless resilience. For offline CRM milestones and server-side event ingestion, integrate via the **Google Data Manager API** (`events:ingest`) rather than legacy click-conversion upload endpoints, validating row-level diagnostics before enabling Smart Bidding optimization.
+- **Brand suitability and placement exclusions:** Manage risk centrally in the Google Ads **Content Suitability** center using **Expanded**, **Standard** (default), or **Limited** inventory modes plus sensitive-category exclusions. Apply account-level placement exclusion lists (frequently refreshed) to block Made-for-Advertising (MFA) inventory, low-quality mobile apps, and irrelevant children's channels that generate accidental Shorts/mobile taps.
 
-- **Bumper**: Quick, memorable; brand message in 6 sec
-- **TrueView**: Hook in first 5 sec (skippable); deliver value before skip
-- **Discovery**: Thumbnail + headline; appears like organic video
+## Verification and deliverable
 
-## Output Format
+1. Inspect campaign/asset readiness via Google Ads UI exports or GAQL queries (`google-ads` CLI / API) before launch: confirm Demand Gen migration status, `9:16` + `16:9` asset coverage, Enhanced Conversions tag/API diagnostics, and Content Suitability inventory tier.
+2. Deliver a structured plan or audit separating findings into **observed** (confirmed in account exports, tags, or `.context/{project}.md`), **inferred** (derived from asset specs or funnel structure), **proposed** (format mix, ABCD edits, exclusion updates), and **unverified** (metrics, CPA/ROAS targets, or tracking signals pending live data).
 
-- **Format** recommendation
-- **Creative** specs (length, hook, CTA)
-- **Targeting** notes
-- **Pre-launch** checklist
+## Primary references
+
+- [Google Ads Help: About Demand Gen campaigns](https://support.google.com/google-ads/answer/13695777)
+- [Google Ads Help: About video ad formats](https://support.google.com/google-ads/answer/2375464)
+- [Google Ads Help: About content exclusions for Video campaigns](https://support.google.com/google-ads/answer/7515513)
+- [Google Developers: Data Manager API](https://developers.google.com/data-manager/api)
+- [Google Ads API: Enhanced Conversions](https://developers.google.com/google-ads/api/docs/conversions/enhanced-conversions)
 
 ## Related Skills
 
-- **google-ads**: Google Ads platform; YouTube runs through Google Ads
-- **youtube-seo**: Organic YouTube; video optimization
-- **video-marketing**: Video script, hook structure
-- **paid-ads-strategy**: When to use video ads; channel selection
+- **google-ads**: Search, Display, Shopping, Performance Max, and account-wide Google Ads governance
+- **youtube-seo**: Organic YouTube channel optimization, titles, chapters, and search discoverability
+- **video-marketing**: Cross-channel video scripting, hook design, and production planning
+- **ctv-ads**: Connected TV and living-room streaming video buying outside standard YouTube feeds
+- **paid-ads-strategy**: Channel selection, funnel budgeting, and cross-platform paid media architecture

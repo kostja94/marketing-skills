@@ -1,73 +1,73 @@
 ---
 name: directory-listing-ads
-description: When the user wants to run paid ads within directories or marketplaces. Also use when the user mentions "Taaft ads," "Shopify App Store ads," "G2 sponsored," "Capterra ads," "directory ads," "marketplace ads," "paid listing," "sponsored listing," or "directory promotion." For organic listings, use directory-submission.
+description: Plans and audits paid placements on software marketplaces (G2, Capterra, Shopify App Store, Product Hunt), covering category bidding, review parity, and CAC economics. Use for sponsored directory ads; for organic listings, use directory-submission.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Paid Ads: Directory / Marketplace Listing Ads
+# Paid Ads: Directory and Marketplace Listings
 
-Guides paid promotions within directories and marketplaces: Taaft, Shopify App Store, G2, Capterra. Use when you have a listing and want to boost visibility with paid placements. **Listing first**: Ensure product is submitted—see **directory-submission** for listing prep and submission workflow.
+> Read `.context/{project}.md` first if present to align with target ICP, approved marketplaces, CAC guardrails, and active offer constraints.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Platform Overview
+| Concern | Owner |
+|---------|-------|
+| Organic profile setup and asset submission | **directory-submission** |
+| Cross-channel paid budget and channel mix | **paid-ads-strategy** |
+| Organic Product Hunt launch execution | **product-hunt-launch** |
+| Dedicated post-click landing pages | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) |
+| UTM attribution and funnel event tracking | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-| Platform | Ad type | Model | Best for |
-|----------|---------|-------|----------|
-| **Taaft** | Banners, sponsored listings, campaigns | Paid placements; listing + newsletter + ads + social bundles | AI tools; 80M+ users; 46K+ tools |
-| **Shopify App Store** | Search ads, homepage ads, category ads | CPC; daily budget | Shopify app developers; merchant discovery |
-| **G2** | Paid Promotions, G2 Clicks | Quarterly or PPC | B2B SaaS; category/competitor pages |
-| **Capterra** | Sponsored listings | PPC | B2B software; 50M+ annual visitors |
+Negative boundaries:
+- Never treat third-party CPC averages, CTRs, or install-rate figures as guaranteed benchmarks; calibrate bids against observed baseline listing conversion.
+- Never fabricate reviews, ratings, user counts, customer claims, or manipulated rankings to boost ad eligibility or click-through rate.
+- Never modify live billing methods, raise production spend caps, or launch paid campaigns without explicit budget approval.
 
-## Taaft (There's An AI For That)
+## Marketplace models and platform mechanics
 
-- **Traffic**: 80M+ users; 46K+ AI tools; 11K+ categories
-- **Ad options**: Banner ads; sponsored listings at top of pages; marketing campaigns (listing + newsletter + ads + social)
-- **Listing first**: Submit via taaft.com/submit or theresanaiforthat.com; 700–10K+ visitors per listing
-- **Early launch bonus**: Up to $300 PPC credits for launching on Taaft first
-- **UTM**: Use `utm_source=taaft_feat&utm_medium=referral` for PPC ads
+| Platform | Paid Surface & Model | Key 2025-2026 Platform Constraint |
+|----------|----------------------|----------------------------------|
+| **G2** | Sponsored Profiles, G2 Ads / Clicks (CPC or contract), Buyer Intent audiences | Sponsored Profiles add custom CTAs and suppress competitor ads on your profile; Buyer Intent distinguishes `profile`, `category`, `compare`, and `ad` signals |
+| **Capterra / Gartner Digital Markets** | Shared CPC auction across Capterra, GetApp, and Software Advice | Automated monthly pacing can distribute broad clicks across sister sites; review contract notice windows and click-dispute deadlines |
+| **Shopify App Store** | First-price CPC auction in Search, Category, and Homepage (`Sponsored` badge) | App, placement, and plan-based targeting are immutable after campaign creation; duplicate into a new campaign to change them |
+| **Product Hunt** | Self-serve leaderboard display and managed newsletter sponsorships (`PROMOTED` badge) | Paid promotion cannot buy organic 24-hour launch ranking; Momentum/Premium tiers require an active product page |
+| **AWS Marketplace & Chrome Web Store** | No native self-serve search ad auction | Use AMMP promotional media, AWS GTM/MDF co-marketing, or CWS Established Publisher compliance (CWS retired the manual Featured badge) |
 
-## Shopify App Store
+## Category bidding, review parity, and compliance
 
-- **Ad types**: Search ads (in results when merchants search); homepage ads; category page ads
-- **Model**: Cost-per-click; set daily budget; Shopify auto-generates ad appearance
-- **Placement**: ~60% of installs from search—search ads critical for discovery
-- **Credit**: New eligible app developers receive $100 USD ad credit
-- **Management**: Partner Dashboard—edit budget, device/geo targeting, keywords; monitor CTR, install rate, cost per install
-- **Limitation**: App, placement, plan-based targeting cannot change after creation; stop and create new campaign to change
+- **Listing readiness first**: Confirm organic category mapping, pricing clarity, screenshots, and video walkthroughs via **directory-submission** before buying traffic; paid clicks amplify listing friction.
+- **Keyword and placement segmentation**: Isolate high-intent category terms from competitor-comparison and brand-defense campaigns so automated pacing cannot starve bottom-of-funnel queries.
+- **Review-rating parity**: Ensure star ratings, review recency, and feature claims on the target listing match ad creative and post-click landing pages; if a marketplace gates ad eligibility or quality score on recent verified reviews, earn organic reviews first.
+- **Disclosure and anti-manipulation compliance**: Under FTC `16 CFR Part 465` and marketplace vendor terms, never buy fake reviews, use insider reviews as ordinary feedback, condition incentives on positive sentiment, or obscure `Sponsored` / `PROMOTED` badges.
 
-## G2
+## CAC and trial-to-paid unit economics
 
-- **Paid Promotions**: Quarterly campaigns; ads appear between 2nd and 3rd organic listing on category/competitor pages
-- **Inventory**: 3 products per page; ~1/3 of visitors see ads
-- **G2 Clicks**: PPC option; organic + sponsored placements; no subscription
-- **Design**: Standardized ad design converts ~50% better than custom
+- **Baseline before scaling**: Measure organic listing `Impression -> Visit -> Signup/Install -> Activated Trial -> Paid` conversion before layering paid CPC, so ad spend targets categories with proven downstream retention.
+- **Marginal CAC formula**: Evaluate each marketplace and keyword tier on `Marginal CAC = Ad Spend / Attributed Paid Conversions` against target payback windows, not raw CPC or click volume.
+- **Attribution and billing reconciliation**: Enforce consistent UTMs (`utm_source`, `utm_medium=cpc`, `utm_campaign`, `utm_term`) across listing CTAs, preserve parameters through app-install OAuth redirects, and reconcile platform invalid-click credits or reprocessing adjustments against CRM revenue.
 
-## Capterra
+## Verification and deliverable
 
-- **Model**: PPC; reach software buyers actively comparing solutions
-- **Audience**: 50M+ annual visitors
-- **Options**: Free basic listing; paid advertising for increased visibility
+1. Confirm target marketplace supports native paid placements (vs. external co-marketing or organic-only store surfaces).
+2. Audit listing parity: pricing tiers, current review recency, compliance disclosures, and active `Sponsored`/`PROMOTED` badge rendering.
+3. Verify UTM persistence from marketplace ad click through signup/install and billing conversion events.
+4. Confirm campaign targeting immutability rules, pacing settings, and hard spend caps before activating spend.
+5. Structure the final plan or audit explicitly separating **observed** account/listing metrics, **inferred** bottlenecks, **proposed** bid/creative changes, and **unverified** assumptions (such as unvalidated category CPCs or payback rates).
 
-## Strategy
+## Primary references
 
-1. **Listing first**: Submit to directory before buying ads—see **directory-submission**
-2. **Test organic**: Measure baseline traffic before paid
-3. **Layer paid**: Add ads when organic underperforms or for launch push
-4. **UTM**: Tag all ad links (`utm_medium=paid`, `utm_source=taaft` or `shopify` or `g2` or `capterra`)
-
-## Pre-Launch Checklist
-
-- [ ] Product listed in directory (directory-submission)
-- [ ] Listing optimized (copy, screenshots, category)
-- [ ] Budget aligned with CPC/CPM expectations
-- [ ] UTM parameters set for attribution
-- [ ] Conversion tracking (GA4, platform analytics)
+- [G2 Ads & Clicks Documentation](https://documentation.g2.com/docs/g2-ads-clicks)
+- [G2 Buyer Intent Documentation](https://documentation.g2.com/docs/buyer-intent)
+- [Shopify App Store Marketing & Ads](https://shopify.dev/docs/apps/launch/marketing)
+- [Advertise on Product Hunt](https://www.producthunt.com/advertising)
+- [FTC Consumer Reviews and Testimonials Rule (16 CFR Part 465)](https://www.ftc.gov/legal-library/browse/rules/trade-regulation-rule-on-the-use-of-consumer-reviews-testimonials)
 
 ## Related Skills
 
-- **directory-submission**: Listing prep; submission workflow; platform-specific copy
-- **paid-ads-strategy**: Ad formats by medium; when to use directory ads
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM for directory ads; attribution
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Conversion tracking
+- **directory-submission**: Organic marketplace listing prep, category fit, and asset requirements before buying ads
+- **paid-ads-strategy**: Cross-channel paid media architecture and budget allocation
+- **product-hunt-launch**: Organic Product Hunt launch playbook separate from paid placements
+- **conversion-optimization**: Improving listing-to-trial and trial-to-paid conversion prior to scaling bids
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): Marketplace referral UTM taxonomy and multi-touch attribution
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Dedicated post-click comparison and offer landing pages

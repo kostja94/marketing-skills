@@ -1,123 +1,72 @@
 ---
 name: email-marketing
-description: When the user wants to plan email marketing, EDM, newsletter strategy, or email deliverability. Also use when the user mentions "email marketing," "EDM," "newsletter," "SPF," "DKIM," "DMARC," "email deliverability," "email content strategy," "email campaigns," "newsletter strategy," "email automation," or "cold email." For signup UI, use newsletter-signup-generator.
+description: Audits, designs, and implements lifecycle email, newsletters, deliverability (SPF/DKIM/DMARC), and cold-email compliance boundaries. For signup forms use Bricks; for email attribution use Open Analytics.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Channels: Email Marketing
+# Email marketing
 
-Guides email marketing strategy for AI/SaaS products. Email ROI ~$36 per dollar spent; open/click rates typically higher than social. Covers EDM vs Newsletter, five content types, deliverability (SPF/DKIM/DMARC), and SEO synergy via article delivery.
+Owned lifecycle email, newsletters, and outbound deliverability depend on strict consent boundaries, domain isolation, bulk-sender authentication, and post-MPP conversion measurement.
 
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Initial Assessment
+| Concern | Owner |
+|---|---|
+| Lifecycle sequences, newsletter/EDM architecture, domain isolation, SPF/DKIM/DMARC, compliance, list hygiene, post-MPP KPIs | **email-marketing** |
+| Content repurposing mix and blog article selection for distribution | **content-marketing**, **content-strategy** |
+| Subject lines, hooks, and email body copywriting | **copywriting** |
+| Newsletter signup form UI components | **Bricks** |
+| Email source attribution, UTM reporting, and GA4 reconciliation | **Open Analytics** (`analytics-tracking`, `traffic-analysis`) |
 
-**Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
+Never trigger live sends to production lists, recommend purchasing or scraping lists for bulk marketing, or alter production DNS records without authorization. Separate *observed DNS/ESP metrics* from *proposed changes*.
 
-Identify:
-1. **Goal**: Retention, conversion, brand reach, or SEO synergy
-2. **Content mix**: Onboarding, campaign, announcement, features, newsletter
-3. **List size**: Bulk sender rules (5,000+/day) require Gmail/Yahoo compliance
+## Inputs and three-track domain/consent isolation
 
-## EDM vs Newsletter
+Read root `{project}.md` when present and load only relevant modules; otherwise use verified project facts and record unknowns (target jurisdictions: US, EU/UK, Canada; business model; list size and current ESP/DNS setup; opt-in lifecycle/newsletter vs. cold B2B outbound).
 
-| Type | Purpose | Use |
-|------|---------|-----|
-| **EDM** | Direct marketing; conversion-focused | Promotions, campaigns, announcements; bulk sends |
-| **Newsletter** | Ongoing value; relationship | Industry insights, curated articles; regular cadence |
+Never mix sending tracks on the same domain or consent pool:
 
-**Combine both**: EDM for push; Newsletter for nurture. Cover different stages and goals.
+| Track | Sending domain | Consent & infra rule |
+|---|---|---|
+| **Transactional** (receipts, resets, security alerts) | Root domain or `notify.` | Dedicated transactional ESP/pool; exempt from marketing unsubscribe headers; never mix with promos |
+| **Opt-in Marketing / EDM / Newsletter** | Dedicated subdomain (`mail.`, `news.`) | Explicit opt-in tracked (`consent_source`, `consent_date`, `marketing_opt_in`, `locale`); Double Opt-in recommended in GDPR markets |
+| **Cold Outbound** (B2B prospecting where lawful) | Isolated **secondary domains** (e.g., `trybrand.com`) | Never send from root or marketing subdomain; warm up 3–4 weeks, cap ~30–50/mailbox/day, validate contacts (`<2%` hard bounce) |
 
-## Five Content Types
+## Legal compliance and bulk-sender authentication gates
 
-| Type | Use |
-|------|-----|
-| **Onboarding** | Welcome + first-use guidance; 5-7 day sequence; behavior-triggered; drive "Aha!" moment |
-| **Campaign** | Promotions, limited-time; conversion or participation |
-| **Announcement** | Product launch, major update; one-time important notice |
-| **Features update** | New features, improvements; help users adopt |
-| **Blog/Newsletter** | Curated articles, industry insights; sustained touch |
+- **Jurisdictional law boundaries**:
+  - **CAN-SPAM (US)**: opt-out model; requires accurate sender headers, valid physical postal address, and clear un-gated opt-out honored within 10 business days (inbox bulk-sender rules require 48-hour one-click processing).
+  - **GDPR & PECR (EU / UK)**: opt-in required for B2C and heavily restricted for B2B (many member states require prior consent or strict Legitimate Interest Assessment); capture verifiable, unbundled consent and honor objection/erasure rights.
+  - **CASL (Canada)**: strict opt-in (express consent or verifiable existing business relationship) before sending commercial electronic messages.
+- **Bulk-sender enforcement (Gmail, Yahoo, Microsoft Outlook/Hotmail/Live)**: mandatory at 5,000+ consumer messages/day (Gmail counts across the apex domain including subdomains):
+  - **SPF + DKIM + DMARC** configured and aligned with the `From:` header domain (advance DMARC from `p=none` with `rua` monitoring to `p=quarantine`/`p=reject`; stay within SPF's 10 DNS-lookup limit);
+  - **RFC 8058 One-Click Unsubscribe** (`List-Unsubscribe` + `List-Unsubscribe-Post: List-Unsubscribe=One-Click`) on all marketing/newsletter mail, processed automatically within 48 hours without login walls;
+  - **Spam complaint rate**: hard ceiling `<0.30%`, operational target `<0.10%`; valid Forward and Reverse DNS (FCrDNS) and TLS encryption (STARTTLS/MTA-STS); monitor via **Google Postmaster Tools** and **Microsoft SNDS** (optional BIMI once DMARC is enforced).
 
-## User Best Practices
+## Lifecycle architecture, list hygiene, and post-MPP measurement
 
-| Practice | Guideline |
-|----------|-----------|
-| **Personalization** | Segment by behavior, source, stage; boosts open/click |
-| **Timing** | New users: dense; existing: controlled pace; behavior-triggered > calendar-only |
-| **Welcome series** | Send soon after signup; 5-7 emails over days; guide first key action |
-| **Unsubscribe** | One-click required (Gmail/Yahoo); honor within 48h; clear entry |
-| **Complaint rate** | Keep below 0.3%; list hygiene critical |
+- **Lifecycle and content mix**: prioritize behavior-triggered sequences (Onboarding driving first activation, feature adoption, win-back) alongside regular high-value Newsletters and targeted announcements/campaigns. Coordinate with in-app messaging to avoid double-notifying users, and pair ToFu/MoFu/retention articles to drive owned engagement alongside SEO.
+- **List hygiene and sunset policy**: suppress hard bounces and spam complaints immediately; run periodic re-engagement and sunset chronically inactive contacts before domain reputation drops.
+- **Post-Apple MPP measurement**: Apple Mail Privacy Protection pre-fetches tracking pixels and permanently inflates open rates. Never treat open rate as a primary KPI or sole sunset trigger—evaluate opt-in campaigns by **CTR/CTOR, site activation, conversions, and attributed revenue** (`utm_medium=email&utm_campaign={sequence}_{step}`), and evaluate cold outbound by **reply rate and qualified meeting/conversion rate**.
 
-## Content Best Practices
+## Pre-send gate and deliverable
 
-| Practice | Guideline |
-|----------|-----------|
-| **Subject** | One clear topic per email; avoid pure promo |
-| **Value first** | Useful info before promotion |
-| **CTA** | Single primary CTA; clear next step |
-| **Mobile** | 50%+ read on mobile; responsive layout, tappable links |
+- **Pre-send gate**: domain track isolated, SPF/DKIM/DMARC aligned and verified, RFC 8058 one-click headers + physical address present (marketing), jurisdictional consent verified, UTM tagging tested, bounce/complaint monitors active.
+- **Deliverable**: report scope and jurisdictions, three-track domain/ESP isolation plan, DNS authentication and compliance checklist, lifecycle/cadence map, list-hygiene/sunset rules, and post-MPP KPIs (*observed* vs. *proposed*).
 
-## Deliverability & Domain Config
+## Primary references
 
-**Subdomain**: Use subdomain (e.g. mail.example.com) for marketing; keep transactional (support@, etc.) on main domain. Isolate risk.
-
-### SPF, DKIM, DMARC
-
-| Protocol | Purpose |
-|----------|---------|
-| **SPF** | Authorizes mail servers for domain |
-| **DKIM** | Cryptographic signature; verifies sender |
-| **DMARC** | Policy for unauthenticated mail; start p=none, then quarantine, then reject over 60-90 days |
-
-**Order**: SPF first, then DKIM, then DMARC. Gmail/Yahoo require all three for bulk senders (5,000+/day) since Feb 2024.
-
-**Advanced**: TLS-RPT, MTA-STS, BIMI (brand logo). **Postmaster Tools**: Monitor deliverability, spam rate, auth status.
-
-## Delivery Strategy: Articles + SEO Synergy
-
-| Article Type | Use |
-|--------------|-----|
-| **Retention** | Deep content for existing users; improve retention |
-| **ToFu** | Top of funnel; awareness (trends, concepts, problem framing) |
-| **MoFu** | Middle of funnel; consideration (comparisons, reviews, best practices) |
-
-**Dual value**: (1) Better email engagement (open, click, stickiness); (2) Drive traffic to article pages from non-search channel; signals to Google that users value content; supports SEO.
-
-**Measurement**: GA4 email source traffic to article pages; GSC rank/click changes.
-
-## Planning Framework
-
-1. **Content mix**: Allocate onboarding, campaign, announcement, features, newsletter
-2. **Select articles**: Pick retention, ToFu, MoFu from blog; prioritize SEO target pages
-3. **Cadence**: Stable frequency (weekly/biweekly/monthly); avoid over-sending
-4. **Monitor**: Open rate, click rate; GA4 email contribution to article traffic; GSC
-
-## Frequency
-
-| Guideline | Note |
-|-----------|------|
-| **Baseline** | 1 high-value email/week for most brands |
-| **Peak times** | Tue-Thu, 8-11am or 2-4pm (recipient timezone) |
-| **Segmentation** | New vs loyal need different cadence |
-| **Quality** | Relevant, behavior-triggered > calendar volume |
-
-**Data**: ~36% send 1-3/month; ~30% weekly; daily risks high unsubscribe.
-
-## Output Format
-
-- **Content mix** (five types)
-- **EDM vs Newsletter** balance
-- **Deliverability** (subdomain, SPF/DKIM/DMARC)
-- **Article delivery** (Retention, ToFu, MoFu, SEO targets)
-- **Cadence** and frequency
-- **KPI** (open, click, GA4 email traffic, GSC)
+- [Google: Email sender guidelines](https://support.google.com/mail/answer/81126)
+- [Yahoo: Sender Best Practices](https://senders.yahooinc.com/)
+- [Microsoft: Strengthening email ecosystem for high-volume senders](https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730)
+- [FTC: CAN-SPAM Act Compliance Guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)
+- [RFC 8058: Signaling One-Click Functionality for List Email Headers](https://datatracker.ietf.org/doc/html/rfc8058)
 
 ## Related Skills
 
-- **content-marketing**: Content types, formats; email as channel in repurposing matrix
-- **newsletter-signup-generator**: Signup form design
-- **traffic-analysis**: Email source attribution, UTM
-- **analytics-tracking**: Email click tracking
-- **content-strategy**: Article selection for email delivery
-- **integrated-marketing**: Email as owned media channel
+- **content-marketing**: Cross-channel content mix and repurposing into email
+- **content-strategy**: Article selection and cluster priorities for newsletter delivery
+- **copywriting**: Subject lines, hooks, and conversion-oriented email copy
+- **retention-strategy**: Lifecycle retention diagnostics, win-back, and dunning coordination
+- **integrated-marketing**: Coordinating owned email with paid and community campaigns

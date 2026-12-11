@@ -94,12 +94,12 @@ When content is AI-assisted: **human review** before publish; **verify facts** a
 
 ## Related Skills
 
-- **article-page-generator**: Article page structure; author bio placement
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Article page structure; author bio placement
 - **article-content**: Article body creation; citations, references format
 - **content-optimization**: Original images, content quality; E-E-A-T complements
 - **link-building**: Digital PR, E-E-A-T; backlinks signal authority
 - **featured-snippet**: E-A-T in snippet algorithm; correctness, authority
 - **backlink-analysis**: Authority assessment; E-E-A-T context
-- **customer-stories-page-generator**: Case studies as experience signal
-- **testimonials-generator**: User quotes as trust signal
+- [Pagina](https://github.com/kostja94/pagina) (`customer-stories-page-generator`): Case studies as experience signal
+- [Bricks](https://github.com/kostja94/bricks) (`testimonials-generator`): User quotes as trust signal
 - **entity-seo**: Entity signals; Organization, Person schema; Knowledge Panel; E-E-A-T alignment

@@ -91,8 +91,8 @@ Rank backlog by total score; run highest-impact tests first.
 
 ## Related Skills
 
-- **landing-page-generator**: Landing page structure and copy
-- **cta-generator**: CTA design and placement
-- **analytics-tracking**: GA4, events, conversion tracking
-- **traffic-analysis**: Attribution, funnel analysis
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Landing page structure and copy
+- [Bricks](https://github.com/kostja94/bricks) (`cta-generator`): CTA design and placement
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): GA4, events, conversion tracking
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): Attribution, funnel analysis
 - **copywriting**: Headline, CTA copy for tests

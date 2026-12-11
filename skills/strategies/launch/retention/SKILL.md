@@ -74,5 +74,5 @@ Retention occurs after conversion; ongoing investment in customer success, not i
 - **email-marketing**: Onboarding sequences; win-back campaigns
 - **pmf-strategy**: Retention as PMF signal; churn as anti-signal
 - **cold-start-strategy**: First users; differs from retention
-- **analytics-tracking**: Usage data; churn signals
-- **traffic-analysis**: Attribution; retention cohort analysis
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Usage data; churn signals
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): Attribution; retention cohort analysis

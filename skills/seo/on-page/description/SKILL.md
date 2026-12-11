@@ -41,4 +41,4 @@ Read root `{project}.md` when present. Confirm page type, primary search intent,
 ## Related Skills
 
 - **page-metadata**, **title-tag**, **heading-structure**
-- **localization-strategy**, **translation**, **google-search-console**
+- **localization-strategy**, **translation**, [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`)

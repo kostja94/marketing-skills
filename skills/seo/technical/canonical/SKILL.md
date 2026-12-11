@@ -123,4 +123,4 @@ References: [Google canonicalization](https://developers.google.com/search/docs/
 - **xml-sitemap**: Publish only canonical indexable URLs.
 - **indexing**: Diagnose indexability and selected-canonical issues.
 - **site-crawlability**: Inspect crawl waste, redirect chains, and response behavior.
-- **google-search-console**: Inspect Google-selected canonicals when property access exists.
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): Inspect Google-selected canonicals when property access exists.

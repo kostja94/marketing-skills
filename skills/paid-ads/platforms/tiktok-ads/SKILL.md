@@ -67,5 +67,5 @@ Guides TikTok Ads setup, creative strategy, and optimization. TikTok excels at y
 
 - **tiktok-captions**: Organic TikTok content; Spark Ads boost organic posts; video specs (9:16, captions) align
 - **paid-ads-strategy**: Channel selection; creative frameworks; budget allocation
-- **landing-page-generator**: LP for paid traffic
-- **analytics-tracking**: Conversion tracking; ROAS
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): LP for paid traffic
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Conversion tracking; ROAS

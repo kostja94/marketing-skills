@@ -193,8 +193,8 @@ Ensure consistency across touchpoints. Include:
 ## Related Skills
 
 - **branding**: Brand strategy; visual identity strategy; this skill implements typography, colors, spacing
-- **logo-generator**: Logo placement, clear space; brand visual defines logo rules
+- [Bricks](https://github.com/kostja94/bricks) (`logo-generator`): Logo placement, clear space; brand visual defines logo rules
 - **favicon-generator**: Favicon aligns with brand mark and colors
-- **media-kit-page-generator**: Media kit hosts brand guidelines document; links to logo, favicon
-- **hero-generator**: Hero uses brand typography, colors, spacing
-- **404-page-generator**: Error pages maintain brand consistency
+- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Media kit hosts brand guidelines document; links to logo, favicon
+- [Bricks](https://github.com/kostja94/bricks) (`hero-generator`): Hero uses brand typography, colors, spacing
+- [Pagina](https://github.com/kostja94/pagina) (`404-page-generator`): Error pages maintain brand consistency

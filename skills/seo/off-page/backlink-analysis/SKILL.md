@@ -61,7 +61,7 @@ Identify:
 ## Disavow File
 
 - Use only when necessary (manual penalty, toxic links)
-- Submit via Google Search Console (see **google-search-console** for Links report and disavow submission)
+- Submit via Google Search Console (see `google-search-console` (Open Analytics) for Links report and disavow submission)
 - **Caution**: Over-disavowing can harm; use sparingly
 - **References**: [Google Disavow](https://developers.google.com/search/docs/crawling-indexing/block-indexing#disavow-links)
 
@@ -75,7 +75,7 @@ Identify:
 
 ## Related Skills
 
-- **google-search-console**: Links report, disavow file submission
-- **seo-monitoring**: Backlink metrics in full SEO monitoring; quality vs quantity, referral ROI
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): Links report, disavow file submission
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`seo-monitoring`): Backlink metrics in full SEO monitoring; quality vs quantity, referral ROI
 - **link-building**: Use analysis to plan link building
 - **competitor-research**: Competitor backlink analysis; link gap methodology

@@ -70,5 +70,5 @@ Use `utm_medium=video` or `ctv` with `utm_source` (e.g., `hulu`, `roku`) for QR/
 ## Related Skills
 
 - **paid-ads-strategy**: Ad formats by medium; when to use TV vs web vs app
-- **traffic-analysis**: UTM for CTV direct-response; attribution
-- **analytics-tracking**: Conversion tracking for QR/URL campaigns
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM for CTV direct-response; attribution
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Conversion tracking for QR/URL campaigns

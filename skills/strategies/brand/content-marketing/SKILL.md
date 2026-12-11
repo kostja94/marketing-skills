@@ -55,7 +55,7 @@ Identify:
 | **Maintenance guide** | Care, upkeep, best practices | Docs, blog |
 | **Troubleshooting** | Common issues, bugs, fixes | FAQ, docs, KB |
 
-**Use**: Blog, docs, or in-product; supports activation and retention. See **faq-page-generator**, **docs-page-generator**.
+**Use**: Blog, docs, or in-product; supports activation and retention. See `faq-page-generator` (Pagina), `docs-page-generator` (Pagina).
 
 ## Content Formats (How It's Delivered)
 
@@ -94,7 +94,7 @@ Identify:
 
 ## Article Orientations
 
-Article types by orientation—drives structure, SEO depth, and schema choice. See **article-page-generator** for page structure.
+Article types by orientation—drives structure, SEO depth, and schema choice. See `article-page-generator` (Pagina) for page structure.
 
 | Orientation | Examples | Primary Goal | SEO Priority |
 |-------------|----------|--------------|--------------|
@@ -138,12 +138,12 @@ See **content-strategy** for SEO topic clusters and pillar-cluster structure.
 - **content-strategy**: SEO topic clusters, pillar-cluster, editorial calendar; SEO content planning
 - **integrated-marketing**: PESO model, channel mix; content as owned media
 - **article-content**: Article body creation; word count by type; writing frameworks
-- **howto-section-generator**: How-to step sections; guides vs FAQ
-- **article-page-generator**: Article page structure, orientations; blog content
+- [Bricks](https://github.com/kostja94/bricks) (`howto-section-generator`): How-to step sections; guides vs FAQ
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Article page structure, orientations; blog content
 - **email-marketing**: Email content types (onboarding, campaign, newsletter)
 - **twitter-x-posts, linkedin-posts, reddit-posts, tiktok-captions**: Platform-specific post formats
 - **visual-content**: Visual content planning; images for social, infographics, repurposing; cross-channel specs
-- **landing-page-generator**: Landing page copy and structure
-- **customer-stories-page-generator**: Case study content
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Landing page copy and structure
+- [Pagina](https://github.com/kostja94/pagina) (`customer-stories-page-generator`): Case study content
 - **branding**: Brand voice, storytelling; content consistency
 - **translation**: Translation workflow for multilingual content; glossary, style guide

@@ -243,6 +243,7 @@ Skills are educational; product mentions are illustrative, not endorsements. Inc
 - **Direct dependency only** — Prefer skills the current skill directly depends on; avoid "nice to have"
 - **Reference hierarchy** — A skill does not need to list every skill that references it. If **entity-seo** is referenced by article-page, faq-page, alternatives-page, **entity-seo**'s Related Skills should not list those four
 - **Avoid consumer references** — Do not list skills that consume the current skill (e.g. page skills that use entity-seo)
+- **No moved compatibility stubs** — Never reference `status: moved` compatibility entries using internal `**skill-name**` bold syntax; link directly to the owning companion repository ([Pagina](https://github.com/kostja94/pagina), [Bricks](https://github.com/kostja94/bricks), or [Open Analytics](https://github.com/kostja94/open-analytics)) instead
 - **Prefer in-page context** — When 1–2 sentences suffice, write inline instead of linking
 - **No duplicate references** — Reference each skill once per document; avoid redundant body + Related Skills
 

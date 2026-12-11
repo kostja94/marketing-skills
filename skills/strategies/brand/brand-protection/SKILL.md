@@ -152,6 +152,6 @@ When users report "can't use after payment" but no record exists—likely paid o
 - **brand-monitoring**: Proactive monitoring setup; tool selection; this skill = reactive takedown
 - **branding**: Brand asset protection; consistency
 - **entity-seo**: Official brand Entity Home, Organization schema alignment, and disambiguation
-- **homepage-generator**: "Official website" placement
+- [Pagina](https://github.com/kostja94/pagina) (`homepage-generator`): "Official website" placement
 - **google-ads**, **paid-ads-strategy**: Brand search ads for traffic recovery
 - **schema-markup**, **title-tag**: SEO for branded queries

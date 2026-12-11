@@ -82,4 +82,4 @@ Identify:
 - **affiliate-marketing**: Influencers can be affiliates (hybrid model)
 - **creator-program**: Long-term creator partnerships
 - **employee-generated-content**: Internal employee content; influencer is external
-- **affiliate-page-generator**: Commission structure if hybrid
+- [Pagina](https://github.com/kostja94/pagina) (`affiliate-page-generator`): Commission structure if hybrid

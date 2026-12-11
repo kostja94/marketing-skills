@@ -102,9 +102,9 @@ Identify:
 ## Related Skills
 
 - **article-content**: Article body creation; applies PAS, AIDA, BAB to long-form; headline formulas for article titles
-- **landing-page-generator**: Landing page copy and structure
-- **hero-generator**: Hero headline, subheadline, CTA
-- **cta-generator**: CTA design and copy
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Landing page copy and structure
+- [Bricks](https://github.com/kostja94/bricks) (`hero-generator`): Hero headline, subheadline, CTA
+- [Bricks](https://github.com/kostja94/bricks) (`cta-generator`): CTA design and copy
 - **paid-ads-strategy**: Ad copy frameworks (PAS, BAB, Social Proof)
 - **email-marketing**: Email subject lines, body copy
 - **branding**: Brand voice, tone consistency

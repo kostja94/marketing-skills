@@ -19,7 +19,7 @@ Guides brand strategy: purpose, values, positioning, storytelling, voice, and vi
 - **Brand strategy**: Purpose, values, positioning, differentiation, target audience
 - **Brand storytelling**: Origin story, hero's journey, narrative arc, brand archetypes
 - **Brand voice & tone**: Voice, tone, avoid terms, preferred wording
-- **Brand visual identity**: Colors, typography, logo rules—strategy layer; implementation in **brand-visual-generator**, **logo-generator**
+- **Brand visual identity**: Colors, typography, logo rules—strategy layer; implementation in **brand-visual-generator**, `logo-generator` (Bricks)
 
 ## Initial Assessment
 
@@ -101,11 +101,11 @@ Align archetype to customer personality; strengthens storytelling.
 |---------|----------|-----------------|
 | **Colors** | Primary, secondary, CTA; industry mapping | **brand-visual-generator** |
 | **Typography** | Display + body; hierarchy; pairing | **brand-visual-generator** |
-| **Logo** | Variants, clear space, minimum size | **logo-generator** |
+| **Logo** | Variants, clear space, minimum size | `logo-generator` (Bricks) |
 | **Imagery** | Tone, subject matter, visual mood | Brand guidelines |
 | **Consistency** | Same identity across web, social, product | All touchpoints |
 
-For full visual specs (fonts, HEX, spacing), see **brand-visual-generator**. For logo placement and implementation, see **logo-generator**.
+For full visual specs (fonts, HEX, spacing), see **brand-visual-generator**. For logo placement and implementation, see `logo-generator` (Bricks).
 
 ## Brand Guidelines Structure
 
@@ -152,11 +152,11 @@ If the user **pastes an existing brand PDF or bullet list**, extract and normali
 
 ## Related Skills
 
-- **about-page-generator**: About page implements brand story, mission, values
-- **homepage-generator**: Homepage implements value prop, differentiation, brand voice
-- **logo-generator**: Logo placement, implementation; branding defines logo rules
+- [Pagina](https://github.com/kostja94/pagina) (`about-page-generator`): About page implements brand story, mission, values
+- [Pagina](https://github.com/kostja94/pagina) (`homepage-generator`): Homepage implements value prop, differentiation, brand voice
+- [Bricks](https://github.com/kostja94/bricks) (`logo-generator`): Logo placement, implementation; branding defines logo rules
 - **brand-visual-generator**: Typography, colors, spacing; branding defines visual strategy
-- **media-kit-page-generator**: Media kit hosts brand guidelines
+- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Media kit hosts brand guidelines
 - **directory-submission**: Directory copy uses brand voice; Section 8 Brand & Voice
 - **title-tag, meta-description**: Metadata uses brand voice
 - **integrated-marketing**: Brand awareness across PESO

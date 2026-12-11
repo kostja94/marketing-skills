@@ -1,6 +1,6 @@
 ---
 name: seo-audit
-description: When the user wants to run an SEO audit, technical SEO audit, or site health check. Also use when the user mentions "SEO audit," "technical audit," "site audit," "crawl audit," "indexing audit," "SEO health," or "fix SEO issues." For prioritization and organic strategy, use seo-strategy. For GSC data analysis, use google-search-console.
+description: When the user wants to run an SEO audit, technical SEO audit, or site health check. Also use when the user mentions "SEO audit," "technical audit," "site audit," "crawl audit," "indexing audit," "SEO health," or "fix SEO issues." For prioritization and organic strategy, use seo-strategy. For GSC data analysis, use Open Analytics (google-search-console).
 metadata:
   version: 1.1.0
 ---
@@ -73,7 +73,7 @@ Guides end-to-end SEO audit: technical foundation, on-page, content, and off-pag
 ## Related Skills
 
 - **seo-strategy**: Workflow order, prioritization, when to invest in SEO
-- **google-search-console**: Performance, indexing, Core Web Vitals data
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): Performance, indexing, Core Web Vitals data
 - **site-crawlability**: Redirect chains, broken links, crawl budget
 - **indexing**: Indexing issues, noindex, Search Console
 - **core-web-vitals**: LCP, INP, CLS optimization

@@ -40,7 +40,7 @@ Identify:
 | **Case study** | Customer photo, results chart, logo | Repurpose to LinkedIn carousel, blog |
 | **Product update** | Screenshot, feature graphic | Changelog, email, social |
 | **Email** | Header image, inline graphics | Keep lightweight; many clients block images |
-| **Landing page** | Hero, trust badges, screenshots | See **hero-generator**, **image-optimization** |
+| **Landing page** | Hero, trust badges, screenshots | See `hero-generator` (Bricks), **image-optimization** |
 
 ---
 
@@ -142,7 +142,7 @@ Identify:
 
 - **image-optimization**: Web images (alt, captions, WebP, LCP, responsive); central skill for image SEO
 - **open-graph, twitter-cards**: Link preview images
-- **hero-generator**: Hero section visuals
+- [Bricks](https://github.com/kostja94/bricks) (`hero-generator`): Hero section visuals
 
 ### Other
 

@@ -44,4 +44,4 @@ When multiple URLs target the same primary intent, report the affected URLs, ove
 ## Related Skills
 
 - **page-metadata**, **meta-description**, **heading-structure**
-- **localization-strategy**, **translation**, **google-search-console**
+- **localization-strategy**, **translation**, [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`)

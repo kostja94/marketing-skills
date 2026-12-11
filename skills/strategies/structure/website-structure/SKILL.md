@@ -1,6 +1,6 @@
 ---
 name: website-structure
-description: When the user wants to plan website structure, decide which pages to build, or prioritize pages for a new or existing site. Also use when the user mentions "website structure," "site structure," "which pages do I need," "page planning," "sitemap planning," "Must Have pages," "website architecture," or "site hierarchy." For a specific page template (e.g. homepage), use homepage-generator or landing-page-generator as appropriate. Not for organic SEO roadmap alone; use seo-strategy.
+description: When the user wants to plan website structure, decide which pages to build, or prioritize pages for a new or existing site. Also use when the user mentions "website structure," "site structure," "which pages do I need," "page planning," "sitemap planning," "Must Have pages," "website architecture," or "site hierarchy." For a specific page template (e.g. homepage), use Pagina (homepage-generator, landing-page-generator) as appropriate. Not for organic SEO roadmap alone; use seo-strategy.
 metadata:
   version: 1.5.0
 ---
@@ -27,7 +27,7 @@ Plan pages by priority for development scheduling. See [skills-reference §2 Pag
 
 | Priority | Pages | Notes |
 |----------|-------|-------|
-| **Must Have** | Home, Product/Features, Pricing, Blog, About, Privacy, Terms, Contact | Essential for trust and conversion; Pricing: public page in nav for self-serve; enterprise-only may use "Contact sales" instead; see **pricing-page-generator** (Visibility & Placement) |
+| **Must Have** | Home, Product/Features, Pricing, Blog, About, Privacy, Terms, Contact | Essential for trust and conversion; Pricing: public page in nav for self-serve; enterprise-only may use "Contact sales" instead; see `pricing-page-generator` (Pagina) (Visibility & Placement) |
 | **Great to Have** | Testimonials, FAQ, Sitemap (HTML), 404, Refund/Returns | Support UX and SEO |
 | **Optional** | Search Results, News, Careers, Disclosure | Situational |
 | **Traffic-driven** | Category/Collection pages | For content-heavy or e-commerce; needs Category + Tags |
@@ -84,13 +84,13 @@ When planning for multiple products or brands, see **domain-architecture** for s
 | **Early planning** | Plan structure before growth; can start right after domain purchase |
 | **Sitelinks** | Good structure + TOC + authoritative internal links → natural sitelinks in SERP (cannot be forced via schema); see **serp-features** |
 | **Orphan prevention** | Every page needs internal links; see **site-crawlability** and **internal-links** |
-| **Features vs Use cases** | /features = capability-first; /use-cases = scenario-first; differentiate content angle, link between, avoid overlap; see **features-page-generator**, **use-cases-page-generator** |
-| **Clear navigation** | Clear hierarchy and nav improve task completion; users find what they need faster; see **navigation-menu-generator** |
-| **Pricing placement** | Marketing site: /pricing in main nav for prospects; in-app: Settings → Billing in sidebar for logged-in users (subscription management). Enterprise-only: "Contact sales" may replace public pricing page; see **pricing-page-generator** |
+| **Features vs Use cases** | /features = capability-first; /use-cases = scenario-first; differentiate content angle, link between, avoid overlap; see `features-page-generator` (Pagina), `use-cases-page-generator` (Pagina) |
+| **Clear navigation** | Clear hierarchy and nav improve task completion; users find what they need faster; see `navigation-menu-generator` (Bricks) |
+| **Pricing placement** | Marketing site: /pricing in main nav for prospects; in-app: Settings → Billing in sidebar for logged-in users (subscription management). Enterprise-only: "Contact sales" may replace public pricing page; see `pricing-page-generator` (Pagina) |
 
 ## Homepage Module Reference
 
-See **homepage-generator** for common modules (Headline, Subheadline, CTA, Benefits, Social Proof, etc.), navigation options, and **hero-generator** for hero design.
+See `homepage-generator` (Pagina) for common modules (Headline, Subheadline, CTA, Benefits, Social Proof, etc.), navigation options, and `hero-generator` (Bricks) for hero design.
 
 ## Output Format
 
@@ -114,8 +114,8 @@ See **homepage-generator** for common modules (Headline, Subheadline, CTA, Benef
 - **site-crawlability**: Crawlability, orphan pages, redirects; audit existing structure
 - **internal-links**: Link strategy, hub-spoke; implement after pages exist
 - **xml-sitemap**: Sitemap creation; include planned URLs
-- **breadcrumb-generator**: Breadcrumb for hierarchy; large sites, e-commerce
-- **navigation-menu-generator**: Nav design; primary, footer, mobile
+- [Bricks](https://github.com/kostja94/bricks) (`breadcrumb-generator`): Breadcrumb for hierarchy; large sites, e-commerce
+- [Bricks](https://github.com/kostja94/bricks) (`navigation-menu-generator`): Nav design; primary, footer, mobile
 - **content-strategy**: Content clusters, pillar pages; complements structure planning
 
 

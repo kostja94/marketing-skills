@@ -23,7 +23,7 @@ Orchestrates the complete metadata lifecycle. It owns scope, routing, implementa
 | X/Twitter Cards | **twitter-cards** |
 | Canonical URL | **canonical-tag** |
 | Localization | **localization-strategy**, **translation** |
-| Post-release query and CTR observation | **google-search-console** |
+| Post-release query and CTR observation | `google-search-console` (Open Analytics) |
 
 This skill may check H1 and body coverage to confirm that metadata promises are fulfilled. It must not rewrite H1-H6; route that work to **heading-structure**. It may report keyword cannibalization, but must not merge pages, change page roles, delete URLs, or redistribute target keywords.
 
@@ -93,7 +93,7 @@ Check:
 
 - Recheck representative production URLs after deployment using raw response HTML.
 - Use platform preview/debug tools where available for social tags; cached previews may require refresh.
-- Use **google-search-console** after recrawl to observe query mix, impressions, title/snippet behavior, and CTR. Do not promise a ranking or CTR lift.
+- Use `google-search-console` (Open Analytics) after recrawl to observe query mix, impressions, title/snippet behavior, and CTR. Do not promise a ranking or CTR lift.
 
 ## Other technical metadata
 
@@ -117,4 +117,4 @@ Provide scope and evidence, affected URLs or families, their true maintenance so
 - **title-tag**, **meta-description**, **heading-structure**
 - **open-graph**, **twitter-cards**, **canonical-tag**
 - **localization-strategy**, **translation**
-- **indexing**, **robots-txt**, **google-search-console**
+- **indexing**, **robots-txt**, [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`)

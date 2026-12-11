@@ -301,7 +301,7 @@ Before submitting to any directory:
 - [ ] **Logo / icon** per platform specs
 - [ ] **Category** selected correctly per directory taxonomy
 - [ ] **URL** correct and working
-- [ ] **Media kit** (for Product Hunt, press outreach) —see **media-kit-page-generator**
+- [ ] **Media kit** (for Product Hunt, press outreach) —see `media-kit-page-generator` (Pagina)
 - [ ] **Platform-specific copy** drafted (do not reuse identical text across directories)
 - [ ] **Taaft** (if applicable): Full field set--icon, main image, demo video, Primary/Secondary Tasks, features, models, built-with, modalities, pricing, legal URLs, pros/cons, socials, tracking links
 
@@ -314,7 +314,7 @@ Before submitting to any directory:
 | **Prioritize quality** | Rejected or low-quality listings waste effort |
 | **Match category** | Wrong category = poor visibility |
 | **Unique descriptions** | Avoid duplicate content; improves approval and conversion |
-| **Track with UTM** | **analytics-tracking** for attribution |
+| **Track with UTM** | `analytics-tracking` (Open Analytics) for attribution |
 | **Batch submissions** | Prepare once, adapt copy per platform, submit to multiple directories |
 | **Update listings** | Keep descriptions and screenshots current |
 | **Submit small directories too** | Major directories get crawled by smaller ones; but small directories can still drive high-value conversions (e.g., three-figure annual subscription from one 10-min submission) |
@@ -366,7 +366,7 @@ Before submitting to any directory:
 ## Related Skills
 
 - **branding**: Reusable brand strategy and voice method; use the Contextus brand module for project-specific truth
-- **media-kit-page-generator**: Press kit, screenshots, assets for launch; required for Product Hunt and directory submissions
+- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Press kit, screenshots, assets for launch; required for Product Hunt and directory submissions
 - **link-building**: Directory and curated list backlinks contribute to link profile; this skill handles the submission workflow—see **link-building** for broader outreach, guest posting, broken link building
 - **github**: GitHub awesome lists as curated lists; create or submit to awesome-* repos
 - **open-source-strategy**: Open source commercialization; DevHunt, GitHub, Awesome lists for OSS projects
@@ -377,5 +377,5 @@ Before submitting to any directory:
 - **indie-hacker-strategy**: Indie hacker Product Hunt, first 100 users; Build in Public
 - **directory-listing-ads**: Paid promotions within Taaft, Shopify App Store, G2, Capterra; use after listing is live
 - **community-forum**: Forum promotion (HN, Indie Hacker); community invitation; different from directory listing
-- **analytics-tracking**: UTM for directory traffic attribution
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): UTM for directory traffic attribution
 - **serp-features**: SERP features; directory listings in brand search SERP

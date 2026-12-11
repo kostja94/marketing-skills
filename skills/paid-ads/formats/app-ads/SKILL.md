@@ -63,5 +63,5 @@ Guides app advertising: app install campaigns, user acquisition (UA), and in-app
 ## Related Skills
 
 - **paid-ads-strategy**: Ad formats by medium; when to use app vs web
-- **analytics-tracking**: In-app events; conversion setup
-- **traffic-analysis**: UTM for app campaigns; attribution
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): In-app events; conversion setup
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM for app campaigns; attribution

@@ -1,6 +1,6 @@
 ---
 name: education-program
-description: When the user wants to plan, implement, or optimize student and education discount programs. Also use when the user mentions "student discount," "education discount," "student plan," "for students," ".edu discount," "academic pricing," "student verification," "SheerID," "UNiDAYS," or "education program." For startup pricing page, use startups-page-generator.
+description: When the user wants to plan, implement, or optimize student and education discount programs. Also use when the user mentions "student discount," "education discount," "student plan," "for students," ".edu discount," "academic pricing," "student verification," "SheerID," "UNiDAYS," or "education program." For startup pricing page, use Pagina (startups-page-generator).
 metadata:
   version: 1.0.1
 ---
@@ -71,7 +71,7 @@ Identify:
 | **Registration only** | Discount claimed at signup; pricing page shows "Student discount available—verify at signup" |
 | **Standalone /student-discount** | "Student discount" search intent; paid ad landing; persona page would duplicate |
 
-See **startups-page-generator** for page structure when a standalone education page is needed; **pricing-page-generator** for Special programs section.
+See `startups-page-generator` (Pagina) for page structure when a standalone education page is needed; `pricing-page-generator` (Pagina) for Special programs section.
 
 ## Implementation Flow
 
@@ -100,9 +100,9 @@ See **startups-page-generator** for page structure when a standalone education p
 
 - **discount-marketing-strategy**: Discount structure, financial guardrails; education is a campaign type
 - **pricing-strategy**: Base price; education discount applies on top
-- **pricing-page-generator**: Special programs section; Student tier or block; placement P1
-- **startups-page-generator**: Standalone education page when needed; same structure for startups + education
-- **top-banner-generator**: Homepage banner "Students: X% off"; placement P1
-- **landing-page-generator**: /student-discount landing page when used for SEO or ads
-- **signup-login-page-generator**: Signup is P0 for student discount; discount block, verification at registration
-- **use-cases-page-generator**: "For students" use case; avoid duplicate "for students" page
+- [Pagina](https://github.com/kostja94/pagina) (`pricing-page-generator`): Special programs section; Student tier or block; placement P1
+- [Pagina](https://github.com/kostja94/pagina) (`startups-page-generator`): Standalone education page when needed; same structure for startups + education
+- [Bricks](https://github.com/kostja94/bricks) (`top-banner-generator`): Homepage banner "Students: X% off"; placement P1
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): /student-discount landing page when used for SEO or ads
+- [Pagina](https://github.com/kostja94/pagina) (`signup-login-page-generator`): Signup is P0 for student discount; discount block, verification at registration
+- [Pagina](https://github.com/kostja94/pagina) (`use-cases-page-generator`): "For students" use case; avoid duplicate "for students" page

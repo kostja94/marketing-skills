@@ -69,5 +69,5 @@ Guides paid promotions within directories and marketplaces: Taaft, Shopify App S
 
 - **directory-submission**: Listing prep; submission workflow; platform-specific copy
 - **paid-ads-strategy**: Ad formats by medium; when to use directory ads
-- **traffic-analysis**: UTM for directory ads; attribution
-- **analytics-tracking**: Conversion tracking
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM for directory ads; attribution
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Conversion tracking

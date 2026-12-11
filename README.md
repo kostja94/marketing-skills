@@ -75,7 +75,7 @@ The skills do not replace product facts, professional judgment, platform access,
 
 ## Library scope
 
-The repository currently contains **170+ installable entries across 9 top-level categories**. That total includes active marketing skills and compatibility entries for page, component, and analytics names maintained in Pagina, Bricks, and Open Analytics.
+The repository currently contains **106 active marketing skills** across 6 core categories, plus **71 compatibility redirect entries** (in Pages, Components, and Analytics) preserved for backward compatibility with historical URLs and install commands pointing to Pagina, Bricks, and Open Analytics.
 
 | Category | Maintained responsibility |
 |---|---|

@@ -86,5 +86,5 @@ Identify:
 - **directory-submission**: Taaft, G2, curated lists; Product Hunt is one directory—see for multi-platform submission
 - **cold-start-strategy**: Full launch plan; Product Hunt as channel
 - **indie-hacker-strategy**: Indie hacker Product Hunt, first 100 users
-- **media-kit-page-generator**: Press kit, screenshots for launch
-- **analytics-tracking**: UTM for Product Hunt traffic attribution
+- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Press kit, screenshots for launch
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): UTM for Product Hunt traffic attribution

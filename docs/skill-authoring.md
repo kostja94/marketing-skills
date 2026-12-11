@@ -93,16 +93,11 @@ The CLI supports **recursive discovery**; `SKILL.md` files in nested directories
 
 ### 2.4 Folder Name vs Skill Name
 
-**Channels, Platforms (multi-use), Analytics**: Folder name = skill `name` field. Example: `affiliate-marketing/` -> `affiliate-marketing`; `github/` -> `github`.
+**Standard rule for all new skills**: Parent directory name **must match** the YAML frontmatter `name` field (`parent_dir == name`, aligned with the Agent Skills specification). Example: `affiliate-marketing/` -> `name: affiliate-marketing`.
 
-**Strategies**: Folder = base concept; skill name may add a suffix for function clarity. Folder and name may differ by design. Page construction belongs in [Pagina](https://github.com/kostja94/pagina), and component construction belongs in [Bricks](https://github.com/kostja94/bricks); their folders here are compatibility entries only.
+**Preserved legacy paths (zero-404 policy)**: **37 pre-existing active skills** across `seo/`, `platforms/`, `strategies/`, `content/`, and retained `components/` preserve shorter historical directory names (such as `seo/on-page/schema/` -> `schema-markup`, `platforms/x/` -> `twitter-x-posts`, `strategies/commercial/geo/` -> `generative-engine-optimization`) solely to avoid breaking indexed GitHub URLs and external links. Do **not** introduce new folder/name mismatches.
 
-| Category | Folder | Skill name | Rationale |
-|----------|--------|------------|-----------|
-| **Pages** | Compatibility path only | Existing `[type]-page-generator` names | New page skills belong in Pagina |
-| **Strategies** | Topic (geo, cold-start, indie-hacker) | `[topic]` or `[topic]-strategy` | Folder = subject; name = full strategy identifier |
-| **Channels** | = skill name | = folder | Full consistency |
-| **Platforms** | = skill name | = folder | Multi-use platforms (e.g. github) use platform name only |
+**Compatibility redirect entries**: `pages/`, most `components/` (aside from retained `brand-visual`, `favicon`, and `url-slug`), and `analytics/` hold `status: moved` compatibility pointers to [Pagina](https://github.com/kostja94/pagina), [Bricks](https://github.com/kostja94/bricks), and [Open Analytics](https://github.com/kostja94/open-analytics). Keep them as discovery redirects only—active skills must never reference them as internal `**skill-name**` dependencies.
 
 **Platforms naming**: Multi-use platforms (GitHub: SEO, GEO, parasite, open source) -> `[platform]` (e.g. `github`). Single-primary-use platforms -> `[platform]-[use]` (e.g. `youtube-seo`, `linkedin-posts`).
 

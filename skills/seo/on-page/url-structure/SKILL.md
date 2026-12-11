@@ -106,8 +106,8 @@ Use parameters only when they represent a real function. Route duplicate-page de
 
 - **canonical-tag**: Audits and consolidates duplicate URL identities across protocol, host, slash, default documents, extensions, case, and tracking parameters
 - **url-slug-generator**: Slug creation for content pages; length, keywords, format
-- **category-page-generator**: E-commerce category URL hierarchy, faceted URLs
-- **products-page-generator**: Product URL hierarchy
-- **services-page-generator**: Service URL hierarchy
+- [Pagina](https://github.com/kostja94/pagina) (`category-page-generator`): E-commerce category URL hierarchy, faceted URLs
+- [Pagina](https://github.com/kostja94/pagina) (`products-page-generator`): Product URL hierarchy
+- [Pagina](https://github.com/kostja94/pagina) (`services-page-generator`): Service URL hierarchy
 - **robots-txt**: Clean-param for query params
 - **internal-links**: URL structure affects link patterns

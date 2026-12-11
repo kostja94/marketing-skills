@@ -1,6 +1,6 @@
 ---
 name: public-relations
-description: When the user wants to plan PR, write a press release, or manage media relations. Also use when the user mentions "public relations," "PR," "press release," "media relations," "news release," "journalist," "media coverage," "product announcement," or "earned media." For on-site "As Seen In" or logos page, use press-coverage-page-generator.
+description: When the user wants to plan PR, write a press release, or manage media relations. Also use when the user mentions "public relations," "PR," "press release," "media relations," "news release," "journalist," "media coverage," "product announcement," or "earned media." For on-site "As Seen In" or logos page, use Pagina (press-coverage-page-generator).
 metadata:
   version: 1.1.0
 ---
@@ -61,8 +61,8 @@ Journalist should understand the full story from the lead alone. Specific detail
 
 ## Related Skills
 
-- **media-kit-page-generator**: Media kit for press (assets)
-- **press-coverage-page-generator**: Aggregation of coverage; outcome of PR; "As Seen In"
+- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Media kit for press (assets)
+- [Pagina](https://github.com/kostja94/pagina) (`press-coverage-page-generator`): Aggregation of coverage; outcome of PR; "As Seen In"
 - **branding**: Brand voice for PR copy
 - **cold-start-strategy**: Product Hunt, launch channels
 - **product-launch**: GTM; PR as launch channel

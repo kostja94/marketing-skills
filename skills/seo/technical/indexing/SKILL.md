@@ -7,20 +7,20 @@ metadata:
 
 # SEO Technical: Indexing
 
-Guides indexing troubleshooting and fix actions. For how to find and diagnose issues in GSC, see **google-search-console**.
+Guides indexing troubleshooting and fix actions. For how to find and diagnose issues in GSC, see `google-search-console` (Open Analytics).
 
 **When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
 
 ## Scope (Technical SEO)
 
 - **Fix actions**: noindex, canonical, content quality, URL Inspection; verify robots.txt does not block (see **robots-txt**)
-- **Noindex**: Page-level index control; which pages to exclude and how. Complements **robots-txt** (path-level crawl control) and **google-search-console** (Coverage diagnosis)
+- **Noindex**: Page-level index control; which pages to exclude and how. Complements **robots-txt** (path-level crawl control) and `google-search-console` (Open Analytics) (Coverage diagnosis)
 
 ## Initial Assessment
 
 **Project context:** Read root `{project}.md` when present and load only the modules relevant to this task. Without Contextus, use available project material or user-provided facts and ask for missing information; do not create a parallel context system.
 
-Identify issue from GSC (see **google-search-console** for Coverage report, issue types, diagnosis workflow). Then apply fix below.
+Identify issue from GSC (see `google-search-console` (Open Analytics) for Coverage report, issue types, diagnosis workflow). Then apply fix below.
 
 ## Crawled - Currently Not Indexed
 
@@ -128,7 +128,7 @@ When intentionally removing a page from the web, choose the method based on whet
 
 ## Related Skills
 
-- **google-search-console**: Find and diagnose indexing issues in GSC
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): Find and diagnose indexing issues in GSC
 - **robots-txt**: Path-level crawl control; when to use robots.txt vs noindex; do not block /_next/ or noindex pages
 - **page-metadata**: Meta robots implementation; noindex vs nofollow
 - **xml-sitemap**: Submit and maintain sitemap

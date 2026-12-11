@@ -97,7 +97,7 @@ Include `icons` array in `manifest.json` with 192x192 and 512x512 for maskable i
 
 ## Related Skills
 
-- **logo-generator**: Favicon typically derived from logo; consistent branding
-- **media-kit-page-generator**: Media kit should include favicon or link to brand assets
+- [Bricks](https://github.com/kostja94/bricks) (`logo-generator`): Favicon typically derived from logo; consistent branding
+- [Pagina](https://github.com/kostja94/pagina) (`media-kit-page-generator`): Media kit should include favicon or link to brand assets
 - **brand-visual-generator**: Visual identity; favicon aligns with brand colors and mark
 - **indexing**: Favicon requires crawlable homepage; URL Inspection for indexing

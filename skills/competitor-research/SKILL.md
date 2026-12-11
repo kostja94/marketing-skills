@@ -69,7 +69,7 @@ Record the store and locale, host, listing URL or stable ID, publisher, workflow
 | **Keyword placement** | Primary keyword in title, H1, first 100 words |
 | **Format** | Lists, tables, FAQ; match or improve |
 
-**Use when**: Auditing or creating articles; see **article-page-generator** for Research Phase integration.
+**Use when**: Auditing or creating articles; see `article-page-generator` (Pagina) for Research Phase integration.
 
 ### Competitor Article Fetch Workflow (for Article Analysis)
 
@@ -100,7 +100,7 @@ When analyzing or auditing a single article, use this lightweight workflow to ob
 | **Differentiation** | Value prop when price differs |
 | **Alternatives pages** | Who to include; how to position |
 
-See **pricing-strategy**, **alternatives-page-generator**.
+See **pricing-strategy**, `alternatives-page-generator` (Pagina).
 
 ## Data Sources
 
@@ -141,13 +141,13 @@ See **pricing-strategy**, **alternatives-page-generator**.
 ## Related Skills
 
 - **keyword-research**: Competitor reverse; keyword discovery
-- **article-page-generator**: Competitor article analysis in Research Phase
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Competitor article analysis in Research Phase
 - **content-strategy**: Competitor analysis for topic mapping
 - **content-optimization**: Competitor length and structure as reference
 - **backlink-analysis**: Competitor backlink comparison; link gap
-- **seo-monitoring**: Competitive comparison; organic vs competitors
-- **alternatives-page-generator**: Competitor selection; comparison framing
-- **migration-page-generator**: Competitor migration paths
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`seo-monitoring`): Competitive comparison; organic vs competitors
+- [Pagina](https://github.com/kostja94/pagina) (`alternatives-page-generator`): Competitor selection; comparison framing
+- [Pagina](https://github.com/kostja94/pagina) (`migration-page-generator`): Competitor migration paths
 - **pricing-strategy**: Competitor pricing context
 - **affiliate-marketing**: Find affiliates promoting competitors
 - **directory-submission**: Competitor info for directory submissions

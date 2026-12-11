@@ -1,13 +1,13 @@
 ---
 name: pricing-strategy
-description: When the user wants to plan, design, or optimize pricing strategy and structure. Also use when the user mentions "pricing strategy," "pricing model," "pricing tiers," "freemium," "value-based pricing," "anchoring," "price structure," or "monetization strategy." For pricing page, use pricing-page-generator.
+description: When the user wants to plan, design, or optimize pricing strategy and structure. Also use when the user mentions "pricing strategy," "pricing model," "pricing tiers," "freemium," "value-based pricing," "anchoring," "price structure," or "monetization strategy." For pricing page, use Pagina (pricing-page-generator).
 metadata:
   version: 1.0.1
 ---
 
 # Strategies: Pricing
 
-Guides pricing strategy and structure for SaaS, tools, and products. Covers pricing models, tier design, anchoring, and when to apply discounts. For pricing **page** content and layout, see **pricing-page-generator**. For **discount** and promotional pricing, see **discount-marketing-strategy**.
+Guides pricing strategy and structure for SaaS, tools, and products. Covers pricing models, tier design, anchoring, and when to apply discounts. For pricing **page** content and layout, see `pricing-page-generator` (Pagina). For **discount** and promotional pricing, see **discount-marketing-strategy**.
 
 **When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
 
@@ -65,11 +65,11 @@ Discounts apply on top of base pricing. See **discount-marketing-strategy** for:
 - **Tier structure** (plans, features, price points)
 - **Anchoring** approach
 - **Discount** fit (when to use; reference discount-marketing-strategy)
-- **pricing-page-generator** (page execution)
+- `pricing-page-generator` (Pagina) (page execution)
 
 ## Related Skills
 
 - **discount-marketing-strategy**: Promotional pricing; when and how to discount
-- **pricing-page-generator**: Pricing page content, structure, conversion
-- **landing-page-generator**: Click-through to pricing
+- [Pagina](https://github.com/kostja94/pagina) (`pricing-page-generator`): Pricing page content, structure, conversion
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Click-through to pricing
 - **localization-strategy**: Pricing by market (true localization vs cosmetic); see Pricing Strategies section

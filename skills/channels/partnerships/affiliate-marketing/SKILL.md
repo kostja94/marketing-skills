@@ -1,6 +1,6 @@
 ---
 name: affiliate-marketing
-description: When the user wants to plan, implement, or optimize affiliate marketing strategy. Also use when the user mentions "affiliate marketing," "affiliate program strategy," "CPS model," "affiliate recruitment," "commission structure," "affiliate partners," "affiliate network," "affiliate tracking," "affiliate commission," or "partner marketing." For affiliate page, use affiliate-page-generator.
+description: When the user wants to plan, implement, or optimize affiliate marketing strategy. Also use when the user mentions "affiliate marketing," "affiliate program strategy," "CPS model," "affiliate recruitment," "commission structure," "affiliate partners," "affiliate network," "affiliate tracking," "affiliate commission," or "partner marketing." For affiliate page, use Pagina (affiliate-page-generator).
 metadata:
   version: 1.0.1
 ---
@@ -106,8 +106,8 @@ Expect a small fraction of partners to drive most sales—quality over vanity me
 
 - **paid-ads-strategy**: Paid ads context; brand bidding monitoring; when affiliates bid on brand terms
 - **discount-marketing-strategy**: Affiliate-specific promo codes; coupon sites; code strategy
-- **affiliate-page-generator**: Landing page for affiliate signup; apply landing-page-generator principles
-- **landing-page-generator**: Generic landing page structure, CTA, conversion; applies to affiliate signup pages
+- [Pagina](https://github.com/kostja94/pagina) (`affiliate-page-generator`): Landing page for affiliate signup; apply landing-page-generator principles
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Generic landing page structure, CTA, conversion; applies to affiliate signup pages
 - **influencer-marketing**: Often paired; influencers can be affiliates
 - **referral-program**: User-driven referral vs. affiliate-driven
 - **directory-submission**: Directory submission complements affiliate; both drive backlinks and traffic

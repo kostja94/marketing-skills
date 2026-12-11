@@ -64,5 +64,5 @@ Guides Reddit Ads setup, subreddit targeting, and creative best practices. Reddi
 
 - **reddit-posts**: Organic Reddit content; native ad creative should align with post style and subreddit norms
 - **paid-ads-strategy**: Channel selection; when Reddit fits
-- **landing-page-generator**: LP for paid traffic
-- **analytics-tracking**: Conversion tracking; ROAS
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): LP for paid traffic
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Conversion tracking; ROAS

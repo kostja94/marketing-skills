@@ -125,5 +125,5 @@ For full Indie Hackers tactics, Build in Public content framework (40/30/20/10),
 - **directory-submission**: Product Hunt, Taaft; different from forum community
 - **affiliate-marketing**: Communities as recruitment channel
 - **top-banner-generator, popup-generator**: Homepage CTA, banner
-- **newsletter-signup-generator**: EDM, welcome email
+- [Bricks](https://github.com/kostja94/bricks) (`newsletter-signup-generator`): EDM, welcome email
 - **localization-strategy**: Regional markets (local platforms by locale)

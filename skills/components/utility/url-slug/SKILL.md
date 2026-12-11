@@ -93,10 +93,10 @@ When creating or auditing a slug:
 
 - **url-structure**: URL hierarchy, site structure; references this skill for slug conventions
 - **canonical-tag**: When changing slugs, set up 301 redirects
-- **article-page-generator**: Article URL slugs
-- **blog-page-generator**: Blog post URL slugs
-- **glossary-page-generator**: Glossary term slugs
-- **products-page-generator**: Product page slugs
-- **customer-stories-page-generator**: Case study page slugs
-- **resources-page-generator**: Resource page slugs
-- **features-page-generator**: Per-feature page slugs
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Article URL slugs
+- [Pagina](https://github.com/kostja94/pagina) (`blog-page-generator`): Blog post URL slugs
+- [Pagina](https://github.com/kostja94/pagina) (`glossary-page-generator`): Glossary term slugs
+- [Pagina](https://github.com/kostja94/pagina) (`products-page-generator`): Product page slugs
+- [Pagina](https://github.com/kostja94/pagina) (`customer-stories-page-generator`): Case study page slugs
+- [Pagina](https://github.com/kostja94/pagina) (`resources-page-generator`): Resource page slugs
+- [Pagina](https://github.com/kostja94/pagina) (`features-page-generator`): Per-feature page slugs

@@ -1,6 +1,6 @@
 ---
 name: video-optimization
-description: When the user wants to optimize videos for Google Search, video sitemap, VideoObject schema, or video SEO on websites. Also use when the user mentions "video SEO," "video sitemap," "VideoObject," "video thumbnail," "video indexing," "video preview," "key moments," "Clip schema," or "embedded video optimization." For page template, use article-page-generator.
+description: When the user wants to optimize videos for Google Search, video sitemap, VideoObject schema, or video SEO on websites. Also use when the user mentions "video SEO," "video sitemap," "VideoObject," "video thumbnail," "video indexing," "video preview," "key moments," "Clip schema," or "embedded video optimization." For page template, use Pagina (article-page-generator).
 metadata:
   version: 1.0.1
 ---
@@ -211,4 +211,4 @@ Google may index both your page and the platform's page. For your watch page: st
 - **serp-features**: Video SERP feature; rich results
 - **featured-snippet**: Video snippet format
 - **xml-sitemap**: Video sitemap extension
-- **google-search-console**: Video indexing report; Video rich results
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): Video indexing report; Video rich results

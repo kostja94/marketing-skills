@@ -111,8 +111,8 @@ When selecting channels, evaluate across:
 - **parasite-seo, programmatic-seo**: Parasite SEO (high-authority platforms), programmatic SEO (pages at scale)
 - **affiliate-marketing, community-forum, creator-program, directory-submission, employee-generated-content, email-marketing, influencer-marketing, public-relations, referral-program**: Specific channel tactics
 - **generative-engine-optimization**: GEO as channel for AI search visibility
-- **ai-traffic-tracking**: Track AI channel traffic in GA4; measure GEO impact
-- **traffic-analysis**: Attribution, UTM, multi-channel reporting
-- **analytics-tracking**: GA4, event tracking across channels
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`ai-traffic-tracking`): Track AI channel traffic in GA4; measure GEO impact
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): Attribution, UTM, multi-channel reporting
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): GA4, event tracking across channels
 - **content-strategy**: SEO content (topic clusters); owned media pillar
 - **content-marketing**: Content types, formats, channels, repurposing; full content marketing plan

@@ -1,6 +1,6 @@
 ---
 name: referral-program
-description: When the user wants to plan, implement, or optimize referral program strategy. Also use when the user mentions "referral program," "referral marketing," "user referral," "refer-a-friend," "word-of-mouth growth," "referral rewards," "referral tracking," "referral code," "referral incentives," or "viral loop." For referral landing copy, use landing-page-generator.
+description: When the user wants to plan, implement, or optimize referral program strategy. Also use when the user mentions "referral program," "referral marketing," "user referral," "refer-a-friend," "word-of-mouth growth," "referral rewards," "referral tracking," "referral code," "referral incentives," or "viral loop." For referral landing copy, use Pagina (landing-page-generator).
 metadata:
   version: 1.0.1
 ---
@@ -127,4 +127,4 @@ Referral rate, conversion, CAC, LTV of referred users, referred-user retention.
 - **affiliate-marketing**: Different audience; can run both
 - **influencer-marketing**: Brand building vs. user-driven growth
 - **directory-submission**: Directory submission for discovery; referral for user-driven growth
-- **analytics-tracking**: Referral link tracking, UTM
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Referral link tracking, UTM

@@ -106,8 +106,8 @@ Open Graph and SEO metadata may use different copy because search and social fee
 
 ## Related Skills
 
-- **social-share-generator**: Share buttons use OG tags for rich previews when users share; OG must be set for share buttons to show proper cards
-- **article-page-generator**: Use og:type `article` for article/post pages; article-specific tags (published_time, author)
+- [Bricks](https://github.com/kostja94/bricks) (`social-share-generator`): Share buttons use OG tags for rich previews when users share; OG must be set for share buttons to show proper cards
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Use og:type `article` for article/post pages; article-specific tags (published_time, author)
 - **page-metadata**: Full lifecycle, source-of-truth implementation, and production validation
 - **title-tag**, **meta-description**: Search copy; may differ while preserving page identity
 - **twitter-cards**: Twitter uses OG as fallback; add Twitter-specific tags for best results

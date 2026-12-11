@@ -1,6 +1,6 @@
 ---
 name: core-web-vitals
-description: When the user wants to optimize Core Web Vitals, fix LCP, INP, or CLS issues. Also use when the user mentions "Core Web Vitals," "CWV," "LCP," "INP," "CLS," "FID," "page speed," "page performance," "Largest Contentful Paint," "Interaction to Next Paint," "Cumulative Layout Shift," or "Page Experience." For GSC CWV, use google-search-console.
+description: When the user wants to optimize Core Web Vitals, fix LCP, INP, or CLS issues. Also use when the user mentions "Core Web Vitals," "CWV," "LCP," "INP," "CLS," "FID," "page speed," "page performance," "Largest Contentful Paint," "Interaction to Next Paint," "Cumulative Layout Shift," or "Page Experience." For GSC CWV, use Open Analytics (google-search-console).
 metadata:
   version: 1.0.2
 ---
@@ -91,7 +91,7 @@ CLS measures unexpected layout shifts.
 ## Related Skills
 
 - **image-optimization**: LCP image optimization; WebP; lazy loading (below-fold only)
-- **google-search-console**: CWV report; field data monitoring
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`): CWV report; field data monitoring
 - **mobile-friendly**: Mobile-first indexing; mobile CWV targets
 - **rendering-strategies**: SSR/SSG for LCP; content in initial HTML
 - **site-crawlability**: Redirect chains waste crawl; fix for performance

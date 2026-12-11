@@ -132,8 +132,8 @@ Aligns with **organic** shapes in **linkedin-posts** (image, video, document, et
 
 - **linkedin-posts**: Organic formats and copy; align Sponsored with same patterns
 - **paid-ads-strategy**: Channel mix; B2B vs B2C; budget allocation
-- **landing-page-generator**: Web LPs for non–Lead Gen Form flows
-- **analytics-tracking**: Attribution, ROAS, pipeline
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): Web LPs for non–Lead Gen Form flows
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Attribution, ROAS, pipeline
 
 ## Official link index
 

@@ -80,4 +80,4 @@ Identify:
 - **creator-program**: External creators; EGC is employee-driven
 - **linkedin-posts**: Primary EGC platform for B2B
 - **integrated-marketing**: EGC as part of PESO shared/earned media
-- **traffic-analysis**: UTM tagging for employee-shared links
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM tagging for employee-shared links

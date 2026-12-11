@@ -54,7 +54,7 @@ Guides display advertising: ad networks, banner ads, and programmatic buying. Us
 
 ## UTM
 
-Use `utm_medium=display` or `cpc` with `utm_source` (publisher or network name) for attribution. See **traffic-analysis** for GA4 alignment.
+Use `utm_medium=display` or `cpc` with `utm_source` (publisher or network name) for attribution. See `traffic-analysis` (Open Analytics) for GA4 alignment.
 
 ## Pre-Launch Checklist
 
@@ -68,5 +68,5 @@ Use `utm_medium=display` or `cpc` with `utm_source` (publisher or network name) 
 
 - **paid-ads-strategy**: Ad formats by medium; when to use display
 - **google-ads**: Google Display Network; retargeting campaigns
-- **traffic-analysis**: UTM for display; attribution
-- **analytics-tracking**: Conversion tracking; viewability
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`): UTM for display; attribution
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Conversion tracking; viewability

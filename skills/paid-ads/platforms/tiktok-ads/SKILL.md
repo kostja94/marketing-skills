@@ -1,71 +1,57 @@
 ---
 name: tiktok-ads
-description: When the user wants to set up, optimize, or manage TikTok Ads. Also use when the user mentions "TikTok Ads," "TikTok for Business," "TikTok Pixel," "Events API," "TikTok Spark Ads," or "TikTok video ads." For organic TikTok, use tiktok-captions.
+description: Plans and optimizes TikTok Ads using Spark Ads, Smart+, GMV Max, Commercial Music Library compliance, and Pixel + Events API deduplication. For organic posts use tiktok-captions; for channel mix use paid-ads-strategy; for creators use influencer-marketing.
 metadata:
-  version: 1.0.1
+  version: 2.0.0
 ---
 
-# Paid Ads: TikTok Ads
+# TikTok Ads
 
-Guides TikTok Ads setup, creative strategy, and optimization. TikTok excels at younger demographics (18–34) and viral-style video; use when your audience skews young and you have video creative capacity.
+> Read `.context/{project}.md` first if present to align with target markets, product trust tier, creative capacity, TikTok Shop status, and unit economics.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and boundaries
 
-## Why TikTok
+| Concern | Owner |
+| --- | --- |
+| Campaign setup, Spark Ads, Smart+/GMV Max, targeting, Pixel + Events API | **tiktok-ads** |
+| Organic TikTok hooks, captions, posting rhythm | **tiktok-captions** |
+| Cross-channel budget allocation and funnel role | **paid-ads-strategy** |
+| Creator sourcing, contracting, and matrix UGC operations | **influencer-marketing** |
+| Dedicated post-click landing pages for website conversion flows | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) |
+| Cross-channel attribution, UTMs, and ROAS measurement | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-- **Demographics**: 18–34; Gen Z and younger millennials
-- **Creative velocity**: Short-form; native feel; UGC-style performs well
-- **Cost**: Often lower CPM than Meta for reach
-- **Engagement**: High watch time; sound-on culture
+Never run unlicensed personal-account trending audio in paid ads (use Commercial Music Library tracks only), never boost creator posts without explicit authorization/whitelisting or omit Commercial Content Disclosure and required AIGC labels, and never change live budgets or bids without explicit approval.
 
-## Ad Formats
+## Inputs and campaign architecture
 
-| Format | Use |
-|--------|-----|
-| **In-Feed** | Native video; 9–15s or longer; primary format |
-| **TopView** | First impression; premium; awareness |
-| **Spark Ads** | Boost organic posts; native; creator partnership |
-| **Collection** | Product catalog; e-commerce |
+Confirm primary conversion goal (Web conversions, Lead Gen Forms, App installs, or TikTok Shop) and Business Center / Ads Manager readiness. Use **Manual Ad Groups** to isolate early creative/hook tests, and shift to **Smart+ Campaigns** (or **Product / LIVE GMV Max** for TikTok Shop) once conversion volume is stable. Respect the **Learning Phase**—avoid frequent large budget, bid, or targeting edits before conversion signals stabilize. For TikTok Shop **GMV Max**, evaluate true contribution margin (net of creator commissions, shipping subsidies, and return rates) rather than headline platform ROAS alone.
 
-## Creative Best Practices
+## Creative velocity, Spark Ads, and compliance
 
-- **Hook (0–3s)**: Pattern interrupt; question; bold statement
-- **Vertical**: 9:16 for feed; native to platform
-- **Sound**: Music and captions matter; many watch with sound
-- **UGC-style**: Authentic; less polished often outperforms
-- **First 3 seconds**: Determine if they watch
+- **Organic-to-paid workflow**: Validate native hooks organically first, then amplify winning creator posts via **Spark Ads** (using creator-issued Video Authorization Codes / whitelisting) so engagement, comments, and followers accumulate on the original post.
+- **Creative testing & trust tiers**: Produce 9:16 sound-on vertical video with captions and a **3-second hook variant matrix** to counter fast creative fatigue. Simple visual-demo items tolerate rapid hook variations, while higher-trust or higher-AOV categories depend on authentic human proof to lift post-click conversion.
+- **Audio & disclosure compliance**: Clear all ad audio via the **Commercial Music Library (CML)**, enable TikTok's **Commercial Content Disclosure** on paid partnerships, and apply synthetic/AI-generated media labels where applicable.
 
-## Targeting
+## Targeting, placements, and Pixel + Events API
 
-| Type | Use |
-|------|-----|
-| **Interest** | Broad; algorithm-driven |
-| **Demographics** | Age; gender; location |
-| **Lookalike** | Based on converters or engagers |
-| **Retargeting** | Website visitors; video viewers |
+Start with broad algorithmic targeting (letting creative filter intent) alongside first-party Custom Audiences and retargeting. Explicitly audit **Global App Bundle (Pangle)** and **Search Ads Toggle** placement switches to prevent off-feed low-intent spend leakage. Pair **TikTok Pixel** with server-side **Events API** passing a shared **`event_id`** for deduplication, enable Advanced Matching (`ttclid` plus hashed identifiers), configure MMP/SKAN for app campaigns, and enforce consistent UTMs.
 
-## Tracking
+## Verification and deliverable
 
-- **TikTok Pixel** + **Events API**: Server-side for better attribution
-- **UTM**: Consistent parameters for cross-platform comparison
+Pre-launch gate: confirm CML audio clearance, Spark Ads authorization codes and disclosures, Pixel + Events API deduplication in Test Events, Pangle/Search placement settings, and multiple 3-second hook variants. Deliver findings separated into **observed** account/tracking states, **inferred** fatigue or attribution gaps, **proposed** structure/creative/tracking fixes, and **unverified** live auction or Shop margin data.
 
-## Budget & Bidding
+## Primary references
 
-- **Minimum**: Varies by objective
-- **Bidding**: Start manual; switch to automated with conversion volume
-- **Creative volume**: Plan for high refresh cadence; creative is main lever
-
-## Pre-Launch Checklist
-
-- [ ] Pixel installed; Events API configured
-- [ ] Vertical video creative (9:16)
-- [ ] Hook in first 3 seconds
-- [ ] Captions included
-- [ ] Conversion events defined
+- TikTok Business Help Center — Spark Ads: https://ads.tiktok.com/help/article/spark-ads
+- TikTok Business Help Center — Smart+ Campaigns: https://ads.tiktok.com/help/article/about-smart-performance-campaign
+- TikTok Business Help Center — Events API & deduplication: https://ads.tiktok.com/help/article/events-api
+- TikTok Business Help Center — Commercial Music Library: https://ads.tiktok.com/help/article/commercial-music-library
+- TikTok Business Help Center — Commercial Content Disclosure: https://ads.tiktok.com/resources/help/article/about-the-content-disclosure-setting-for-creators
 
 ## Related Skills
 
-- **tiktok-captions**: Organic TikTok content; Spark Ads boost organic posts; video specs (9:16, captions) align
-- **paid-ads-strategy**: Channel selection; creative frameworks; budget allocation
-- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`): LP for paid traffic
-- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`): Conversion tracking; ROAS
+- **tiktok-captions** — organic TikTok content, hooks, and Spark Ads source posts
+- **paid-ads-strategy** — cross-platform budget allocation and testing roadmap
+- **influencer-marketing** — creator sourcing, contracting, and whitelisting
+- [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) — post-click web conversion landing pages
+- [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) — attribution, UTMs, and blended ROAS

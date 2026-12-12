@@ -6,21 +6,18 @@ Complete skill list, page taxonomy, and dependency maps. See [README](../README.
 
 ## 1. Full Skills List
 
-### Competitor Research
+### Research
+
+Paths: `skills/research/`.
 
 | Skill | Description |
 |-------|-------------|
-| [competitor-research](../skills/competitor-research/) | Competitor analysis for SEO, content, backlinks, positioning |
-
-### Keyword Research
-
-| Skill | Description |
-|-------|-------------|
-| [keyword-research](../skills/keyword-research/) | Keyword research, search intent, difficulty |
-| [keyword-discovery](../skills/keyword-discovery/) | Finds long-tail search expressions from a seed, competitor sites, search suggestions and customer language. Use for keyword expansion and demand discovery. |
-| [keyword-clustering](../skills/keyword-clustering/) | Groups candidate keywords by user task and tests whether one page can satisfy them. Use for same-page decisions, mixed intent and adjacent queries. |
-| [keyword-opportunity](../skills/keyword-opportunity/) | Prioritizes keyword clusters for a stated business goal using demand evidence, product fit, competition and delivery cost. |
-| [keyword-mapping](../skills/keyword-mapping/) | Maps keyword clusters to existing website assets and recommends reuse, improvement, consolidation review or a new page. |
+| [competitor-research](../skills/research/competitor-research/) | Competitor analysis for SEO, content, backlinks, positioning |
+| [keyword-research](../skills/research/keyword-research/) | Keyword research, search intent, difficulty |
+| [keyword-discovery](../skills/research/keyword-discovery/) | Finds long-tail search expressions from a seed, competitor sites, search suggestions and customer language. Use for keyword expansion and demand discovery. |
+| [keyword-clustering](../skills/research/keyword-clustering/) | Groups candidate keywords by user task and tests whether one page can satisfy them. Use for same-page decisions, mixed intent and adjacent queries. |
+| [keyword-opportunity](../skills/research/keyword-opportunity/) | Prioritizes keyword clusters for a stated business goal using demand evidence, product fit, competition and delivery cost. |
+| [keyword-mapping](../skills/research/keyword-mapping/) | Maps keyword clusters to existing website assets and recommends reuse, improvement, consolidation review or a new page. |
 
 ### SEO
 

@@ -27,7 +27,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 
 - **v2.0.0 implementation skill refactor** - Upgraded 75+ non-strategy implementation skills across SEO, Content, Paid Ads, Channels, Platforms, and retained Components to direct-execution structure with Scope & boundaries, verifiable commands/gates, `[Title](URL)` Primary references, and explicit separation of observed, inferred, proposed, and unverified findings.
-- **Contextus and compatibility convergence** - Converged all skill Contextus references to root `{project}.md`, decoupled active skills from all 71 `status: moved` stubs (preserving zero-404 legacy paths), made creator attribution strictly opt-in, and synced `README.md`, `CONTRIBUTING.md`, `docs/`, and `templates/`.
+- **Contextus and compatibility convergence** - Converged all skill Contextus references to root `{project}.md`, consolidated `competitor-research` and the five `keyword-*` workflows under `skills/research/`, decoupled active skills from all 71 `status: moved` stubs (preserving zero-404 legacy paths), made creator attribution strictly opt-in, and synced `README.md`, `CONTRIBUTING.md`, `docs/`, and `templates/`.
 
 ### Fixed
 

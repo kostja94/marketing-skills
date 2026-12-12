@@ -58,6 +58,7 @@ skill-name/
 
 ```
 skills/
+|-- research/             # Competitor and keyword research workflows (competitor-research, keyword-*)
 |-- seo/
 |   |-- technical/        # Technical SEO
 |   |-- on-page/          # On-page SEO

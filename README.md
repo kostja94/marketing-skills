@@ -1,6 +1,7 @@
 # Marketing Skills: Marketing & SEO Workflows for AI Agents
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Validate Repository](https://github.com/kostja94/marketing-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/kostja94/marketing-skills/actions/workflows/validate.yml)
 [![GitHub stars](https://img.shields.io/github/stars/kostja94/marketing-skills)](https://github.com/kostja94/marketing-skills/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/kostja94/marketing-skills)](https://github.com/kostja94/marketing-skills/commits/main)
 
@@ -47,41 +48,43 @@ Install two or three relevant skills when the task is known instead of loading t
 | Fix crawling, indexing, sitemap, or canonical issues | `robots-txt`, `indexing`, `xml-sitemap`, `canonical-tag` |
 | Audit or implement page metadata end to end | `page-metadata` |
 | Improve one title, description, schema, or internal-link concern | `title-tag`, `meta-description`, `schema-markup`, `internal-links` |
-| Audit citations, third-party destinations and embeds in Blog articles | `outbound-links` |
+| Fix Core Web Vitals, hydration, or SSR rendering | `core-web-vitals`, `rendering-strategies` |
+| Audit citations, third-party destinations, and embeds in blog articles | `outbound-links` |
 | Research keywords, competitors, or content opportunities | `keyword-research`, `competitor-research`, `content-strategy` |
 | Expand, cluster, prioritize, or map keywords | `keyword-discovery`, `keyword-clustering`, `keyword-opportunity`, `keyword-mapping` |
+| Plan launches, email lifecycle, or digital PR | `product-hunt-launch`, `email-marketing`, `public-relations` |
 | Plan launch, positioning, pricing, or acquisition | `product-launch`, `gtm-strategy`, `pricing-strategy`, `cold-start-strategy` |
 | Plan paid acquisition | `paid-ads-strategy` plus the relevant platform skill |
 | Track search and AI traffic | [Open Analytics](https://github.com/kostja94/open-analytics): `analytics-tracking`, `google-search-console`, `ai-traffic-tracking` |
 | Build a complete page | [Pagina](https://github.com/kostja94/pagina) `page-builder` |
 | Build an interface component | [Bricks](https://github.com/kostja94/bricks) `component-builder` |
 
-See the [full prompt-to-skill mapping](docs/usage.md) and [skill reference](docs/skills-reference.md).
+See [installation & use cases](docs/usage.md) and the [full skill reference](docs/skills-reference.md).
 
 ## What Agent Skills add
 
 An Agent Skill is a version-controlled directory with a `SKILL.md` file containing discovery metadata and procedural instructions. It differs from a one-off prompt by giving agents a reusable workflow they can load when a matching task appears.
 
-Marketing Skills packages:
+Marketing Skills packages (with 75+ active implementation skills refactored to v2.0.0 standards, while `strategies/` evolves on its own track):
 
-- task scope and routing rules;
-- step-by-step methods and decision criteria;
-- required inputs and missing-information checks;
-- output structures and verification steps;
-- boundaries between adjacent skills and repositories;
-- reference rules for claims that require current external evidence.
+- direct-execution workflows with clear task scope and cross-skill boundary tables;
+- explicit negative boundaries (never inventing benchmarks, testimonials, or unapproved live changes);
+- actionable verification checks and `observed / inferred / proposed / unverified` reporting;
+- 2025–2026 platform, search-policy, and legal-disclosure gates (FTC, UK ASA/CMA, Consent Mode);
+- CI-validated references, YAML hygiene, and external evidence rules (`[Title](URL)` sources).
 
 The skills do not replace product facts, professional judgment, platform access, or human approval. Results still depend on the task, evidence, agent, tools, and review process.
 
 ## Library scope
 
-The repository currently contains **106 active marketing skills** across 6 core categories, plus **71 compatibility redirect entries** (in Pages, Components, and Analytics) preserved for backward compatibility with historical URLs and install commands pointing to Pagina, Bricks, and Open Analytics.
+The repository currently contains **106 active marketing skills** across 7 core categories (`Research`, `SEO`, `Content`, `Paid Ads`, `Channels`, `Platforms`, and `Strategies`) plus 3 retained brand/URL skills in `Components`, alongside **71 compatibility redirect entries** (in `Pages`, `Components`, and `Analytics`) preserved for backward compatibility with historical URLs and install commands pointing to Pagina, Bricks, and Open Analytics.
 
 | Category | Maintained responsibility |
 |---|---|
+| **Research** | Competitor analysis and modular keyword discovery, clustering, opportunity scoring, and URL mapping (6 skills) |
 | **SEO** | Technical, on-page, content, off-page, local, programmatic, entity, and SERP workflows |
 | **Content** | Articles, copywriting, translation, video, podcast, and visual content |
-| **Paid Ads** | Cross-platform strategy plus platform and format guidance |
+| **Paid Ads** | Platform and format execution across Google, Meta, LinkedIn, TikTok, Reddit, YouTube, App, CTV, Display, Native, and Directory ads (`paid-ads-strategy` lives under Strategies) |
 | **Channels** | Affiliate, email, influencer, referral, directories, community, and PR |
 | **Platforms** | X, Reddit, LinkedIn, TikTok, YouTube, Medium, Pinterest, GitHub, and Grokipedia |
 | **Strategies** | Launch, brand, SEO structure, pricing, domain, localization, GEO, GTM, and PMF |
@@ -98,9 +101,11 @@ Contextus
 durable product and project truth
         ↓
 Marketing Skills
-SEO · content · channels · ads · strategy
+research · SEO · content · channels · ads · platforms · strategy
+        ├── site inventory & build workflows ← Vibe Coding
         ├── complete page construction → Pagina
         ├── interface component construction → Bricks
+        ├── OG/X preview card images → Social Cards Skills
         └── analytics methods and execution → Open Analytics
 ```
 
@@ -151,7 +156,7 @@ Representative use cases include product-site SEO, technical audits, launch plan
 
 ## Security
 
-This repository ships Markdown instructions and templates under `skills/`, with automated repository hygiene and safety validation running via `scripts/validate_repo.py` (`skills/` remains 100% Markdown-only). The published audit checks for hidden instructions, prompt-injection patterns, executable URL schemes, and credential-exfiltration directives.
+This repository ships Markdown instructions under `skills/` and templates under `templates/`, with automated hygiene, link, YAML, and safety validation running via `scripts/validate_repo.py` (`skills/` remains 100% Markdown-only). The published audit checks for hidden instructions, prompt-injection patterns, executable URL schemes, and credential-exfiltration directives.
 
 Individual marketing workflows may still require web research or external platforms. Permissions, credentials, data access, and side effects remain controlled by the host agent and user. Review Skills as trusted context before installation. See the [security model and audit commands](docs/SECURITY.md).
 
@@ -180,4 +185,4 @@ If the library is useful, starring or sharing it helps other teams discover the 
 
 [MIT](LICENSE)
 
-Maintained by [kostja](https://github.com/kostja94) · [Human-facing marketing guides](https://alignify.co/) · [Changelog](docs/CHANGELOG.md)
+Maintained by [kostja](https://github.com/kostja94) · [Human-facing marketing guides](https://alignify.co/) · [Contributing](CONTRIBUTING.md)

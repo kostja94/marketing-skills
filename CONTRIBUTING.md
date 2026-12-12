@@ -7,6 +7,7 @@ Contributions are welcome! Here's how to add or improve skills.
 ## Adding a New Skill
 
 1. Create a new directory under the appropriate category:
+   - Research: `skills/research/skill-name/` (competitor and keyword research workflows)
    - SEO: `skills/seo/{technical,on-page,off-page,content}/skill-name/`
    - Pages: `skills/pages/{brand,content,marketing,legal,utility}/skill-name/` (compatibility entries; complete pages live in Pagina — see [skills-reference §Pages](docs/skills-reference.md#pages--compatibility-entries))
    - Paid Ads: `skills/paid-ads/{platforms,formats}/skill-name/`

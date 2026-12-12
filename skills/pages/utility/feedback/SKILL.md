@@ -8,7 +8,7 @@ metadata:
 
 # Feedback Page construction has moved
 
-Feedback Page construction is now maintained in the [Feedback Page reference](https://github.com/kostja94/pagina/blob/main/skills/page-builder/references/pages/feedback-disclosure.md) in [Pagina](https://github.com/kostja94/pagina), the page intelligence layer for AI agents.
+Feedback Page construction is now maintained in the [Feedback Page reference](https://github.com/kostja94/pagina/blob/main/skills/page-builder/references/pages/feedback.md) in [Pagina](https://github.com/kostja94/pagina), the page intelligence layer for AI agents.
 
 ```bash
 npx skills add kostja94/pagina --skill page-builder

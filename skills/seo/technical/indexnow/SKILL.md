@@ -7,7 +7,7 @@ metadata:
 
 # SEO Technical: IndexNow
 
-> Read `.context/{project}.md` first if present to align with canonical domain, URL SSOT, and deployment targets.
+> Read root `{project}.md` first if present to align with canonical domain, URL SSOT, and deployment targets.
 
 ## Scope and boundaries
 

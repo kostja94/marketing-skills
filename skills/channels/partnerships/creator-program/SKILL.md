@@ -7,7 +7,7 @@ metadata:
 
 # Creator Program
 
-> Read .context/{project}.md first if present to align with product positioning, legal terms, approved creative claims, and channel constraints.
+> Read root `{project}.md` first if present to align with product positioning, legal terms, approved creative claims, and channel constraints.
 
 ## Scope and boundaries
 
@@ -50,10 +50,10 @@ Explicit prohibitions: never cite unverified industry conversion rates, ROI mult
 
 ## Primary references
 
-- [FTC Endorsement Guides (16 CFR Part 255)](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-H/part-255)
+- [FTC Endorsement Guides (16 CFR Part 255)](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255)
 - [FTC Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
 - [TikTok Business Help Center: About Spark Ads](https://ads.tiktok.com/help/article/spark-ads)
-- [Meta Marketing API: Partnership Ads](https://developers.facebook.com/docs/marketing-api/partnership-ads)
+- [Meta Marketing API: Partnership Ads](https://developers.facebook.com/docs/marketing-apis/ads-api/guides/partnership-ads)
 - [YouTube Help: Paid product placements, sponsorships and endorsements](https://support.google.com/youtube/answer/154235)
 
 ## Related Skills

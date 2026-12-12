@@ -7,7 +7,7 @@ metadata:
 
 # Paid Ads: Directory and Marketplace Listings
 
-> Read `.context/{project}.md` first if present to align with target ICP, approved marketplaces, CAC guardrails, and active offer constraints.
+> Read root `{project}.md` first if present to align with target ICP, approved marketplaces, CAC guardrails, and active offer constraints.
 
 ## Scope and boundaries
 
@@ -57,11 +57,11 @@ Negative boundaries:
 
 ## Primary references
 
-- [G2 Ads & Clicks Documentation](https://documentation.g2.com/docs/g2-ads-clicks)
+- [G2 Seller Documentation](https://documentation.g2.com/docs)
 - [G2 Buyer Intent Documentation](https://documentation.g2.com/docs/buyer-intent)
 - [Shopify App Store Marketing & Ads](https://shopify.dev/docs/apps/launch/marketing)
 - [Advertise on Product Hunt](https://www.producthunt.com/advertising)
-- [FTC Consumer Reviews and Testimonials Rule (16 CFR Part 465)](https://www.ftc.gov/legal-library/browse/rules/trade-regulation-rule-on-the-use-of-consumer-reviews-testimonials)
+- [FTC Consumer Reviews and Testimonials Rule (16 CFR Part 465)](https://www.ecfr.gov/current/title-16/part-465)
 
 ## Related Skills
 

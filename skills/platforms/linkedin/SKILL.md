@@ -7,7 +7,7 @@ metadata:
 
 # LinkedIn Posts
 
-> Read `.context/{project}.md` first if present to align with brand voice, compliance rules, and active B2B goals.
+> Read root `{project}.md` first if present to align with brand voice, compliance rules, and active B2B goals.
 
 ## Scope and boundaries
 

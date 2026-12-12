@@ -7,7 +7,7 @@ metadata:
 
 # Affiliate Marketing
 
-> Read .context/{project}.md first if present to align with product unit economics, billing stack, target partner personas, and paid-search brand rules.
+> Read root `{project}.md` first if present to align with product unit economics, billing stack, target partner personas, and paid-search brand rules.
 
 ## Scope and boundaries
 

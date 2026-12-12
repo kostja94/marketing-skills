@@ -7,7 +7,7 @@ metadata:
 
 # Directory Submission
 
-> Read .context/{project}.md first if present to align with canonical product positioning, voice, URLs, and brand truth.
+> Read root `{project}.md` first if present to align with canonical product positioning, voice, URLs, and brand truth.
 
 ## Scope and boundaries
 
@@ -38,7 +38,7 @@ Prioritize editorial quality, buyer intent, and topical fit over bulk volume; ne
 
 Lock canonical identity facts across every listing, while adapting angle and length per directory to avoid duplicate thin descriptions:
 - **Canonical anchors (keep identical):** Official brand/product name, canonical root or landing URL (no redirect chains), legal company/NAP details where applicable, pricing model truth, and required policy URLs (privacy, terms).
-- **Platform-tailored tiers:** Draft distinct versions from `.context/{project}.md` or verified product docs—one-liner (`<=60` chars), short summary (`150-300` chars), long description (`400-600` chars), honest pros/cons, and category-matched tags—shifting emphasis between technical specs, workflow outcomes, and competitor differentiation.
+- **Platform-tailored tiers:** Draft distinct versions from root `{project}.md` or verified product docs—one-liner (`<=60` chars), short summary (`150-300` chars), long description (`400-600` chars), honest pros/cons, and category-matched tags—shifting emphasis between technical specs, workflow outcomes, and competitor differentiation.
 
 ## Spam policies, review compliance, and attribution
 
@@ -49,14 +49,14 @@ Lock canonical identity facts across every listing, while adapting angle and len
 ## Verification and deliverable
 
 1. Verify every target URL resolves with HTTP 200 and no redirect chain (e.g., `curl -sI <url> | head -n 5`), and confirm `privacy`/`terms` links are live before submitting.
-2. Cross-check all drafted names, pricing tiers, and feature claims against `.context/{project}.md` or live product docs, and confirm UTM parameters separate organic referrals from paid placements.
+2. Cross-check all drafted names, pricing tiers, and feature claims against root `{project}.md` or live product docs, and confirm UTM parameters separate organic referrals from paid placements.
 3. Deliver a prioritized tier list, tailored copy variants per platform, readiness checklist, and UTM table separated clearly into **observed** (verified URLs/docs/live listings), **inferred** (category fit), **proposed** (copy and submission plan), and **unverified** (current listing fees, review turnaround, or traffic impact).
 
 ## Primary references
 
 - [Google Search Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)
-- [Qualify Outbound Links to Google](https://developers.google.com/search/docs/appearance/qualify-outbound-links)
-- [FTC Rule on the Use of Consumer Reviews and Testimonials (16 CFR Part 465)](https://www.ftc.gov/legal-library/browse/rules/rulemaking-use-consumer-reviews-testimonials)
+- [Qualify Outbound Links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
+- [FTC Rule on the Use of Consumer Reviews and Testimonials (16 CFR Part 465)](https://www.ecfr.gov/current/title-16/part-465)
 - [G2 Community Guidelines](https://legal.g2.com/community-guidelines)
 - [Shopify App Store Requirements](https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements)
 

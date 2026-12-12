@@ -7,7 +7,7 @@ metadata:
 
 # Paid Ads: Display & Demand Gen
 
-> Read `.context/{project}.md` first if present to align with brand guidelines, conversion definitions, and account safety rules.
+> Read root `{project}.md` first if present to align with brand guidelines, conversion definitions, and account safety rules.
 
 ## Scope and boundaries
 
@@ -53,9 +53,9 @@ metadata:
 
 - [Create a responsive display ad](https://support.google.com/google-ads/answer/7005917)
 - [Demand Gen campaigns specs and format requirements](https://support.google.com/google-ads/answer/13676244)
-- [Use frequency capping](https://support.google.com/google-ads/answer/9257039)
-- [About content suitability](https://support.google.com/google-ads/answer/13105740)
-- [About view-through conversions](https://support.google.com/google-ads/answer/41021)
+- [Use frequency capping](https://support.google.com/google-ads/answer/117579)
+- [About content suitability](https://support.google.com/google-ads/answer/7515513)
+- [About view-through conversions](https://support.google.com/google-ads/answer/6270625)
 
 ## Related Skills
 

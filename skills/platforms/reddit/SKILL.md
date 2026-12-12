@@ -7,7 +7,7 @@ metadata:
 
 # Platforms: Reddit Posts
 
-> Read `.context/{project}.md` first if present to align with brand voice, target communities, approved disclosure wording, and product claims.
+> Read root `{project}.md` first if present to align with brand voice, target communities, approved disclosure wording, and product claims.
 
 ## Scope and boundaries
 

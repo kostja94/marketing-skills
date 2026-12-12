@@ -7,7 +7,7 @@ metadata:
 
 # TikTok Captions & Organic Video Optimization
 
-> Read `.context/{project}.md` first if present to align with brand voice, product claims, target audience, and compliance boundaries.
+> Read root `{project}.md` first if present to align with brand voice, product claims, target audience, and compliance boundaries.
 
 ## Scope and boundaries
 
@@ -57,7 +57,7 @@ TikTok distributes content through topic classification, initial audience batch 
 - [TikTok Ads Help Center: Spark Ads](https://ads.tiktok.com/resources/help/article/spark-ads)
 - [TikTok Ads Help Center: Auction In-Feed Ads & Video Specs](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads)
 - [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter)
-- [TikTok Support: AI-Generated Content Disclosure](https://www.tiktok.com/support/faq_detail?id=7636670084747893268)
+- [TikTok Support: AI-Generated Content Disclosure](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content)
 - [TikTok Developers: Content Posting API](https://developers.tiktok.com/docs/en/content-posting-api-get-started)
 
 ## Related Skills

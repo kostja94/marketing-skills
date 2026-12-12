@@ -7,7 +7,7 @@ metadata:
 
 # Referral Program
 
-> Read `.context/{project}.md` first if present to align with product unit economics, billing model, and regional compliance rules.
+> Read root `{project}.md` first if present to align with product unit economics, billing model, and regional compliance rules.
 
 ## Scope and boundaries
 
@@ -20,7 +20,7 @@ metadata:
 | Referral landing pages and share UI widgets | [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`), [Bricks](https://github.com/kostja94/bricks) (`social-share-generator`) |
 | Referral UTM taxonomy and cohort attribution dashboards | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) |
 
-- Do not cite static third-party conversion lifts, CAC reductions, or fixed reward amounts as guarantees; derive thresholds from `.context/{project}.md` or live cohort data.
+- Do not cite static third-party conversion lifts, CAC reductions, or fixed reward amounts as guarantees; derive thresholds from root `{project}.md` or live cohort data.
 - Do not fabricate user reviews, social proof, or unverified outcome claims inside referral share copy.
 - Do not mutate production billing coupons, live credit ledgers, or payout webhooks without explicit user approval.
 

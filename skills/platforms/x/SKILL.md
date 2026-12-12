@@ -7,7 +7,7 @@ metadata:
 
 # X (Twitter) Organic Posts & Growth
 
-> Read .context/{project}.md first if present to align with brand voice, target audience, and product positioning.
+> Read root `{project}.md` first if present to align with brand voice, target audience, and product positioning.
 
 ## Scope and boundaries
 

@@ -7,7 +7,7 @@ metadata:
 
 # Channels: Distribution Channels
 
-> Read `.context/{project}.md` first if present to align with target ICP, ACV tier, existing channel baselines, and compliance constraints.
+> Read root `{project}.md` first if present to align with target ICP, ACV tier, existing channel baselines, and compliance constraints.
 
 ## Scope and boundaries
 
@@ -50,14 +50,13 @@ metadata:
 1. Confirm each recommended channel pairs an explicit ICP trigger, a conversion destination, and a measurable tagging scheme (`utm_*` or marketplace referral tracking).
 2. Verify all routed skill references belong to active specialists or companion repos, and check every factual claim against session inputs or official docs.
 3. Present the final plan separated clearly into:
-   - **Observed**: Facts taken directly from `.context/{project}.md`, existing channel metrics, or read files.
+   - **Observed**: Facts taken directly from root `{project}.md`, existing channel metrics, or read files.
    - **Inferred**: Channel fit and cadence deduced from product type, ACV, and buying motion.
    - **Proposed**: Prioritized channel roadmap, loop design, and UTM/compliance checklist.
    - **Unverified**: Any external conversion benchmark, marketplace fee assumption, or unmeasured channel baseline requiring validation.
 
 ## Primary references
 
-- [FTC Rulemaking: Consumer Reviews and Testimonials (16 CFR Part 465)](https://www.ftc.gov/legal-library/browse/rules/rulemaking-use-consumer-reviews-testimonials)
 - [eCFR: 16 CFR Part 465](https://www.ecfr.gov/current/title-16/part-465)
 - [GA4 Help: Traffic-source dimensions and manual tagging](https://support.google.com/analytics/answer/15567068)
 - [AWS Marketplace User Guide](https://docs.aws.amazon.com/marketplace/latest/userguide)

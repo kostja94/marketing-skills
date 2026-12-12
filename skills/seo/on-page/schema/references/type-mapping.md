@@ -20,7 +20,7 @@ Schema.org object semantics, platform display eligibility, and site implementati
 | Local business / physical location | `LocalBusiness` | Verified `address`, `telephone`, `openingHoursSpecification`, `geo` |
 | Event / webinar / conference | `Event` | `startDate` (ISO 8601 + timezone), `location` / `VirtualLocation`, `offers` |
 | Job listing | `JobPosting` | `title`, `hiringOrganization`, `jobLocation`, `datePosted` |
-| Course / curriculum | `Course` | `name`, `description`, `provider` |
+| Course list carousel | `ItemList` + `Course` | Google Search Gallery supports Course List (`ItemList`), not standalone Course Info |
 | Forum / community Q&A thread | `DiscussionForumPosting` / `QAPage` | User-generated posts or multi-answer community threads (`QAPage` ≠ `FAQPage`) |
 | Recipe / dataset | `Recipe` / `Dataset` | Domain-specific properties matching visible page content |
 | Publisher-maintained Q&A | `FAQPage` (`Question` + `Answer`) | Only when Q&A pairs are visible on the page (accordion/expanded DOM) |
@@ -30,6 +30,7 @@ Schema.org object semantics, platform display eligibility, and site implementati
 
 - **FAQ rich results (`FAQPage`)**: Google restricted FAQ rich results in August 2023 and fully discontinued them on May 7, 2026 (removing the documentation in June 2026). `FAQPage` remains valid Schema.org semantics for publisher-maintained Q&A, but do not deploy it expecting Google rich results or AI citation lift. Existing accurate markup does not require urgent removal.
 - **Sitelinks Search Box (`WebSite` + `SearchAction`)**: Google retired the Sitelinks Search Box feature on November 21, 2024. Use `WebSite` for site identity; retaining valid `SearchAction` neither re-enables the Google box nor requires emergency deletion, and omit `SearchAction` if the site has no real search endpoint.
+- **June 2025–Jan 2026 retired rich results**: Google retired standalone **Course Info** (retaining only **Course List** carousels via `ItemList` + `Course`), plus Book Actions, Claim Review, Estimated Salary, Learning Video, Special Announcement, and Vehicle Listing rich results.
 - **HowTo rich results (`HowTo`)**: Google deprecated HowTo rich results across all devices in September 2023. Do not claim `HowTo` markup improves Google rich results or LLM extraction (Google AI search docs require no special schema).
 - **Article and Organization properties**: Google documents recommended properties rather than a universal required-field checklist (no fixed 110-character headline cap or mandatory `publisher.logo`). Populate accurate properties derived from page content, and verify feature-specific rules (such as Organization logo size ≥112×112 px when supplied) against current official docs.
 - **SaaS vs. physical product**: prefer `SoftwareApplication` (with `Offer` or `AggregateOffer`) for SaaS and software tools rather than forcing `Product` defaults.

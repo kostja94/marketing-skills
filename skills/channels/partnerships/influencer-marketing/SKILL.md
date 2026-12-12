@@ -1,13 +1,13 @@
 ---
 name: influencer-marketing
-description: Plans, vets, briefs, and audits creator partnerships with compliant #ad disclosures and paid whitelisting rights. Use for influencer campaigns, seeding, or sponsored posts; use creator-program for ongoing co-creation or affiliate-marketing for pure CPS.
+description: "Plans, vets, briefs, and audits creator partnerships with compliant #ad disclosures and paid whitelisting rights. Use for influencer campaigns, seeding, or sponsored posts; use creator-program for ongoing co-creation or affiliate-marketing for pure CPS."
 metadata:
   version: 2.0.0
 ---
 
 # Influencer Marketing
 
-> Read `.context/{project}.md` first if present to align with brand positioning, target audience, approved product claims, and active paid channels.
+> Read root `{project}.md` first if present to align with brand positioning, target audience, approved product claims, and active paid channels.
 
 ## Scope and boundaries
 
@@ -50,9 +50,9 @@ Do not cite unverified pricing bands, ROI multipliers, or conversion percentages
 
 - [FTC — Disclosures 101 for Social Media Influencers](https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers)
 - [FTC — Endorsement Guides: What People Are Asking](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking)
-- [ASA & CMA — Influencers' Guide to Making Clear That Ads Are Ads](https://www.asa.org.uk/advice-and-resources/resource-library/influencers-guide-to-making-clear-that-ads-are-ads.html)
-- [Meta Marketing API — Partnership Ads](https://developers.facebook.com/docs/marketing-api/partnership-ads)
-- [TikTok API for Business — TikTok One & Spark Ads](https://business-api.tiktok.com)
+- [ASA & CMA — Recognising Ads on Social Media](https://www.asa.org.uk/advice-online/recognising-ads-social-media.html)
+- [Meta Marketing API — Partnership Ads](https://developers.facebook.com/docs/marketing-apis/ads-api/guides/partnership-ads)
+- [TikTok Business Help Center — Spark Ads](https://ads.tiktok.com/help/article/spark-ads)
 
 ## Related Skills
 

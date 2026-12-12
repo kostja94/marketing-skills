@@ -7,7 +7,7 @@ metadata:
 
 # Local SEO
 
-> Read `.context/{project}.md` first if present to align with business model (storefront vs. service-area), locations, service categories, and official NAP records.
+> Read root `{project}.md` first if present to align with business model (storefront vs. service-area), locations, service categories, and official NAP records.
 
 ## Scope and boundaries
 

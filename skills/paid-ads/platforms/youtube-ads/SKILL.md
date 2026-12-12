@@ -7,7 +7,7 @@ metadata:
 
 # Paid Ads: YouTube Ads
 
-> Read `.context/{project}.md` first if present to align with campaign goals, conversion definitions, brand suitability tiers, and approved budgets before proposing YouTube Ads changes.
+> Read root `{project}.md` first if present to align with campaign goals, conversion definitions, brand suitability tiers, and approved budgets before proposing YouTube Ads changes.
 
 ## Scope and boundaries
 
@@ -45,13 +45,13 @@ metadata:
 
 ## Measurement and brand suitability
 
-- **Enhanced Conversions and Data Manager API (CAPI):** Configure the unified **Enhanced Conversions** setting (combining Web and Leads) using SHA-256 hashed first-party identifiers (email, phone, address) alongside Google tag / server-side GTM and session attributes for cookieless resilience. For offline CRM milestones and server-side event ingestion, integrate via the **Google Data Manager API** (`events:ingest`) rather than legacy click-conversion upload endpoints, validating row-level diagnostics before enabling Smart Bidding optimization.
+- **Enhanced Conversions and Data Manager API (CAPI):** Configure **Google Consent Mode v2** (`ad_user_data`, `ad_personalization`) and CMP gating (EEA/GDPR/state privacy compliance) alongside unified **Enhanced Conversions** (combining Web and Leads) using SHA-256 hashed first-party identifiers (email, phone, address), Google tag / server-side GTM, and session attributes for cookieless resilience. For offline CRM milestones and server-side event ingestion, integrate via the **Google Data Manager API** (`events:ingest`) rather than legacy click-conversion upload endpoints, validating row-level diagnostics before enabling Smart Bidding optimization.
 - **Brand suitability and placement exclusions:** Manage risk centrally in the Google Ads **Content Suitability** center using **Expanded**, **Standard** (default), or **Limited** inventory modes plus sensitive-category exclusions. Apply account-level placement exclusion lists (frequently refreshed) to block Made-for-Advertising (MFA) inventory, low-quality mobile apps, and irrelevant children's channels that generate accidental Shorts/mobile taps.
 
 ## Verification and deliverable
 
 1. Inspect campaign/asset readiness via Google Ads UI exports or GAQL queries (`google-ads` CLI / API) before launch: confirm Demand Gen migration status, `9:16` + `16:9` asset coverage, Enhanced Conversions tag/API diagnostics, and Content Suitability inventory tier.
-2. Deliver a structured plan or audit separating findings into **observed** (confirmed in account exports, tags, or `.context/{project}.md`), **inferred** (derived from asset specs or funnel structure), **proposed** (format mix, ABCD edits, exclusion updates), and **unverified** (metrics, CPA/ROAS targets, or tracking signals pending live data).
+2. Deliver a structured plan or audit separating findings into **observed** (confirmed in account exports, tags, or root `{project}.md`), **inferred** (derived from asset specs or funnel structure), **proposed** (format mix, ABCD edits, exclusion updates), and **unverified** (metrics, CPA/ROAS targets, or tracking signals pending live data).
 
 ## Primary references
 

@@ -7,7 +7,7 @@ metadata:
 
 # YouTube SEO
 
-> Read `.context/{project}.md` first if present to align with channel positioning, target queries, audience persona, and disclosure policies before drafting metadata.
+> Read root `{project}.md` first if present to align with channel positioning, target queries, audience persona, and disclosure policies before drafting metadata.
 
 ## Scope and boundaries
 

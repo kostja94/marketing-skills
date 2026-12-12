@@ -7,7 +7,7 @@ metadata:
 
 # Product Hunt Launch
 
-> Read .context/{project}.md first if present to align with project positioning, audience, launch timing, and conversion goals.
+> Read root `{project}.md` first if present to align with project positioning, audience, launch timing, and conversion goals.
 
 ## Scope and boundaries
 
@@ -55,7 +55,6 @@ metadata:
 ## Primary references
 
 - [Product Hunt Help Center](https://help.producthunt.com/)
-- [Product Hunt Launch Guide](https://help.producthunt.com/en/collections/331393-launch-guide)
 - [Product Hunt Launch Submission](https://www.producthunt.com/launch)
 - [Product Hunt GraphQL API v2 Docs](https://api.producthunt.com/v2/docs)
 - [Product Hunt Terms of Service](https://www.producthunt.com/terms)

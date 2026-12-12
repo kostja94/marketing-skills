@@ -7,7 +7,7 @@ metadata:
 
 # Pinterest Posts
 
-> Read `.context/{project}.md` first if present to align with brand voice, target audience, product catalog, and claimed domain metadata.
+> Read root `{project}.md` first if present to align with brand voice, target audience, product catalog, and claimed domain metadata.
 
 ## Scope and boundaries
 

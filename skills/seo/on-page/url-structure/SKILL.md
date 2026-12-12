@@ -7,7 +7,7 @@ metadata:
 
 # SEO On-Page: URL Structure
 
-> Read `.context/{project}.md` first if present to align with site architecture, active locales, trailing-slash conventions, and indexed route constraints before proposing URL changes.
+> Read root `{project}.md` first if present to align with site architecture, active locales, trailing-slash conventions, and indexed route constraints before proposing URL changes.
 
 ## Scope and boundaries
 

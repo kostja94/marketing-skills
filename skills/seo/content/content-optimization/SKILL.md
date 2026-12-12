@@ -7,7 +7,7 @@ metadata:
 
 # Content optimization
 
-> Read `.context/{project}.md` first if present to align with target audience, brand voice, product facts, and commercial conversion goals.
+> Read root `{project}.md` first if present to align with target audience, brand voice, product facts, and commercial conversion goals.
 
 ## Scope and boundaries
 

@@ -7,7 +7,7 @@ metadata:
 
 # Content: Copywriting
 
-> Read .context/{project}.md first if present to align with project brand voice, ICP, positioning, and approved proof points before drafting copy.
+> Read root `{project}.md` first if present to align with project brand voice, ICP, positioning, and approved proof points before drafting copy.
 
 ## Scope and boundaries
 
@@ -51,7 +51,7 @@ metadata:
 
 ## Verification and deliverable
 
-- **Pre-delivery checks**: Confirm alignment with `.context/{project}.md`, trace every statistic, quote, or deadline to a verified source, check ad-to-page message match, verify CTA specificity/WCAG label clarity, and strip unverified percentages or artificial urgency.
+- **Pre-delivery checks**: Confirm alignment with root `{project}.md`, trace every statistic, quote, or deadline to a verified source, check ad-to-page message match, verify CTA specificity/WCAG label clarity, and strip unverified percentages or artificial urgency.
 - **Structured output**: Deliver selected framework rationale, 2-3 headline/subhead options, objection-aware body structure, and primary/secondary CTA variants, separating facts into **observed** (provided brand docs, verified metrics), **inferred** (audience pain or objection hypotheses), **proposed** (copy variants and A/B test hypotheses), and **unverified** (claims or proof needing owner confirmation).
 
 ## Primary references

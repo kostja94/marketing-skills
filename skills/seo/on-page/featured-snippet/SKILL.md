@@ -7,7 +7,7 @@ metadata:
 
 # SEO On-Page: Featured Snippet
 
-> Read `.context/{project}.md` first if present to align with target queries, editorial tone, and compliance rules.
+> Read root `{project}.md` first if present to align with target queries, editorial tone, and compliance rules.
 
 ## Scope and boundaries
 

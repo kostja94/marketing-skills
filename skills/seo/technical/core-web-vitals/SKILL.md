@@ -7,7 +7,7 @@ metadata:
 
 # Core Web Vitals
 
-> Read `.context/{project}.md` first if present to align with framework stack, CDN/hosting, critical templates, and mobile vs. desktop traffic mix.
+> Read root `{project}.md` first if present to align with framework stack, CDN/hosting, critical templates, and mobile vs. desktop traffic mix.
 
 ## Scope and boundaries
 

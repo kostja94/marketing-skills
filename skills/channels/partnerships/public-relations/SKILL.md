@@ -7,7 +7,7 @@ metadata:
 
 # Public Relations
 
-> Read .context/{project}.md first if present to align with brand positioning, approved spokespeople, verified proof points, and active launch goals.
+> Read root `{project}.md` first if present to align with brand positioning, approved spokespeople, verified proof points, and active launch goals.
 
 ## Scope and boundaries
 

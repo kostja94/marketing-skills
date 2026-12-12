@@ -7,7 +7,7 @@ metadata:
 
 # Platforms: GitHub
 
-> Read .context/{project}.md first if present to align with repository positioning, canonical product URLs, and target developer audience.
+> Read root `{project}.md` first if present to align with repository positioning, canonical product URLs, and target developer audience.
 
 ## Scope and boundaries
 

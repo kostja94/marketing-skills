@@ -7,7 +7,7 @@ metadata:
 
 # Mobile-friendly SEO
 
-> Read `.context/{project}.md` first if present to align with stack, templates, and priority acquisition routes.
+> Read root `{project}.md` first if present to align with stack, templates, and priority acquisition routes.
 
 ## Scope and boundaries
 

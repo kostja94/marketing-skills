@@ -7,7 +7,7 @@ metadata:
 
 # TikTok Ads
 
-> Read `.context/{project}.md` first if present to align with target markets, product trust tier, creative capacity, TikTok Shop status, and unit economics.
+> Read root `{project}.md` first if present to align with target markets, product trust tier, creative capacity, TikTok Shop status, and unit economics.
 
 ## Scope and boundaries
 
@@ -34,7 +34,7 @@ Confirm primary conversion goal (Web conversions, Lead Gen Forms, App installs, 
 
 ## Targeting, placements, and Pixel + Events API
 
-Start with broad algorithmic targeting (letting creative filter intent) alongside first-party Custom Audiences and retargeting. Explicitly audit **Global App Bundle (Pangle)** and **Search Ads Toggle** placement switches to prevent off-feed low-intent spend leakage. Pair **TikTok Pixel** with server-side **Events API** passing a shared **`event_id`** for deduplication, enable Advanced Matching (`ttclid` plus hashed identifiers), configure MMP/SKAN for app campaigns, and enforce consistent UTMs.
+Start with broad algorithmic targeting (letting creative filter intent) alongside first-party Custom Audiences and retargeting. Explicitly audit **Global App Bundle (Pangle)** and **Search Ads Toggle** placement switches to prevent off-feed low-intent spend leakage, and declare TikTok **Special Ad Categories** (**Housing**, **Employment**, **Credit**) whenever applicable. Pair **TikTok Pixel** with server-side **Events API** passing a shared **`event_id`** for deduplication, enable **Pixel Consent Mode** and **Limited Data Use (LDU)** gated by CMP consent (GDPR/CCPA/state privacy compliance) before transmitting Advanced Matching (`ttclid` plus hashed identifiers), configure MMP/SKAN for app campaigns, and enforce consistent UTMs.
 
 ## Verification and deliverable
 
@@ -43,7 +43,7 @@ Pre-launch gate: confirm CML audio clearance, Spark Ads authorization codes and 
 ## Primary references
 
 - TikTok Business Help Center — Spark Ads: https://ads.tiktok.com/help/article/spark-ads
-- TikTok Business Help Center — Smart+ Campaigns: https://ads.tiktok.com/help/article/about-smart-performance-campaign
+- TikTok Business Help Center — Smart+ Campaigns: https://ads.tiktok.com/help/article/about-smart-plus-campaigns
 - TikTok Business Help Center — Events API & deduplication: https://ads.tiktok.com/help/article/events-api
 - TikTok Business Help Center — Commercial Music Library: https://ads.tiktok.com/help/article/commercial-music-library
 - TikTok Business Help Center — Commercial Content Disclosure: https://ads.tiktok.com/resources/help/article/about-the-content-disclosure-setting-for-creators

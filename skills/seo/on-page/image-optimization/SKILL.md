@@ -7,7 +7,7 @@ metadata:
 
 # Image optimization
 
-> Read `.context/{project}.md` first if present to align with media CDN, framework image component, visual templates, and target channels.
+> Read root `{project}.md` first if present to align with media CDN, framework image component, visual templates, and target channels.
 
 ## Scope and boundaries
 

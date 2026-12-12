@@ -7,7 +7,7 @@ metadata:
 
 # Channels: Education Program
 
-> Read `.context/{project}.md` first if present to align with product ICP, pricing model, billing stack, and data-privacy posture before designing an education program.
+> Read root `{project}.md` first if present to align with product ICP, pricing model, billing stack, and data-privacy posture before designing an education program.
 
 ## Scope and boundaries
 
@@ -48,9 +48,9 @@ Validate every proposed program before rollout:
 
 ## Primary references
 
-- [SheerID REST API v2 Documentation](https://developer.sheerid.com/docs/rest-api)
+- [SheerID REST API v2 Documentation](https://developer.sheerid.com/rest-api)
 - [UNiDAYS Official Node SDK (Codeless & Direct Tracking)](https://github.com/MyUNiDAYS/unidays-node)
-- [GitHub Education Student Application & Proof Requirements](https://docs.github.com/en/education/explore-the-benefits-of-teaching-and-learning-with-github-education/use-github-education-as-a-student/apply-to-github-education-as-a-student)
+- [GitHub Education Student Application & Proof Requirements](https://docs.github.com/en/education/about-github-education/github-education-for-students/apply-to-github-education-as-a-student)
 - [FTC Children's Privacy (COPPA) Compliance Hub](https://www.ftc.gov/business-guidance/privacy-security/childrens-privacy)
 - [U.S. Department of Education FERPA Student Privacy Portal](https://studentprivacy.ed.gov/)
 

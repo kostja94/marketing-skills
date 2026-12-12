@@ -7,7 +7,7 @@ metadata:
 
 # Canonicalization
 
-> Read `.context/{project}.md` first if present to align with preferred scheme/host, path conventions, CDN/proxy layer, and locale structure.
+> Read root `{project}.md` first if present to align with preferred scheme/host, path conventions, CDN/proxy layer, and locale structure.
 
 ## Scope and boundaries
 

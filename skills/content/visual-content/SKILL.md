@@ -7,7 +7,7 @@ metadata:
 
 # Visual Content
 
-> Read .context/{project}.md first if present to align with brand palette, typography, product UI conventions, and channel priorities.
+> Read root `{project}.md` first if present to align with brand palette, typography, product UI conventions, and channel priorities.
 
 ## Scope and boundaries
 

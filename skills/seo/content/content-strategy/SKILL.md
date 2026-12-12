@@ -7,7 +7,7 @@ metadata:
 
 # SEO Content Strategy
 
-> Read `.context/{project}.md` first if present to align with business goals, product positioning, existing URL inventory, and editorial capacity.
+> Read root `{project}.md` first if present to align with business goals, product positioning, existing URL inventory, and editorial capacity.
 
 ## Scope and boundaries
 
@@ -38,7 +38,7 @@ metadata:
 | **Consolidate** | Multiple URLs splitting queries or impressions | Merge strongest sections into one canonical URL, apply `301` redirects, and repoint internal links |
 | **Prune** | Obsolete, zero-demand, or unrecoverable thin pages | Return `404`/`410` (reserve Search Console Removals for urgent temporary hiding, never canonicalization) |
 
-- **Spam & AI policy compliance**: Enforce editorial oversight and unique user value to avoid scaled content abuse (high-volume unoriginal pages) and site reputation abuse (unsupervised third-party commercial sections), both of which affect classic Search and AI Overviews / AI Mode grounding.
+- **Spam & AI policy compliance**: Enforce authentic first-party value to avoid scaled content abuse (high-volume unoriginal pages) and site reputation abuse (third-party commercial sections exploiting host authority, which violates Google spam policy regardless of first-party editorial oversight—route host evaluation to **parasite-seo**). Both policies apply to classic Search and AI Overviews / AI Mode grounding.
 
 ## SERP-gap editorial briefs and information gain
 

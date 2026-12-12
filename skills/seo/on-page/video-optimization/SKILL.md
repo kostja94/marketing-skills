@@ -7,7 +7,7 @@ metadata:
 
 # Video optimization
 
-> Read `.context/{project}.md` first if present to align with video hosting/CDN, dedicated watch routes, YouTube channel presence, and priority landing pages.
+> Read root `{project}.md` first if present to align with video hosting/CDN, dedicated watch routes, YouTube channel presence, and priority landing pages.
 
 ## Scope and boundaries
 

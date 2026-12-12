@@ -7,7 +7,7 @@ metadata:
 
 # Platforms: Medium
 
-> Read `.context/{project}.md` first if present to align with brand voice, owned blog URLs, target topics, and publication partnerships.
+> Read root `{project}.md` first if present to align with brand voice, owned blog URLs, target topics, and publication partnerships.
 
 ## Scope and boundaries
 

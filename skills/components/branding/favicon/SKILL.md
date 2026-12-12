@@ -7,7 +7,7 @@ metadata:
 
 # Favicon Generator
 
-> Read `.context/{project}.md` first if present to align with active brand visual guidelines, framework routing, and domain architecture.
+> Read root `{project}.md` first if present to align with active brand visual guidelines, framework routing, and domain architecture.
 
 ## Scope and boundaries
 
@@ -37,6 +37,7 @@ HTML `<head>` reference markup (declare `sizes="32x32"` on the `.ico` link so Ch
 
 ```html
 <link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -47,7 +48,7 @@ In Next.js App Router, place `favicon.ico` at `app/favicon.ico` and `icon.svg` /
 ## Google Search SERP favicon rules
 
 - **Placement and scope**: Declare `<link rel="icon">` (or `shortcut icon` / `apple-touch-icon`) in the **homepage** `<head>`. One favicon applies per hostname (`news.example.com` can differ from `example.com`; `/blog` cannot).
-- **Dimensions and formats**: Square `1:1` aspect ratio, minimum `8x8`px, and a multiple of `48x48`px (48, 96, 144) recommended for raster icons; SVG requires no fixed pixel size. Supported raster formats include ICO, PNG, GIF, JPEG, BMP, PPM, and TIFF.
+- **Dimensions and formats**: Square `1:1` aspect ratio, minimum `8x8`px, and `>48x48`px raster recommended (e.g., `96x96` PNG or multi-size ICO). **Google Search does not support SVG** for SERP favicons—always expose a raster `<link rel="icon">` alongside `icon.svg` for browser tabs. Supported raster formats include ICO, PNG, GIF, JPEG, BMP, PPM, and TIFF.
 - **Crawlability and stability**: Both `Googlebot` (homepage) and `Googlebot-Image` (icon file or CDN URL) must be unblocked in `robots.txt` and require no auth. Keep the icon URL stable and appropriate; meeting guidelines confers eligibility, not guaranteed SERP display.
 
 ## Verification and deliverable

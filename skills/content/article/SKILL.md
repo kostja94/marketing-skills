@@ -1,13 +1,13 @@
 ---
 name: article-content
-description: Drafts net-new article bodies with anti-template structure, primary proof, answer-first scannability, and conversion bridges. Use for blog posts, guides, and long-form drafts; for on-page SEO tuning use content-optimization, or Pagina for page schema.
+description: "Drafts net-new article bodies with anti-template structure, primary proof, answer-first scannability, and conversion bridges. Use for blog posts, guides, and long-form drafts; for SEO tuning use content-optimization; for Article schema use schema-markup."
 metadata:
   version: 2.0.0
 ---
 
 # Article Content
 
-> Read `.context/{project}.md` first if present to align with target audience, brand voice, product facts, editorial contracts, and conversion goals.
+> Read root `{project}.md` first if present to align with target audience, brand voice, product facts, editorial contracts, and conversion goals.
 
 ## Scope and boundaries
 
@@ -18,8 +18,9 @@ metadata:
 | Short conversion copy, landing sections, standalone CTA variants | **copywriting** |
 | Author bios, citations depth, YMYL verification, trust signals | **eeat-signals** |
 | Site-wide link architecture and external link attributes | **internal-links**, **outbound-links** |
-| Page templates, routing, frontmatter schema, `Article` JSON-LD | [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`) |
-| Ordered HowTo step blocks and `HowTo` JSON-LD components | [Bricks](https://github.com/kostja94/bricks) (`howto-section-generator`) |
+| Page templates, routing, and frontmatter layout | [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`) |
+| `Article` / `BlogPosting` JSON-LD structured data | **schema-markup** |
+| Ordered step UI blocks (no `HowTo` rich-result claims; retired by Google) | [Bricks](https://github.com/kostja94/bricks) (`howto-section-generator`) |
 
 - **No fabricated claims or benchmarks**: Never invent first-hand testing, customer reviews, author personas, or static lift percentages, word-count rules, or pricing guarantees; cite dated primary sources or omit unverified numbers.
 - **No unauthorized production changes**: Draft and verify source deliverables only; never push live CMS updates, overwrite canonical URLs, publish articles, or trigger paid distribution spend without explicit approval.
@@ -61,8 +62,9 @@ metadata:
 
 ## Related Skills
 
-- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Page layout, routing, metadata, and `Article` / `BlogPosting` schema
-- [Bricks](https://github.com/kostja94/bricks) (`howto-section-generator`): Dedicated ordered HowTo step components and `HowTo` JSON-LD
+- [Pagina](https://github.com/kostja94/pagina) (`article-page-generator`): Page layout, routing, and template composition
+- **schema-markup**: `Article` / `BlogPosting` JSON-LD implementation and validation
+- [Bricks](https://github.com/kostja94/bricks) (`howto-section-generator`): Ordered step UI components (do not target deprecated `HowTo` rich results)
 - **content-optimization**: On-page SEO refinement for existing pages, intent satisfaction, and topical gaps
 - **eeat-signals**: Author credentials, YMYL rigor, and page-level trust proof
 - **internal-links**: Site-wide internal linking rules, anchor diversity, and hub-to-spoke routing

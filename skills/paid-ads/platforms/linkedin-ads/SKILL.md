@@ -7,7 +7,7 @@ metadata:
 
 # LinkedIn Ads
 
-> Read `.context/{project}.md` first if present to align with ICP, ACV/LTV economics, CRM pipeline stages, official LinkedIn Page, and compliance constraints.
+> Read root `{project}.md` first if present to align with ICP, ACV/LTV economics, CRM pipeline stages, official LinkedIn Page, and compliance constraints.
 
 ## Scope and boundaries
 

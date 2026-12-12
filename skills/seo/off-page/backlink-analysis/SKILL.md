@@ -7,7 +7,7 @@ metadata:
 
 # Backlink Analysis
 
-> Read `.context/{project}.md` first if present to align with target markets, canonical domains, branded terms, and risk posture.
+> Read root `{project}.md` first if present to align with target markets, canonical domains, branded terms, and risk posture.
 
 ## Scope and boundaries
 

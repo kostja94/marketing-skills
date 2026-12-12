@@ -7,7 +7,7 @@ metadata:
 
 # Site crawlability
 
-> Read `.context/{project}.md` first if present to align with site size, URL taxonomy, hosting stack, and priority routes.
+> Read root `{project}.md` first if present to align with site size, URL taxonomy, hosting stack, and priority routes.
 
 ## Scope and boundaries
 

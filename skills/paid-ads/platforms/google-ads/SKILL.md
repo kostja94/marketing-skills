@@ -58,7 +58,8 @@ Read root `{project}.md` when present and load only relevant modules; otherwise 
 
 - [Google Ads Help: Responsive Search Ads](https://support.google.com/google-ads/answer/7684791)
 - [Google Ads Help: Performance Max](https://support.google.com/google-ads/answer/10724817)
-- [Google Ads Help: Brand exclusions and search themes](https://support.google.com/google-ads/answer/13608525)
+- [Google Ads Help: About Performance Max campaigns](https://support.google.com/google-ads/answer/10724817)
+- [Google Ads API: Performance Max assets & brand guidelines](https://developers.google.com/google-ads/api/docs/performance-max/assets)
 - [Google Ads Help: Consent Mode](https://support.google.com/google-ads/answer/10000067)
 - [Google Ads Help: Enhanced Conversions](https://support.google.com/google-ads/answer/9888656)
 

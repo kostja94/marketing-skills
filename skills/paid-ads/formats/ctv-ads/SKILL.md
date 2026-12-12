@@ -7,7 +7,7 @@ metadata:
 
 # Connected TV (CTV) Advertising
 
-> Read .context/{project}.md first if present to align with campaign goals, target geos, brand safety rules, and measurement setup.
+> Read root `{project}.md` first if present to align with campaign goals, target geos, brand safety rules, and measurement setup.
 
 ## Scope and boundaries
 
@@ -52,8 +52,8 @@ metadata:
 
 ## Primary references
 
-- [Display & Video 360: About Connected TV](https://support.google.com/displayvideo/answer/10148731)
-- [Display & Video 360: Connected TV reporting and forecasting](https://support.google.com/displayvideo/answer/10149021)
+- [Display & Video 360 Help](https://support.google.com/displayvideo/)
+- [Display & Video 360: Connected TV reporting and targeting](https://support.google.com/displayvideo/answer/9059464)
 - [IAB Tech Lab: VAST 4.3 Specification](https://iabtechlab.com/wp-content/uploads/2022/09/VAST_4.3.pdf)
 - [IAB Tech Lab: Open Measurement SDK Standards](https://iabtechlab.com/standards/open-measurement-sdk/)
 - [Google Developers: Meridian GeoX Incrementality](https://developers.google.com/meridian/geox)

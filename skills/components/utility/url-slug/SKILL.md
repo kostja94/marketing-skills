@@ -7,7 +7,7 @@ metadata:
 
 # URL Slug Generator
 
-> Read `.context/{project}.md` first if present to align with brand terminology, target locale, and existing URL conventions.
+> Read root `{project}.md` first if present to align with brand terminology, target locale, and existing URL conventions.
 
 ## Scope and boundaries
 

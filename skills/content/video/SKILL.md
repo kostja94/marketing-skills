@@ -7,7 +7,7 @@ metadata:
 
 # Video Marketing
 
-> Read `.context/{project}.md` first if present to align with brand positioning, target audience, product claims, compliance rules, and active video channels.
+> Read root `{project}.md` first if present to align with brand positioning, target audience, product claims, compliance rules, and active video channels.
 
 ## Scope and boundaries
 

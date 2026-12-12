@@ -8,7 +8,7 @@ metadata:
 
 # Brand Visual Identity
 
-> Read .context/{project}.md first if present to align with project brand strategy, existing palette/font constraints, and target touchpoints.
+> Read root `{project}.md` first if present to align with project brand strategy, existing palette/font constraints, and target touchpoints.
 
 ## Scope and boundaries
 

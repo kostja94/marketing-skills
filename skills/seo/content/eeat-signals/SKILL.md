@@ -7,7 +7,7 @@ metadata:
 
 # E-E-A-T Signals
 
-> Read .context/{project}.md first if present to align with brand credentials, real author rosters, editorial policies, and YMYL compliance constraints.
+> Read root `{project}.md` first if present to align with brand credentials, real author rosters, editorial policies, and YMYL compliance constraints.
 
 E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) reflects how Google's Search Quality Rater Guidelines evaluate content reliability—not a single algorithmic score, with **Trustworthiness** as the core anchor and stricter expectations for **YMYL** (health, finance, legal, safety, and civic/societal) topics.
 
@@ -62,7 +62,7 @@ E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) reflects how
 - [ProfilePage Structured Data (Google Search Central)](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
 - [Write High-Quality Reviews (Google Search Central)](https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews)
 - [Spam Policies for Google Web Search (Google Search Central)](https://developers.google.com/search/docs/essentials/spam-policies)
-- [Use of Consumer Reviews and Testimonials Rule, 16 CFR Part 465 (FTC)](https://www.ftc.gov/legal-library/browse/rules/rulemaking-use-of-consumer-reviews-testimonials)
+- [Use of Consumer Reviews and Testimonials Rule, 16 CFR Part 465 (FTC)](https://www.ecfr.gov/current/title-16/part-465)
 
 ## Related Skills
 

@@ -7,7 +7,7 @@ metadata:
 
 # Community & Forum Engagement
 
-> Read `.context/{project}.md` first if present to align with product positioning, target developer or niche communities, and brand disclosure rules; proceed with user-provided facts otherwise.
+> Read root `{project}.md` first if present to align with product positioning, target developer or niche communities, and brand disclosure rules; proceed with user-provided facts otherwise.
 
 ## Scope and boundaries
 
@@ -60,7 +60,7 @@ Separate all outputs into **observed** (inspected URLs, rules, or existing commu
 - [Hacker News Show HN Guidelines](https://news.ycombinator.com/showhn.html)
 - [Hacker News Guidelines](https://news.ycombinator.com/newsguidelines.html)
 - [Discord Community Guidelines](https://discord.com/guidelines)
-- [FTC Consumer Reviews and Testimonials Rule (16 CFR Part 465)](https://www.ftc.gov/legal-library/browse/rules/consumer-reviews-testimonials-rule)
+- [FTC Consumer Reviews and Testimonials Rule (16 CFR Part 465)](https://www.ecfr.gov/current/title-16/part-465)
 - [Google Search Central: Discussion Forum Structured Data](https://developers.google.com/search/docs/appearance/structured-data/discussion-forum)
 
 ## Related Skills

@@ -7,7 +7,7 @@ metadata:
 
 # Entity SEO
 
-> Read `.context/{project}.md` first if present to align with canonical brand name, product lines, key authors, official profiles, and domain architecture.
+> Read root `{project}.md` first if present to align with canonical brand name, product lines, key authors, official profiles, and domain architecture.
 
 ## Scope and boundaries
 

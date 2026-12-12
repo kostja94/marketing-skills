@@ -7,7 +7,7 @@ metadata:
 
 # Employee-Generated Content (EGC)
 
-> Read .context/{project}.md first if present to align with brand voice, product claims, compliance rules, and active channels.
+> Read root `{project}.md` first if present to align with brand voice, product claims, compliance rules, and active channels.
 
 ## Scope and boundaries
 

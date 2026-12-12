@@ -52,6 +52,12 @@ Include only locales where the page actually exists. List all reciprocal alterna
     <xhtml:link rel="alternate" hreflang="zh" href="https://example.com/zh/page" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/page" />
   </url>
+  <url>
+    <loc>https://example.com/zh/page</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://example.com/page" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://example.com/zh/page" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/page" />
+  </url>
 </urlset>
 ```
 
@@ -61,7 +67,7 @@ Keep sitemap paths out of i18n redirects, geo-redirects, and catch-all route mat
 
 | Stack | Generator Entry | Route Exclusion / Middleware Note |
 |---|---|---|
-| **Next.js App Router** | `app/sitemap.ts` (`MetadataRoute.Sitemap` / `generateSitemaps`) or `app/sitemap.xml/route.ts` | Exclude `sitemap`, `sitemap-index`, `robots.txt`, and `.*\\..*` in `middleware.ts` (Next.js 15) or `proxy.ts` (Next.js 16+) `matcher`: `'/((?!api|_next|_vercel|sitemap|sitemap-index|robots\\.txt|.*\\..*).*)'` |
+| **Next.js App Router** | `app/sitemap.ts` (`MetadataRoute.Sitemap` / `generateSitemaps`) or `app/sitemap.xml/route.ts` | Exclude `sitemap`, `sitemap-index`, `robots.txt`, and `.*\\..*` in `middleware.ts` (Next.js 15) or `proxy.ts` (Next.js 16+) `matcher`: `'/((?!api\|_next\|_vercel\|sitemap\|sitemap-index\|robots\\.txt\|.*\\..*).*)'` |
 | **Next.js Pages Router** | `pages/sitemap.xml.ts` (`getServerSideProps` returning `text/xml` / `application/xml`) | Exclude `/sitemap*.xml` from custom redirects or i18n rewrites |
 | **Nuxt / Nitro** | `server/routes/sitemap.xml.ts` or `@nuxtjs/sitemap` | Exclude `/^\/sitemap.*\.xml$/` in i18n config so catch-all `pages/[...slug].vue` does not intercept |
 | **Astro / Static** | `@astrojs/sitemap` or `src/pages/sitemap-index.xml.ts` | Ensure static hosting rewrite/SPA fallback rules do not serve `index.html` for `*.xml` |

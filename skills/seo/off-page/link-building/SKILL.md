@@ -7,7 +7,7 @@ metadata:
 
 # Off-Page SEO: Link Building
 
-> Read `.context/{project}.md` first if present to align with brand positioning, target audience, verified proof points, and existing linkable assets.
+> Read root `{project}.md` first if present to align with brand positioning, target audience, verified proof points, and existing linkable assets.
 
 ## Scope and boundaries
 

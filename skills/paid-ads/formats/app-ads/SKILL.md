@@ -7,7 +7,7 @@ metadata:
 
 # Paid Ads: App Ads
 
-> Read .context/{project}.md first if present to align with target app stores, MMP/SDK instrumentation, attribution priorities, and live spend guardrails.
+> Read root `{project}.md` first if present to align with target app stores, MMP/SDK instrumentation, attribution priorities, and live spend guardrails.
 
 Plans and audits mobile user acquisition (UA), pre-registration, and re-engagement campaigns where the conversion occurs inside an app store or mobile app rather than a standalone web checkout.
 
@@ -62,7 +62,7 @@ Present deliverables separated into:
 
 ## Primary references
 
-- [Apple Ads Help — Create Ad Variations](https://ads.apple.com/help/ads/create-ad-variations)
+- [Apple Ads Help — Create Ad Variations](https://ads.apple.com/help/ads/0077-create-ad-variations)
 - [Apple Developer — AdAttributionKit](https://developer.apple.com/documentation/adattributionkit)
 - [Apple Developer — Custom Product Pages](https://developer.apple.com/app-store/custom-product-pages/)
 - [Google Ads API — App Campaigns](https://developers.google.com/google-ads/api/docs/app-campaigns)

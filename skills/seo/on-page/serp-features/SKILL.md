@@ -7,7 +7,7 @@ metadata:
 
 # SERP features
 
-> Read `.context/{project}.md` first if present to align with target markets, priority queries, and commercial conversion goals.
+> Read root `{project}.md` first if present to align with target markets, priority queries, and commercial conversion goals.
 
 ## Scope and boundaries
 
@@ -32,7 +32,7 @@ Before recommending feature targets for any keyword cluster, inspect:
 ## SERP feature landscape and current eligibility
 
 - **AI summaries & extracted answers**: **AI Overviews / AI Mode** (Google) and **Bing Copilot Search** synthesize multi-source answers above or alongside organic links; Google documents that no proprietary AI schema is required beyond standard crawlability, clarity, and helpful content. **Featured Snippets** extract a single-page paragraph, list, or table above results, while **People Also Ask (PAA)** surfaces natural Q&A matches (not triggered by FAQ schema).
-- **Structured rich results**: Powered by Schema.org JSON-LD (`Product`/`Offer`/Merchant listings, Review snippets, `VideoObject`, `BreadcrumbList`, `Event`, `JobPosting`, `Course`, `LocalBusiness`, `Recipe`). Always verify live rules in Google Search Gallery and hand implementation to **schema-markup**. Do not chase retired Google rich results: FAQ rich results (discontinued May 2026), step-by-step how-to rich results (retired 2023), sitelinks search box (retired Nov 2024; organic sitelinks depend on clear site architecture, internal links, and brand demand), and legacy publisher long-form blocks are discontinued.
+- **Structured rich results**: Powered by Schema.org JSON-LD (`Product`/`Offer`/Merchant listings, Review snippets, `VideoObject`, `BreadcrumbList`, `Event`, `JobPosting`, `Course List` via `ItemList` + `Course`, `LocalBusiness`, `Recipe`). Always verify live rules in Google Search Gallery and hand implementation to **schema-markup**. Do not chase retired Google rich results: FAQ rich results (discontinued May 2026), standalone `Course Info` plus Book Actions / Claim Review / Estimated Salary / Learning Video / Special Announcement / Vehicle Listing (retired June 2025–Jan 2026), step-by-step how-to rich results (retired 2023), sitelinks search box (retired Nov 2024; organic sitelinks depend on clear site architecture, internal links, and brand demand), and legacy publisher long-form blocks are discontinued.
 - **Universal, local, knowledge, and paid blocks**: **Top Stories / News** (publisher eligibility), **Image Pack** (`image-optimization`), **Video** carousels (often favoring hosted platforms like YouTube alongside `VideoObject`), **Shopping** listings, **Local Pack** (**Google Business Profile** + local signals), **Knowledge Panel** (**entity-seo**), and **Google Ads** / Shopping placements.
 
 ## Zero-click triage and optimization routing

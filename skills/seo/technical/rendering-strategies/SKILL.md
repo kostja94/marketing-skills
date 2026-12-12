@@ -7,7 +7,7 @@ metadata:
 
 # Rendering strategies
 
-> Read `.context/{project}.md` first if present to align with stack, hosting, and indexed route priorities.
+> Read root `{project}.md` first if present to align with stack, hosting, and indexed route priorities.
 
 ## Scope and boundaries
 
@@ -64,7 +64,7 @@ Cross-check with Google Search Console URL Inspection (rendered HTML & screensho
 - Google Search Central — JavaScript SEO basics: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 - Google Search Central — Fix Search-related JavaScript problems: https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript
 - Google Search Central — Dynamic rendering (deprecated): https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering
-- Next.js Documentation — Rendering (Server & Client Components): https://nextjs.org/docs/app/building-your-application/rendering
+- Next.js Documentation — Server & Client Components: https://nextjs.org/docs/app/getting-started/server-and-client-components
 
 ## Related Skills
 

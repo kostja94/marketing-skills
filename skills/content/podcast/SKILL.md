@@ -7,7 +7,7 @@ metadata:
 
 # Podcast Marketing
 
-> Read `.context/{project}.md` first if present to align with target listener personas, show goals, hosting stack, and compliance rules; do not invent a parallel context store.
+> Read root `{project}.md` first if present to align with target listener personas, show goals, hosting stack, and compliance rules; do not invent a parallel context store.
 
 ## Scope and boundaries
 

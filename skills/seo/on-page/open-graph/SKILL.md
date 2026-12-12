@@ -1,6 +1,6 @@
 ---
 name: open-graph
-description: When the user wants to add, audit, implement, or optimize Open Graph metadata for social sharing, including og:title, og:description, og:image, og:url, Facebook previews, LinkedIn previews, or social share previews. For a full metadata lifecycle use page-metadata; for X-specific previews use twitter-cards.
+description: "Audits and implements Open Graph metadata (og:title, og:type, og:image, og:url, og:description) for social link previews on Facebook, LinkedIn, and messaging apps. For full metadata lifecycle use page-metadata; for X cards use twitter-cards."
 metadata:
   version: 2.0.0
 ---
@@ -9,37 +9,32 @@ metadata:
 
 Owns Open Graph writing and implementation rules for social previews. **page-metadata** owns the full-page lifecycle and release verification.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+## Scope and essential tags
 
-## Scope (Social Sharing)
-
-- **Open Graph**: Facebook-originated protocol; controls preview card when links are shared on social platforms
-
-## The 4 Essential Tags
-
-Every shareable page requires these minimum tags:
+Every shareable page requires the 4 **Open Graph Protocol required** properties (`og:title`, `og:type`, `og:image`, `og:url`), plus practically essential `og:description`:
 
 ```html
 <meta property="og:title" content="Your Page Title">
-<meta property="og:description" content="Your description">
+<meta property="og:type" content="website">
 <meta property="og:image" content="https://yourdomain.com/image.png">
 <meta property="og:url" content="https://yourdomain.com/page">
+<meta property="og:description" content="Your description">
 ```
 
-| Tag | Guideline |
-|-----|-----------|
-| **og:title** | Concise and useful in a sharing context; same page identity as SEO title, not necessarily identical text |
-| **og:description** | Accurate social summary; may differ from the meta description without changing the promise |
-| **og:image** | Absolute HTTPS URL; representative of the page; include dimensions when known |
-| **og:url** | Stable public page identity; normally the same URL declared canonical |
+| Tag | Requirement | Guideline |
+|-----|-------------|-----------|
+| **og:title** | Spec required | Concise and useful in a sharing context; same page identity as SEO title |
+| **og:type** | Spec required | Core OGP types: `website`, `article`, `video.other` (`video.movie`, `video.episode`, `video.tv_show`), `profile` (`product` is a platform commerce extension) |
+| **og:image** | Spec required | Absolute HTTPS URL; representative of the page; include dimensions when known |
+| **og:url** | Spec required | Stable public page identity matching the canonical URL |
+| **og:description** | Recommended | Accurate social summary; may differ from meta description without changing page identity |
 
 ## Recommended Additional Tags
 
 | Tag | Purpose |
 |-----|---------|
-| **og:type** | Content type: `website`, `article`, `video`, `product` |
 | **og:site_name** | Website name; displayed separately from title |
-| **og:image:width** / **og:image:height** | Image dimensions (1200×630px) |
+| **og:image:width** / **og:image:height** | Image dimensions (e.g., `1200x630` px) |
 | **og:image:alt** | Alt text for accessibility |
 | **og:locale** | Language/territory (e.g., `en_US`); for multilingual sites |
 
@@ -49,7 +44,7 @@ Every shareable page requires these minimum tags:
 |------|-----------|
 | **Size** | Use a high-resolution image and verify the target platforms' current requirements; 1200×630 is a common cross-platform starting point |
 | **Format** | Use a platform-supported web image format and verify the deployed response |
-| **URL** | Absolute URL with https://; no relative paths |
+| **URL** | Absolute URL with `` `https://` ``; no relative paths |
 | **Unique** | One unique image per page when possible |
 
 ## Common Mistakes

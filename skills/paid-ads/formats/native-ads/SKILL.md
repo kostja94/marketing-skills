@@ -7,7 +7,7 @@ metadata:
 
 # Native ads
 
-Content-recommendation native networks (such as Taboola and Outbrain) reach readers in an informational mindset rather than active shopping mode, requiring editorial creative matrices, compliant bridge pages, and strict publisher site-ID governance.
+Content-recommendation native networks (such as Taboola and Teads, which Outbrain acquired and unified under the Teads brand in 2025) reach readers in an informational mindset rather than active shopping mode, requiring editorial creative matrices, compliant bridge pages, and strict publisher site-ID governance.
 
 ## Scope and boundaries
 
@@ -18,8 +18,8 @@ Content-recommendation native networks (such as Taboola and Outbrain) reach read
 | Standard programmatic/banner display formats | **display-ads** |
 | Headline hooks, angles, and advertorial copy craft | **copywriting** |
 | Static visual asset production | **visual-content** |
-| Dedicated bridge/advertorial and landing page construction | **Pagina** |
-| Conversion tracking, UTM attribution, and ROAS reporting | **Open Analytics** (`analytics-tracking`, `traffic-analysis`) |
+| Dedicated bridge/advertorial and landing page construction | [Pagina](https://github.com/kostja94/pagina) |
+| Conversion tracking, UTM attribution, and ROAS reporting | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`, `traffic-analysis`) |
 
 Never modify live campaign budgets, bids, or publisher blocklists without authorization. Separate *observed network data* from *proposed changes*.
 

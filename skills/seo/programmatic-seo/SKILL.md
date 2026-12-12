@@ -41,7 +41,7 @@ Read root `{project}.md` when present and load only relevant modules; otherwise 
 ## Phased rollout and GSC pruning
 
 - **Pilot before scale**: never dump thousands of untested URLs on Day 1. Launch a controlled pilot batch (e.g., 50–100 representative URLs) inside a dedicated sub-sitemap, observe GSC Page Indexing (`Crawled - currently not indexed` vs. indexed) and impressions for 4–6 weeks, and scale only after the pattern validates.
-- **Prune dead weight**: weak, unindexed, zero-impression URLs depress site-level quality evaluation and waste crawl budget. Audit 90-day GSC impressions/clicks, unique substance ratio, and internal link support to triage URLs into **Keep**, **`noindex, follow`** (needed for user navigation/filters, not search), or **`404`/`410` removal** (use `301` only when a genuinely equivalent target exists).
+- **Prune dead weight**: weak, unindexed, zero-impression URLs depress site-level quality evaluation and waste crawl budget. Audit 90-day GSC impressions/clicks, unique substance ratio, and internal link support to triage URLs into **Keep**, **`noindex, follow`** (needed for user navigation/filters, not search—bearing in mind Google treats persistent `noindex, follow` pages as `noindex, nofollow` over time, so never depend on them as link-equity hubs), or **`404`/`410` removal** (use `301` only when a genuinely equivalent target exists).
 
 ## Deliverable
 

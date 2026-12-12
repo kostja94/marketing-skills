@@ -37,7 +37,7 @@ Design one master source at the highest needed resolution with layered vector/te
 
 | Channel / Format | Ratio & Target Size | Safe-Zone Guidance |
 |------------------|---------------------|--------------------|
-| **Meta / Instagram Feed** | `4:5` (1080x1350; 1440x1800 ads) or `1:1` (1080x1080) | Keep critical text and logos inside the central `1080x1080` square for grid crops. |
+| **Meta / Instagram Feed** | `4:5` (1080x1350; 1440x1800 ads) or `1:1` (1080x1080) | Center critical text and logos inside both the `4:5` feed frame and `3:4` (`1012x1350`) Instagram profile grid safe zones (do not rely on legacy `1:1` grid crops alone). |
 | **Stories / Reels (`9:16`)** | `9:16` (1080x1920) | Reserve ~250px top, ~640px bottom, and ~65px sides clear of overlays, captions, and CTAs. |
 | **LinkedIn Feed & Carousels** | `1.91:1` (1200x627), `1:1` (1200x1200), `4:5` (1080x1350) | Use `1:1` or `4:5` PDF document slides for carousels; keep banner text inside the center 60%. |
 | **Pinterest Pins** | `2:3` (1000x1500) standard; `9:16` (1080x1920) video | Avoid exceeding `1:2.1` height cutoff; leave ~270px top and ~790px bottom clear on `9:16`. |

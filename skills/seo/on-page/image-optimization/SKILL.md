@@ -54,9 +54,9 @@ Inspect initial server HTML for `<img src>` presence, confirm `width`/`height`, 
 
 ## Primary references
 
-- Google Search Central — Google Images SEO best practices: https://developers.google.com/search/docs/appearance/google-images
-- Google Search Central — Image sitemaps: https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps
-- Google Search Central — Google Discover and your website: https://developers.google.com/search/docs/appearance/google-discover
+- [Google Search Central — Google Images SEO best practices](https://developers.google.com/search/docs/appearance/google-images)
+- [Google Search Central — Image sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps)
+- [Google Search Central — Google Discover and your website](https://developers.google.com/search/docs/appearance/google-discover)
 
 ## Related Skills
 

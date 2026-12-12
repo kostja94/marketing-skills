@@ -44,11 +44,11 @@ Deliver an audit separating **observed** identity inconsistencies across site an
 
 ## Primary references
 
-- Google Support — About Knowledge Panels: https://support.google.com/knowledgepanel/answer/9163198
-- Google Support — Update your Google Knowledge Panel: https://support.google.com/knowledgepanel/answer/7534842
-- Google Search Central — Organization structured data: https://developers.google.com/search/docs/appearance/structured-data/organization
-- Google Search Central — ProfilePage structured data: https://developers.google.com/search/docs/appearance/structured-data/profile-page
-- Wikidata — Notability policy: https://www.wikidata.org/wiki/Wikidata:Notability
+- [Google Support — About Knowledge Panels](https://support.google.com/knowledgepanel/answer/9163198)
+- [Google Support — Update your Google Knowledge Panel](https://support.google.com/knowledgepanel/answer/7534842)
+- [Google Search Central — Organization structured data](https://developers.google.com/search/docs/appearance/structured-data/organization)
+- [Google Search Central — ProfilePage structured data](https://developers.google.com/search/docs/appearance/structured-data/profile-page)
+- [Wikidata — Notability policy](https://www.wikidata.org/wiki/Wikidata:Notability)
 
 ## Related Skills
 

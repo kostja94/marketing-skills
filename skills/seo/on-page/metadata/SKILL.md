@@ -1,6 +1,6 @@
 ---
 name: page-metadata
-description: When the user wants a full-page metadata audit or implementation across discovery, search intent, title, description, canonical, robots, hreflang, Open Graph, Twitter Cards, code or CMS changes, build validation, rendered HTML, production verification, localization, or post-release observation. Also use for "metadata audit," "sitewide meta optimization," "metadata implementation," "meta robots," "hreflang," "viewport," or "charset." For an isolated title, description, heading, Open Graph, or Twitter Card task, use its specialist skill directly.
+description: "Runs end-to-end metadata audits and implementation across titles, descriptions, canonicals, robots, hreflang, and social tags. For isolated tag edits use title-tag, meta-description, open-graph, or twitter-cards."
 metadata:
   version: 2.0.0
 ---
@@ -8,8 +8,6 @@ metadata:
 # SEO On-Page: Page Metadata
 
 Orchestrates the complete metadata lifecycle. It owns scope, routing, implementation, validation, and delivery; specialist skills own their individual writing and tag rules.
-
-**When invoking**: On first use, briefly state the scope and which specialist skills are needed. Then work from current production evidence and the real source of truth rather than producing a detached copy sheet.
 
 ## Ownership and boundaries
 

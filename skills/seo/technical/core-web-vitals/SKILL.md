@@ -34,7 +34,7 @@ Google evaluates Core Web Vitals from real-user **CrUX** field data at the **75t
 
 ## LCP, INP, and CLS remediation levers
 
-- **LCP (`<=2.5s`)**: Reduce **TTFB** (`<=800ms` via edge caching, CDN, or static/ISR routes). Ensure the LCP hero image or text block is present in initial server HTML (**rendering-strategies**), add `fetchpriority="high"` (or `<link rel="preload" as="image" fetchpriority="high">` when discovered late via CSS/JS), never set `loading="lazy"` on above-the-fold LCP media, inline critical CSS / defer non-critical styles, and serve AVIF/WebP via **image-optimization**.
+- **LCP (`<=2.5s`)**: Reduce **TTFB** (`<=800ms` via edge caching, CDN, or static/ISR routes). Ensure the LCP hero image or text block is present in initial server HTML (**rendering-strategies**), add `fetchpriority="high"` (or `<link rel="preload" as="image" imagesrcset="..." imagesizes="..." fetchpriority="high">` for responsive hero `srcset` assets discovered late via CSS/JS, avoiding duplicate fixed-`href` preloads), never set `loading="lazy"` on above-the-fold LCP media, inline critical CSS / defer non-critical styles, and serve AVIF/WebP via **image-optimization**.
 - **INP (`<=200ms`)**: Profile **Long Animation Frames (LoAF)** to isolate slow event callbacks and main-thread scripts (`>50ms` tasks). Break up heavy synchronous work with `scheduler.yield()` (or fallback yielding) and framework concurrent transitions (`useTransition`), defer or facade heavy third-party widgets, and batch DOM reads/writes to avoid forced layout thrashing.
 - **CLS (`<=0.1`)**: Set explicit `width`/`height` attributes or CSS `aspect-ratio` on all images, videos, and iframes. Reserve `min-height` containers for async ads, banners, and consent dialogs. Use `font-display: swap` or `optional` with fallback metric matching, and animate only compositor properties (`transform`, `opacity`) instead of `top`/`left`/`width`.
 
@@ -44,11 +44,11 @@ Inspect **GSC Core Web Vitals** URL-group reports (`Open Analytics`), **PageSpee
 
 ## Primary references
 
-- web.dev — Web Vitals overview: https://web.dev/articles/vitals
-- web.dev — Optimize Largest Contentful Paint (LCP): https://web.dev/articles/optimize-lcp
-- web.dev — Optimize Interaction to Next Paint (INP): https://web.dev/articles/optimize-inp
-- web.dev — Optimize Cumulative Layout Shift (CLS): https://web.dev/articles/optimize-cls
-- Google Search Central — Understanding page experience: https://developers.google.com/search/docs/appearance/page-experience
+- [web.dev — Web Vitals overview](https://web.dev/articles/vitals)
+- [web.dev — Optimize Largest Contentful Paint (LCP)](https://web.dev/articles/optimize-lcp)
+- [web.dev — Optimize Interaction to Next Paint (INP)](https://web.dev/articles/optimize-inp)
+- [web.dev — Optimize Cumulative Layout Shift (CLS)](https://web.dev/articles/optimize-cls)
+- [Google Search Central — Understanding page experience](https://developers.google.com/search/docs/appearance/page-experience)
 
 ## Related Skills
 

@@ -29,7 +29,7 @@ Negative boundaries:
 | Platform | Paid Surface & Model | Key 2025-2026 Platform Constraint |
 |----------|----------------------|----------------------------------|
 | **G2** | Sponsored Profiles, G2 Ads / Clicks (CPC or contract), Buyer Intent audiences | Sponsored Profiles add custom CTAs and suppress competitor ads on your profile; Buyer Intent distinguishes `profile`, `category`, `compare`, and `ad` signals |
-| **Capterra / Gartner Digital Markets** | Shared CPC auction across Capterra, GetApp, and Software Advice | Automated monthly pacing can distribute broad clicks across sister sites; review contract notice windows and click-dispute deadlines |
+| **Capterra / GetApp / Software Advice (`my.G2`)** | Unified software marketplace stack alongside G2 following G2's Feb 2026 acquisition from Gartner Digital Markets | Consolidate review harvesting, billing contracts, and click-dispute windows under `my.G2` while still checking automated pacing across sister properties |
 | **Shopify App Store** | First-price CPC auction in Search, Category, and Homepage (`Sponsored` badge) | App, placement, and plan-based targeting are immutable after campaign creation; duplicate into a new campaign to change them |
 | **Product Hunt** | Self-serve leaderboard display and managed newsletter sponsorships (`PROMOTED` badge) | Paid promotion cannot buy organic 24-hour launch ranking; Momentum/Premium tiers require an active product page |
 | **AWS Marketplace & Chrome Web Store** | No native self-serve search ad auction | Use AMMP promotional media, AWS GTM/MDF co-marketing, or CWS Established Publisher compliance (CWS retired the manual Featured badge) |

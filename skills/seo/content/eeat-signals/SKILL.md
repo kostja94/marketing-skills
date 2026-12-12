@@ -32,7 +32,7 @@ E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) reflects how
 | **Authoritativeness** | Independent recognition by peers and primary institutions | Verifiable `sameAs` profiles, academic/industry citations, earned digital PR |
 | **Trustworthiness** | Transparency, accuracy, and user-safe disclosures | Primary-source citations, clear ownership/contact info, HTTPS, honest disclosures |
 
-- Apply elevated **YMYL** scrutiny whenever inaccuracies could harm health, financial stability, legal standing, safety, or civic trust: require qualified human review, primary institutional citations, visible `lastReviewed`/`dateModified` governance, and removal of speculative claims.
+- Apply elevated **YMYL** scrutiny whenever inaccuracies could harm health, financial stability, legal standing, safety, or civic trust: require qualified human review, primary institutional citations, visible publication/review dates aligned with `WebPage.lastReviewed` / `Article.dateModified` JSON-LD (**schema-markup**), and removal of speculative claims.
 
 ## Verifiable experience and compliance rules
 
@@ -49,7 +49,7 @@ E-E-A-T (Experience, Expertise, Authoritativeness, Trustworthiness) reflects how
 ## Verification and deliverable
 
 1. Inspect rendered article and author pages on desktop and mobile to confirm visible bylines, role labels, disclosures, and bio links match the underlying author record without empty placeholders.
-2. Verify that every external `sameAs` profile and inline citation resolves to a credible primary source, and validate `Article`/`ProfilePage`/`Person` JSON-LD using Google's Rich Results Test (`https://search.google.com/test/rich-results`).
+2. Verify that every external `sameAs` profile and inline citation resolves to a credible primary source, and validate `Article`/`ProfilePage`/`Person`/`WebPage` JSON-LD using both **Schema Markup Validator** (`https://validator.schema.org`) and **Google Rich Results Test** (`https://search.google.com/test/rich-results`) so non-rich properties like `lastReviewed` and author entity links are checked.
 3. Structure the audit or implementation report into four explicit sections:
    - **Observed**: Live pages, bylines, citations, disclosures, and markup actually inspected.
    - **Inferred**: E-E-A-T gaps, role ambiguities, or YMYL exposure deduced from observed structure.

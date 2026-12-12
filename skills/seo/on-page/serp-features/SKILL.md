@@ -49,11 +49,11 @@ Deliver an audit separating **observed** SERP modules and GSC appearance data, *
 
 ## Primary references
 
-- Google Search Central — Visual Elements Gallery: https://developers.google.com/search/docs/appearance/visual-elements-gallery
-- Google Search Central — Search Gallery: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
-- Google Search Central — AI features and your website: https://developers.google.com/search/docs/appearance/ai-features
-- Google Search Central — Featured snippets: https://developers.google.com/search/docs/appearance/featured-snippets
-- Google Search Console — Performance report: https://support.google.com/webmasters/answer/7576553
+- [Google Search Central — Visual Elements Gallery](https://developers.google.com/search/docs/appearance/visual-elements-gallery)
+- [Google Search Central — Search Gallery](https://developers.google.com/search/docs/appearance/structured-data/search-gallery)
+- [Google Search Central — AI features and your website](https://developers.google.com/search/docs/appearance/ai-features)
+- [Google Search Central — Featured snippets](https://developers.google.com/search/docs/appearance/featured-snippets)
+- [Google Search Console — Performance report](https://support.google.com/webmasters/answer/7576553)
 
 ## Related Skills
 

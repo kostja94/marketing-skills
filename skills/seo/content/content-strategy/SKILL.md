@@ -48,7 +48,7 @@ metadata:
 
 ## Verification and deliverable
 
-- **Pre-delivery checks**: Inspect Search Console query-to-URL overlap (`site:domain.com "keyword"` and Performance query filters), crawl status codes for `301`/`404`/`410` chains and orphan URLs, and verify each brief has a unique canonical target and >= 2 planned inlinks.
+- **Pre-delivery checks**: Inspect Search Console Performance query filters and URL Inspection / Page Indexing reports for query-to-URL overlap (use `site:domain.com "keyword"` strictly as a rough editorial discovery aid, never as an indexation gate), check crawl status codes for `301`/`404`/`410` chains and orphan URLs, and verify each brief has a unique canonical target and >= 2 planned inlinks.
 - **Deliverable table**: Output a prioritized roadmap (`Topic/Query | Intent | Lifecycle Action | Target URL | Pillar | SERP Gap / Information Gain | Inlinks | Status`).
 - **Evidence separation**: Label all findings clearly as **observed** (from crawl, analytics, or live SERP checks), **inferred** (derived from cluster patterns), **proposed** (recommended briefs or redirects), or **unverified** (assumptions lacking live Search Console or crawl data).
 

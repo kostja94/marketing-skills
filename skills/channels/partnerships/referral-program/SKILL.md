@@ -40,7 +40,7 @@ metadata:
 ## Anti-fraud guardrails and FTC compliance
 
 - **Self-referral and abuse checks**: Block normalized email aliases (`+` tags), shared payment fingerprints, overlapping IP/device velocity spikes, and disposable email domains; enforce per-user reward caps and cooldowns.
-- **FTC Endorsement Guides (16 CFR Part 255)**: Referral incentives create a material connection. Any public share, social post, or pre-populated invite template must include clear, conspicuous disclosure (e.g., `#Ad`, `#PaidPartner`, or "I earn credit if you sign up") placed before truncation and delivered both visually and audibly in video.
+- **FTC & UK ASA/CMA disclosure (16 CFR Part 255 & CAP Code)**: Referral incentives create a material connection. Any public share, social post, or pre-populated invite template must include clear, conspicuous disclosure upfront before truncation (e.g., `"#Ad"`, `"Ad"`, `"#PaidPartner"`, or `"I earn credit if you sign up"`—never ambiguous labels like `"Partner"` or `"Collab"` alone) and deliver disclosures both visually and audibly in video.
 - **Brand oversight and privacy**: Document disclosure obligations in program terms, spot-check public advocate channels, avoid automated messaging to non-opted-in contacts, and gate cash payouts on regional tax and privacy compliance.
 
 ## Verification and deliverable

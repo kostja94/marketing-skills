@@ -136,7 +136,7 @@ When a build or preview server is available, verify serialized `<script type="ap
 
 ```ts
 // Extract all JSON-LD nodes from initial server HTML and assert cardinality + parity
-const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)];
+const scripts = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
 const nodes = scripts.flatMap((m) => {
   const parsed = JSON.parse(m[1]!);
   return Array.isArray(parsed["@graph"]) ? parsed["@graph"] : Array.isArray(parsed) ? parsed : [parsed];

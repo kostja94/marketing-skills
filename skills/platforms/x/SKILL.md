@@ -31,12 +31,12 @@ X's `For You` feed uses a multi-stage retrieval and transformer ranking pipeline
 
 - **Standard vs. long-form posts**: Standard posts cap at 280 characters (all URLs count as 23 characters via `t.co`); X Premium expands post capacity up to 25,000 characters. Front-load the hook in the first 1-2 lines before fold truncation.
 - **Threads**: Use 3-6 connected posts (`1/N`) when breaking down workflows or teardowns. Lead with a standalone hook (avoid generic "A thread:" openers), keep each post scannable on one idea, and end with an open question or summary CTA.
-- **X Articles**: Available to eligible X Premium / verified organization tiers for rich-formatted long-form publishing (headings, lists, inline images, up to 100,000 characters, no inline video). Publish flagship essays natively on X to capture dwell time, then quote-post key excerpts into the feed.
+- **X Articles**: Available to eligible X Premium / verified organization tiers for rich-formatted long-form publishing (headings, lists, inline images, and embedded videos/posts, up to 100,000 characters). Publish flagship essays natively on X to capture dwell time, then quote-post key excerpts into the feed.
 - **Founder build-in-public**: Share real shipping changelogs, architectural trade-offs, customer problem discoveries, and honest lessons. Keep metrics grounded in **observed** first-party numbers and disclose product affiliation clearly.
 
 ## Media specs, API limits, and compliance
 
-- **Native media**: Upload crisp 16:9 (`1200x675`) or `1:1` images (up to 4 images per post, max 5 MB each; GIFs up to 15 MB; avoid mixing images and video in one API post). Native video outperforms text-only posts when completion rate is high; keep clips focused and captioned for muted autoplay. Always populate descriptive alt text (up to 420 characters).
+- **Native media**: Upload crisp 16:9 (`1200x675`) or `1:1` images (up to 4 images per post, max 5 MB each; GIFs up to 15 MB; avoid mixing images and video in one API post). Native video outperforms text-only posts when completion rate is high; keep clips focused and captioned for muted autoplay. Always populate descriptive alt text (up to 1,000 characters on X; keep concise `<= 420` chars when cross-posting).
 - **X API v2 publishing**: Programmatic posting uses OAuth 2.0 user context (`tweet.write`, `media.write`) with chunked upload (`POST /2/media/upload` `INIT`/`APPEND`/`FINALIZE`, polling `STATUS` for video) followed by `POST /2/tweets`. Chain threads via `reply.in_reply_to_tweet_id` and respect pay-per-use credit pricing and rate limits.
 - **Paid partnership disclosure**: Toggle X's native **Paid Partnership** content disclosure flag in the composer (or via `...` -> **Add content disclosure** post-publish) for any compensated, gifted, or affiliate promotion to satisfy FTC and X rules. Never use automated reply pods or spam workflows.
 
@@ -50,10 +50,10 @@ Before finalizing copy or scheduling payloads, run these checks:
 
 ## Primary references
 
-- https://help.x.com/en/using-x/articles
-- https://help.x.com/en/rules-and-policies/paid-partnerships
-- https://docs.x.com/x-api/posts
-- https://github.com/xai-org/x-algorithm
+- [X Help Center: About X Articles](https://help.x.com/en/using-x/articles)
+- [X Rules & Policies: Paid Partnerships Disclosure](https://help.x.com/en/rules-and-policies/paid-partnerships)
+- [X API v2: Posts Reference](https://docs.x.com/x-api/posts)
+- [xAI: X Feed Ranking Algorithm (`x-algorithm`)](https://github.com/xai-org/x-algorithm)
 
 ## Related Skills
 

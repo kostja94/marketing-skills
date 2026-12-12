@@ -1,6 +1,6 @@
 ---
 name: heading-structure
-description: When the user wants to write or optimize H1-H6, fix heading hierarchy, improve content structure, rewrite an H1, or align headings with page intent. This skill owns actual heading changes; page-metadata may only check and report metadata-to-heading alignment.
+description: "Writes and audits H1-H6 headings, hierarchy, and page-intent alignment. Owns heading changes; page-metadata may only check heading alignment."
 metadata:
   version: 2.1.0
 ---
@@ -8,8 +8,6 @@ metadata:
 # SEO On-Page: Heading Structure
 
 Guides heading (H1-H6) optimization for SEO and content structure.
-
-**When invoking**: On **first use**, if helpful, open with 1-2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
 
 ## Scope (On-Page SEO)
 
@@ -83,7 +81,9 @@ H1 (page title)
 - **H2-H6** outline for content
 - **Hierarchy** check
 - **Reuse and specificity**: identify shared page-family headings and content-specific overrides; flag only misleading repetition or unsupported claims
-- **References**: [Google headings](https://developers.google.com/search/docs/appearance/title-link)
+## Primary references
+
+- [Google: title links](https://developers.google.com/search/docs/appearance/title-link)
 
 ## Related Skills
 

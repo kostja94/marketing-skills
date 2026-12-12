@@ -36,7 +36,7 @@ Do not invent static pickup rates, wire pricing, or guaranteed backlink counts. 
 
 ## Disclosure and link compliance
 
-- **FTC transparency (16 CFR Part 255 & Native Advertising)**: Clearly label any paid placement, sponsored editorial, or affiliate/material connection upfront (`Advertisement`, `Paid Ad`, or `Sponsored`) before the reader engages; never disguise commercial promotions as independent reporting.
+- **FTC & UK ASA/CMA transparency (16 CFR Part 255 & CAP Code)**: Clearly label any paid placement, sponsored editorial, or affiliate/material connection upfront before engagement (`"Ad"`, `"#ad"`, `"Advertisement"`, or `"Sponsored"`—with UK ASA/CMA requiring an explicit upfront `"Ad"` / `"#ad"` before fold or "read more"); never disguise commercial promotions as independent reporting.
 - **Google link spam compliance**: Earned editorial links require no `rel` attribute, while paid placements, advertorials, or compensated PR integrations must carry `rel="sponsored"` (or `rel="nofollow"`). Avoid anchor-text-stuffed press-release syndication or paid dofollow link schemes.
 
 ## Verification and deliverable
@@ -48,11 +48,11 @@ Do not invent static pickup rates, wire pricing, or guaranteed backlink counts. 
 
 ## Primary references
 
-- Google Search Central — Spam policies (Link spam): https://developers.google.com/search/docs/essentials/spam-policies
-- Google Search Central — Qualify outbound links: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
-- Google Search Central — Article structured data: https://developers.google.com/search/docs/appearance/structured-data/article
-- Google Search Central — Create a News Sitemap: https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap
-- FTC — Native Advertising: A Guide for Businesses: https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses
+- [Google Search Central — Spam policies (Link spam)](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Google Search Central — Qualify outbound links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
+- [Google Search Central — Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article)
+- [Google Search Central — Create a News Sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap)
+- [FTC — Native Advertising: A Guide for Businesses](https://www.ftc.gov/business-guidance/resources/native-advertising-guide-businesses)
 
 ## Related Skills
 

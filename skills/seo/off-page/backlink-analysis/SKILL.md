@@ -37,14 +37,14 @@ metadata:
 
 - **Default stance**: Google's automated systems (SpamBrain) neutralize most routine low-quality or spammy links without site penalties; Microsoft retired the Bing Webmaster Tools disavow tool and API in October 2023. Do not preemptively disavow ordinary scrapers or weak organic links—over-disavowing can discard valid equity.
 - **Trigger criteria**: Prepare a Google disavow file only when **both** conditions hold: (1) a considerable volume of artificial or manipulative links exists and removal outreach cannot eliminate them, and (2) those links have caused or are likely to cause a GSC Manual Action.
-- **Disavow `.txt` rules**: Plain text in UTF-8 or 7-bit ASCII; one URL or `domain:example.com` per line (path-level `domain:` directives are invalid); `#` comments for audit rationale; max 2,048 characters per URL, 100,000 lines, and 2 MB. Uploading replaces the previous disavow list entirely, and disavowed URLs continue appearing in the GSC Links report.
+- **Disavow `.txt` rules**: Plain text in UTF-8 or 7-bit ASCII; one exact URL (`http://` or `https://` required) or `domain:example.com` (bare hostname only—no scheme, no path, no spaces, and omit `www.` unless targeting that exact subdomain alone) per line; `#` comments for audit rationale; max 2,048 characters per URL, 100,000 lines, and 2 MB. Uploading replaces the previous disavow list entirely, and disavowed URLs continue appearing in the GSC Links report.
 
 ## Verification and deliverable
 
 Run a local syntax/limit check on any staged disavow file before human review and upload:
 
 ```bash
-python -c "p='disavow.txt'; b=open(p,'rb').read(); lines=b.decode('utf-8').splitlines(); assert len(b)<=2*1024*1024 and len(lines)<=100000; bad=[l for l in lines if l and not l.startswith('#') and (len(l)>2048 or not (l.startswith(('http://','https://','domain:'))))]; print('lines:', len(lines), 'bad:', bad)"
+python -c "import re; p='disavow.txt'; b=open(p,'rb').read(); lines=b.decode('utf-8').splitlines(); assert len(b)<=2*1024*1024 and len(lines)<=100000; dom=re.compile(r'^domain:[a-z0-9.-]+\.[a-z]{2,}$', re.I); url=re.compile(r'^https?://[^\s/$.?#].[^\s]*$', re.I); bad=[l for l in lines if l.strip() and not l.startswith('#') and (len(l)>2048 or not (dom.match(l) or url.match(l)))]; print('lines:', len(lines), 'bad:', bad)"
 ```
 
 Structure the audit report into four explicit buckets:

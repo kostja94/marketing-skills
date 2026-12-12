@@ -1,6 +1,6 @@
 ---
 name: pinterest-posts
-description: Creates and optimizes organic Pinterest Pins, board taxonomy, Rich Pin metadata readiness, and seasonal schedules for visual search. Use when planning Pins, Pin copy, or board SEO; for asset specs or paid ads, use visual-content or display-ads.
+description: "Creates and optimizes organic Pinterest Pins, board taxonomy, Rich Pin metadata readiness, and seasonal schedules for visual search. For asset specs use visual-content; for paid Promoted Pins and channel mix use paid-ads-strategy or display-ads."
 metadata:
   version: 2.0.0
 ---
@@ -16,7 +16,7 @@ metadata:
 | Organic Pin copy, keywords, board taxonomy | **pinterest-posts** | Titles, descriptions, alt text, board/section mapping, seasonal timing |
 | Visual asset design and cross-channel specs | **visual-content** | Multi-platform sizing, layout templates, asset production |
 | HTML `og:` and structured data for Rich Pins | **open-graph**, **schema-markup** | Page-level Product, Recipe, and Article metadata tags |
-| Paid Promoted Pins and shopping campaigns | **display-ads** | Ad spend, bidding, targeting, and campaign budgets |
+| Paid Promoted Pins, shopping campaigns & cross-channel ad mix | **paid-ads-strategy**, **display-ads** | Ad spend, bidding, targeting, and campaign budgets |
 | OG link-preview images (`1200x630`) | [Social Cards Skills](https://github.com/kostja94/social-cards-skills) (`og-image-generator`) | Standard link cards (separate from `2:3` vertical Pin creatives) |
 | Pin traffic attribution and analytics | [Open Analytics](https://github.com/kostja94/open-analytics) (`traffic-analysis`) | Referral measurement and conversion tracking |
 
@@ -67,5 +67,5 @@ Present outputs clearly separated into: **observed** (existing site metadata, cr
 - **open-graph**: Website `og:` metadata tags required for Rich Pin syncing
 - **schema-markup**: Structured JSON-LD Product, Recipe, and Article data for Rich Pins
 - **keyword-research**: Search demand discovery to feed Pin titles and board taxonomy
-- **display-ads**: Promoted Pins, shopping ads, and paid campaign management
+- **paid-ads-strategy**, **display-ads**: Cross-channel paid strategy, Promoted Pins, and shopping campaigns
 - [Social Cards Skills](https://github.com/kostja94/social-cards-skills) (`og-image-generator`): `1200x630` link-preview card generation

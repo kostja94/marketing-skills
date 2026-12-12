@@ -7,9 +7,9 @@ metadata:
 
 # Competitor Research
 
-Guides competitor research for SEO, content, backlinks, and positioning. Use when planning content, auditing articles, building links, or evaluating market position.
+> Read root `{project}.md` first if present to align with target markets, positioning, product facts, and verified claims.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
+Guides competitor research for SEO, content, backlinks, and positioning. Use when planning content, auditing articles, building links, or evaluating market position. Never fabricate competitor pricing, traffic metrics, customer quotes, or capability claims, and distinguish **observed** evidence from **inferred** positioning gaps and **unverified** third-party estimates.
 
 For marketing engagements, lead with the content and distribution view. Use product comparisons to identify meaningful differences and claims the client can support. For a positioning or replacement question, lead with the product view. Use [research workflow](references/research-workflow.md) to select the evidence, follow discoveries and assemble the final report. The SEO and backlink methods below are optional modules selected by scope.
 
@@ -75,8 +75,8 @@ Record the store and locale, host, listing URL or stable ID, publisher, workflow
 
 When analyzing or auditing a single article, use this lightweight workflow to obtain competitor articles:
 
-1. **Obtain URLs**: From the user, relevant Contextus competitor or content modules, or web search for `"[target keyword]"` to find top-ranking pages
-2. **Fetch content**: Use mcp_web_fetch or WebSearch to fetch 2–3 top-ranking pages
+1. **Obtain URLs**: From the user, root `{project}.md`, or web search for `"[target keyword]"` to find top-ranking pages
+2. **Fetch content**: Fetch 2–3 top-ranking pages via HTTP fetch or search inspection
 3. **Analyze**: Word count, H2 structure, keyword placement, content gaps, CTA, schema
 4. **Output**: Competitor URLs, brief structure comparison, content gaps, length target, keyword opportunities
 
@@ -137,6 +137,11 @@ See **pricing-strategy**, `alternatives-page-generator` (Pagina).
 | Marketing & Messaging | Value prop, target audience, key channels |
 | Gaps & Opportunities | Gap, opportunity, priority |
 | Prioritized Recommendations | Recommendation, impact, effort, owner |
+
+## Primary references
+
+- [Google Search Central: Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [FTC Consumer Reviews and Testimonials Rule (16 CFR Part 465)](https://www.ecfr.gov/current/title-16/part-465)
 
 ## Related Skills
 

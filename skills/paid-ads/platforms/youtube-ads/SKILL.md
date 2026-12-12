@@ -26,7 +26,7 @@ metadata:
 
 ## Campaign architecture and ad formats
 
-- **Demand Gen (successor to Video Action Campaigns):** Legacy Video Action Campaigns (VAC) ceased new creation in April 2025, began auto-upgrading in July 2025, and completed forced migration by April 2026 (incompatible campaigns migrated paused). Build conversion-driven video under **Demand Gen**, pairing video and image/carousel assets across YouTube (including Shorts), Discover, and Gmail. Note that Demand Gen optimizes across multi-surface inventory and does not allow isolating Shorts-only delivery manually; verify that legacy shared budgets, lead-form assets, and new-customer goals carried over if auditing a migrated campaign.
+- **Demand Gen (successor to Video Action Campaigns):** Legacy Video Action Campaigns (VAC) ceased new creation in April 2025, began auto-upgrading in July 2025, and completed forced migration by April 2026 (incompatible campaigns migrated paused). Build conversion-driven video under **Demand Gen**, pairing video and image/carousel assets across YouTube (including Shorts), Discover, and Gmail. Use Demand Gen's ad-group level channel controls when isolating **YouTube Shorts** (or In-Stream, In-Feed, Discover, and Gmail) into separate creative and bidding cells, and verify that legacy shared budgets, lead-form assets, and new-customer goals carried over if auditing a migrated campaign.
 - **Format selection by objective:**
   - **Skippable In-Stream:** 12s+ video skippable after 5s; use for broad reach, consideration, or View-to-action setups with strong 5s hooks.
   - **Non-Skippable In-Stream:** Up to 15s (or 20s in select markets) non-skippable; use when guaranteed full-message delivery justifies higher CPM friction.

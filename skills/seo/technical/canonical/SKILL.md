@@ -14,7 +14,7 @@ metadata:
 | Concern | Owner |
 | --- | --- |
 | Preferred URL selection, duplicate clusters, `www`/apex & `HTTP`/`HTTPS` consolidation, canonical signals | **canonical-tag** |
-| Human-readable slug and URL path taxonomy design | **url-structure** |
+| Human-readable folder taxonomy and per-page slug wording | **url-structure**, **url-slug-generator** |
 | Multilingual URL relationships and reciprocal `hreflang` alignment | **localization-strategy** |
 | Multi-hop redirect cleanup, pagination links, faceted crawl budget | **site-crawlability** |
 | Page-level `noindex`, `X-Robots-Tag`, and soft-404 triage | **indexing** |
@@ -46,7 +46,7 @@ Google weighs canonical signals from strongest to weakest: **3xx permanent redir
 | **Default doc & Extension** | `/index.html`, `/guide.html` | Maps 1:1 to preferred `/guide` (never mass-redirected to homepage) |
 | **Case & Tracking params** | `/Guide` vs `/guide`, `?utm_*`, `?gclid` | Equivalent routes normalize cleanly; attribution intact, clean canonical |
 
-Common failure modes: placing `<link rel="canonical">` inside `<body>` instead of `<head>` (ignored by Google), using relative URLs instead of absolute `https://` URLs, emitting multiple conflicting canonical tags from CMS + framework overlap, creating canonical chains/loops, and allowing preview domains (e.g., `*.vercel.app`) to index without redirect or `noindex`.
+Common failure modes: placing `<link rel="canonical">` inside `<body>` instead of `<head>` (ignored by Google), using relative URLs instead of absolute `https://` URLs, combining `noindex` with a `rel="canonical"` pointing to a different target URL (conflicting directives cause Google to ignore canonical consolidation), emitting multiple conflicting canonical tags from CMS + framework overlap, creating canonical chains/loops, and allowing preview domains (e.g., `*.vercel.app`) to index without redirect or `noindex`.
 
 ## Signal consistency, verification commands, and deliverable
 
@@ -54,21 +54,22 @@ Verify in **initial server HTML** (not only client-hydrated DOM) that redirects,
 
 ```bash
 curl -sIL https://example.com/target-path | grep -iE "^HTTP/|^location:|^link:"
-curl -sL https://example.com/target-path | grep -iE "rel=[\"']canonical[\"']"
+curl -sS https://example.com/target-path | grep -iE "rel=[\"']canonical[\"']"
 ```
+*(Inspect redirects hop-by-hop with `-sIL`; fetch the exact URL with `curl -sS` without `-L` when checking its own raw `<head>` so redirects do not mask missing self-canonicals.)*
 
 Cross-check User-declared vs. Google-selected canonical in GSC URL Inspection. Deliver findings separated into **observed** matrix tests, **inferred** signal conflicts, **proposed** layer-owned fixes (CDN/proxy for scheme+host, router for paths, metadata for tags), and **unverified** production/GSC items.
 
 ## Primary references
 
-- Google Search Central — Canonicalization overview: https://developers.google.com/search/docs/crawling-indexing/canonicalization
-- Google Search Central — Consolidate duplicate URLs: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
-- Google Search Central — Redirects and Google Search: https://developers.google.com/search/docs/crawling-indexing/301-redirects
-- Google Search Central — URL structure best practices: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- [Google Search Central — Canonicalization overview](https://developers.google.com/search/docs/crawling-indexing/canonicalization)
+- [Google Search Central — Consolidate duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Google Search Central — Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- [Google Search Central — URL structure best practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
 
 ## Related Skills
 
-- **url-structure** — human-readable hierarchy and slug conventions
+- **url-structure**, **url-slug-generator** — human-readable hierarchy, path taxonomy, and clean slug naming
 - **localization-strategy** — canonical and `hreflang` alignment across locales
 - **xml-sitemap** — canonical indexable URL inclusion
 - **indexing** — indexability, `noindex`, and soft-404 triage

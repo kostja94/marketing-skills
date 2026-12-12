@@ -43,7 +43,7 @@ Choose the motion that matches resources and timeline before producing assets:
 ## Verification and deliverable
 
 Before finalizing a plan or launch package, run concrete checks where applicable:
-1. Inspect live RSS headers and `<podcast:transcript>` URLs (`curl -sI <feed_or_vtt_url>`) for `200 OK` and valid `text/vtt` MIME delivery.
+1. Inspect live RSS headers and `<podcast:transcript>` URLs (`curl -sIL <feed_or_vtt_url>`) to follow any CDN redirects and confirm final `200 OK` status plus valid `text/vtt` MIME delivery.
 2. Validate `PodcastSeries` / `PodcastEpisode` JSON-LD on published show-note URLs and confirm transcript/video settings in Apple Podcasts Connect, Spotify for Creators, and YouTube Studio.
 3. Audit sponsorship scripts and clip cuts for audible + visual 16 CFR Part 255 disclosures and live vanity-URL redirects.
 

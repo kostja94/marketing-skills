@@ -40,7 +40,7 @@ Framework build chunks or deploy-parameter URLs (e.g., `/_next/static/`, `?dpl=`
 
 ## Noindex, X-Robots-Tag, and de-indexing workflow
 
-- **Directive selection**: Use `<meta name="robots" content="noindex,follow">` in HTML templates, and HTTP `X-Robots-Tag: noindex` for PDFs, non-HTML assets, or staging/preview hostnames at the CDN/edge layer. Use `noindex,follow` for conversion/utility endpoints (thank-you, internal search, low-value filters) and `noindex,nofollow` for login, admin, or private staging paths.
+- **Directive selection**: Use `<meta name="robots" content="noindex,follow">` in HTML templates, and HTTP `X-Robots-Tag: noindex` for PDFs, non-HTML assets, or staging/preview hostnames at the CDN/edge layer. Use `noindex,follow` for conversion/utility endpoints (thank-you, internal search, low-value filters) and `noindex,nofollow` for login, admin, or private staging paths. Note that Google treats persistent long-term `noindex, follow` URLs as `noindex, nofollow` over time—never rely on `noindex, follow` pages as permanent internal-link equity hubs.
 - **3-step safe de-indexing order**: (1) remove the URL from XML sitemaps and return `noindex` (`meta` or `X-Robots-Tag`) on an accessible HTTP `200` response; (2) wait until GSC confirms de-indexing; (3) optionally disallow the path in `robots.txt` afterward. Never block a `noindex` page in `robots.txt` prematurely—crawlers must fetch the URL to read `noindex`.
 - **GSC Removals tool**: Provides temporary (~6-month) search hiding only; always pair it with permanent `noindex`, `404`/`410`, or authentication.
 
@@ -62,11 +62,11 @@ Cross-check with GSC URL Inspection (Live Test + Rendered HTML). Deliver finding
 
 ## Primary references
 
-- Google Search Central — Page Indexing report: https://support.google.com/webmasters/answer/7440203
-- Google Search Central — Block Search indexing with `noindex`: https://developers.google.com/search/docs/crawling-indexing/block-indexing
-- Google Search Central — Robots meta tag and `X-Robots-Tag` specifications: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
-- Google Search Central — Indexing API quickstart & eligibility: https://developers.google.com/search/apis/indexing-api/v3/quickstart
-- Google Search Central — HTTP status codes: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
+- [Google Search Central — Page Indexing report](https://support.google.com/webmasters/answer/7440203)
+- [Google Search Central — Block Search indexing with `noindex`](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [Google Search Central — Robots meta tag and `X-Robots-Tag` specifications](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)
+- [Google Search Central — Indexing API quickstart & eligibility](https://developers.google.com/search/apis/indexing-api/v3/quickstart)
+- [Google Search Central — HTTP status codes](https://developers.google.com/search/docs/crawling-indexing/http-network-errors)
 
 ## Related Skills
 

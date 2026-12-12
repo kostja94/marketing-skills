@@ -42,16 +42,17 @@ Pre-launch gate: confirm CML audio clearance, Spark Ads authorization codes and 
 
 ## Primary references
 
-- TikTok Business Help Center — Spark Ads: https://ads.tiktok.com/help/article/spark-ads
-- TikTok Business Help Center — Smart+ Campaigns: https://ads.tiktok.com/help/article/about-smart-plus-campaigns
-- TikTok Business Help Center — Events API & deduplication: https://ads.tiktok.com/help/article/events-api
-- TikTok Business Help Center — Commercial Music Library: https://ads.tiktok.com/help/article/commercial-music-library
-- TikTok Business Help Center — Commercial Content Disclosure: https://ads.tiktok.com/resources/help/article/about-the-content-disclosure-setting-for-creators
+- [TikTok Business Help Center: Spark Ads](https://ads.tiktok.com/help/article/spark-ads)
+- [TikTok Business Help Center: Smart+ Campaigns](https://ads.tiktok.com/help/article/about-smart-plus-campaigns)
+- [TikTok Business Help Center: Events API & Deduplication](https://ads.tiktok.com/help/article/events-api)
+- [TikTok Business Help Center: Commercial Music Library](https://ads.tiktok.com/help/article/commercial-music-library)
+- [TikTok Business Help Center: Commercial Content Disclosure](https://ads.tiktok.com/resources/help/article/about-the-content-disclosure-setting-for-creators)
 
 ## Related Skills
 
 - **tiktok-captions** — organic TikTok content, hooks, and Spark Ads source posts
 - **paid-ads-strategy** — cross-platform budget allocation and testing roadmap
-- **influencer-marketing** — creator sourcing, contracting, and whitelisting
+- **creator-program** — ambassador sourcing, Spark Ads licensing terms, and disclosure governance
+- **influencer-marketing** — creator campaign strategy, vetting, and partnership compliance
 - [Pagina](https://github.com/kostja94/pagina) (`landing-page-generator`) — post-click web conversion landing pages
 - [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`) — attribution, UTMs, and blended ROAS

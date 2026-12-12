@@ -29,14 +29,14 @@ Google indexes videos into Video Mode and video rich results **only when the vid
 ## HTML discovery, stable URLs, and thumbnails
 
 - **Standard HTML embeds**: Expose videos in initial server HTML using `<video>`, `<iframe>`, or `<embed>` tags without requiring click/swipe interactions or URL `#` fragments to mount the player.
-- **Stable URLs & thumbnails**: Serve `contentUrl`, `embedUrl`, and `thumbnailUrl` from non-expiring URLs (avoid short-TTL signed links that fail on recrawl). Keep the identical crawlable thumbnail URL (`>=60×30px`, opaque, supported image format) consistent across `<video poster>`, `VideoObject`, Open Graph (`og:video:image`), and video sitemaps.
+- **Stable URLs & thumbnails**: Serve `contentUrl`, `embedUrl`, and `thumbnailUrl` from non-expiring URLs (avoid short-TTL signed links that fail on recrawl). Keep the identical crawlable thumbnail URL (`>=60×30px`, opaque, supported image format) consistent across `<video poster>`, `VideoObject`, Open Graph (`og:image`), and video sitemaps.
 - **Video sitemaps**: Publish a `<video:video>` sitemap extension (paired with **xml-sitemap**) for large catalogs or JS-mounted players, ensuring sitemap titles, descriptions, and thumbnails match visible copy and schema.
 
 ## VideoObject schema, Key Moments, and controls
 
 - **VideoObject essentials**: Populate `name`, `thumbnailUrl`, and **`uploadDate`** (ISO 8601 with timezone), alongside `description`, ISO 8601 **`duration`** (e.g., `PT2M15S`), and stable **`contentUrl`** / **`embedUrl`** (hand JSON-LD templates and escaping to **schema-markup**).
 - **Key Moments & previews**: Provide explicit chapter timestamps via `Clip` markup or URL timestamp templates via `SeekToAction` (for YouTube embeds, add description timestamps via **youtube-seo**). Enable video previews and auto-detected key moments by letting Googlebot fetch `contentUrl` bytes; cap preview duration with `max-video-preview` robots meta or suppress via `nosnippet`.
-- **Live, expiration, and geo controls**: Add **`BroadcastEvent`** (`isLiveBroadcast`) for live streams (`LIVE` badge eligibility); retire expired videos via `404`/`noindex` or `expires` / `<video:expiration_date>`; restrict regions via `regionsAllowed` / `ineligibleRegion`.
+- **Live, expiration, and geo controls**: Add **`BroadcastEvent`** (`isLiveBroadcast`) for live streams (`LIVE` badge eligibility and Google Indexing API eligibility via **indexing**); retire expired videos via `404`/`noindex` or `expires` / `<video:expiration_date>`; restrict regions via `regionsAllowed` / `ineligibleRegion`.
 
 ## Verification and deliverable
 
@@ -44,15 +44,16 @@ Inspect initial server HTML for `<video>`/`<iframe>` presence, validate `VideoOb
 
 ## Primary references
 
-- Google Search Central — Video SEO best practices: https://developers.google.com/search/docs/appearance/video
-- Google Search Central — Video (`VideoObject`) structured data: https://developers.google.com/search/docs/appearance/structured-data/video
-- Google Search Central — Video sitemaps: https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
+- [Google Search Central — Video SEO best practices](https://developers.google.com/search/docs/appearance/video)
+- [Google Search Central — Video (`VideoObject`) structured data](https://developers.google.com/search/docs/appearance/structured-data/video)
+- [Google Search Central — Video sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps)
 
 ## Related Skills
 
 - **youtube-seo** — YouTube search, metadata, and chapter optimization
 - **video-marketing** — video format strategy and editorial planning
 - **schema-markup** — `VideoObject` and `BroadcastEvent` JSON-LD implementation
+- **indexing** — `BroadcastEvent` livestream Indexing API eligibility and `noindex` cleanup
 - **xml-sitemap** — sitemap index and `<video:video>` extension setup
 - **serp-features** — video feature evaluation across SERP layouts
 - [Open Analytics](https://github.com/kostja94/open-analytics) (`google-search-console`) — GSC Video indexing and enhancement monitoring

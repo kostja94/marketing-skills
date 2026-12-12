@@ -58,11 +58,11 @@ When running the browser-side Reddit Pixel alongside the server-side Conversions
 
 ## Primary references
 
-- https://business.reddithelp.com/s/article/Free-form-Ads
-- https://business.reddithelp.com/s/article/free-form-ad-specifications
-- https://business.reddithelp.com/s/article/Managing-ads-with-comments-on
-- https://business.reddithelp.com/s/article/Install-the-Reddit-Pixel-on-your-website
-- https://business.reddithelp.com/s/article/event-deduplication
+- [Reddit Business Help: Free-Form Ads](https://business.reddithelp.com/s/article/Free-form-Ads)
+- [Reddit Business Help: Free-Form Ad Specifications](https://business.reddithelp.com/s/article/free-form-ad-specifications)
+- [Reddit Business Help: Managing Ads with Comments On](https://business.reddithelp.com/s/article/Managing-ads-with-comments-on)
+- [Reddit Business Help: Install the Reddit Pixel on Your Website](https://business.reddithelp.com/s/article/Install-the-Reddit-Pixel-on-your-website)
+- [Reddit Business Help: Conversion Event Deduplication](https://business.reddithelp.com/s/article/event-deduplication)
 
 ## Related Skills
 

@@ -33,7 +33,7 @@ Explicit prohibitions: never cite unverified industry conversion rates, ROI mult
 ## Content QA, disclosure, and compliance
 
 - **Truthful endorsement baseline (16 CFR Part 255)**: Creators must reflect genuine product experience; brands remain liable for unsubstantiated claims, atypical results without typical-outcome context, and manipulated reviews.
-- **Clear and conspicuous disclosures**: Require plain-language disclosure (`#Ad`, `Paid Partnership`, or spoken equivalents) placed above the fold in captions and both visually and audibly in video. When a creator receives both a fee and affiliate commission, disclose both material connections.
+- **Clear and conspicuous disclosures**: Require plain-language upfront disclosure (`"#Ad"`, `"Ad"`, or spoken/on-screen equivalents placed before any fold or "read more"—satisfying both UK ASA/CMA CAP Code and FTC 16 CFR Part 255; avoid vague labels like `"Partner"` or `"Collab"` alone, and avoid standalone `"Sponsored"` in UK-targeted posts) both visually and audibly in video. When a creator receives both a fee and affiliate commission, disclose both material connections.
 - **Platform & synthetic checks**: Enforce native commercial-content toggles (TikTok Commercial Content Disclosure, YouTube Paid Promotion checkbox) and label AI-generated or synthetic avatar segments where applicable. Reject stock footage misrepresented as personal use or fabricated UI proof.
 
 ## Whitelisting and creative matrix testing

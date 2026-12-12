@@ -15,7 +15,7 @@ metadata:
 |---------|-------|
 | YouTube Search & Suggested metadata, CTR packaging, 30s hooks, chapters, Shorts funnels | **youtube-seo** |
 | Website-embedded video SEO, `VideoObject` schema, and video sitemaps | **video-optimization** |
-| YouTube paid video campaigns, bidding, and TrueView/Shorts ad creatives | **youtube-ads** |
+| YouTube paid video campaigns, bidding, and In-Stream, In-Feed, Shorts, and Demand Gen creatives | **youtube-ads** |
 | Full scriptwriting, narrative pacing, and multi-channel video distribution | **video-marketing** |
 | AI Overviews and cross-platform LLM citation optimization | **generative-engine-optimization** |
 | Cross-channel traffic attribution and analytics instrumentation | [Open Analytics](https://github.com/kostja94/open-analytics) (`analytics-tracking`, `traffic-analysis`) |
@@ -58,7 +58,7 @@ metadata:
 ## Related Skills
 
 - **video-optimization**: Website-embedded video SEO, `VideoObject` schema, and video sitemaps
-- **youtube-ads**: Paid YouTube campaigns, bidding, and TrueView/Shorts ad formats
+- **youtube-ads**: Paid YouTube campaigns, bidding, and In-Stream, In-Feed, Shorts, and Demand Gen formats
 - **video-marketing**: Full video script structure, narrative pacing, and distribution planning
 - **generative-engine-optimization**: Optimizing video transcripts and entities for AI Overview citations
 - **keyword-research**: Discovering search demand and query intent for video topics

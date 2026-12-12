@@ -47,10 +47,10 @@ Inspect GBP verification/suspension status, on-site NAP vs. `LocalBusiness` JSON
 
 ## Primary references
 
-- Google Business Profile Help — Tips to improve your local ranking on Google: https://support.google.com/business/answer/7091
-- Google Business Profile Help — Guidelines for representing your business on Google: https://support.google.com/business/answer/3038177
-- Google Search Central — LocalBusiness structured data: https://developers.google.com/search/docs/appearance/structured-data/local-business
-- Apple Business Connect: https://businessconnect.apple.com/
+- [Google Business Profile Help — Tips to improve your local ranking on Google](https://support.google.com/business/answer/7091)
+- [Google Business Profile Help — Guidelines for representing your business on Google](https://support.google.com/business/answer/3038177)
+- [Google Search Central — LocalBusiness structured data](https://developers.google.com/search/docs/appearance/structured-data/local-business)
+- [Apple Business Connect](https://businessconnect.apple.com/)
 
 ## Related Skills
 

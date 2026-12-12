@@ -1,7 +1,6 @@
 ---
 name: brand-visual-generator
 description: Defines and audits visual identity specifications—color tokens, typography pairing, logo clearspace, contrast accessibility, dark/light surfaces, and asset handoff—across web and slide/doc touchpoints. For brand positioning and voice, use branding.
-license: MIT
 metadata:
   version: 2.0.0
 ---

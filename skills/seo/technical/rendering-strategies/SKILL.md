@@ -54,17 +54,18 @@ Modern frameworks (Next.js App Router with React Server Components, Astro Island
 Compare unexecuted HTTP HTML against the live DOM and search index view:
 
 ```bash
-curl -sL -A "Mozilla/5.0" https://example.com/target-path | grep -E "<title>|rel=\"canonical\"|robots|<h1"
+curl -sSL -D - -o /dev/null https://example.com/target-path
+curl -sS -A "Mozilla/5.0" https://example.com/target-path | grep -E "<title>|rel=\"canonical\"|robots|<h1"
 ```
 
 Cross-check with Google Search Console URL Inspection (rendered HTML & screenshot) or headless Playwright DOM inspection. Deliver an audit separating **observed** layer-2 vs. layer-3 diffs, **inferred** root cause, **proposed** rendering/boundary changes, and **unverified** routes or behind-auth views.
 
 ## Primary references
 
-- Google Search Central — JavaScript SEO basics: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
-- Google Search Central — Fix Search-related JavaScript problems: https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript
-- Google Search Central — Dynamic rendering (deprecated): https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering
-- Next.js Documentation — Server & Client Components: https://nextjs.org/docs/app/getting-started/server-and-client-components
+- [Google Search Central — JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [Google Search Central — Fix Search-related JavaScript problems](https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript)
+- [Google Search Central — Dynamic rendering (deprecated)](https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering)
+- [Next.js Documentation — Server & Client Components](https://nextjs.org/docs/app/getting-started/server-and-client-components)
 
 ## Related Skills
 

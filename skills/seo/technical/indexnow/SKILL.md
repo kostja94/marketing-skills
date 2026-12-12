@@ -24,13 +24,13 @@ Negative boundaries: Do not fabricate crawl-speed uplifts, indexing percentages,
 
 - **Supported engines**: Microsoft Bing (and Bing-syndicated surfaces / Copilot grounding), Yandex, Naver, Seznam.cz, and Yep. Submitting to `https://api.indexnow.org/indexnow` (or `https://www.bing.com/indexnow`) propagates updates across participating engines.
 - **Google exclusion**: Google does not participate in IndexNow; handle Google discovery via **xml-sitemap** and **indexing**.
-- **API key rules**: 8-128 characters matching `[a-zA-Z0-9-]`. Store outside git (e.g., `INDEXNOW_KEY` env secret) and serve as plain UTF-8 text (exact key only, no HTML, BOM, or whitespace) at `https://{host}/{key}.txt` or a scoped `keyLocation`.
+- **API key rules & `keyLocation` scoping**: 8-128 characters matching `[a-zA-Z0-9-]`. Store outside git (e.g., `INDEXNOW_KEY` env secret) and serve as plain UTF-8 text (exact key only, no HTML, BOM, or whitespace) at `https://{host}/{key}.txt` or a custom `keyLocation`. A root key file covers all paths on that host; a subdirectory `keyLocation` (e.g., `https://{host}/blog/{key}.txt`) authorizes submissions **only for URLs under that path prefix** (`/blog/...`).
 
 ## Submission Architecture and SSOT Sync
 
 1. **Single URL (`GET`)**: Request `https://api.indexnow.org/indexnow?url={encoded_url}&key={key}&keyLocation={encoded_key_url}` for targeted page creation, major updates, or deletions (`404`/`410`).
 2. **Batch (`POST`)**: Send `Content-Type: application/json; charset=utf-8` with `{"host", "key", "keyLocation", "urlList": [...]}` capped at **<= 10,000 URLs per request**. Chunk larger sets and separate apex vs. subdomain hosts into distinct payloads.
-3. **SSOT alignment**: Import `urlList` from the same canonical configuration driving **xml-sitemap**—never maintain a separate hardcoded URL list. Filter to canonical `200` URLs on deploy and skip trivial edits to avoid rate limits.
+3. **SSOT diff sync (including deletions)**: Derive live URLs from the same canonical configuration driving **xml-sitemap**—never maintain a separate hardcoded URL list. Compute a release diff against the previous deploy so CI/CD notifies IndexNow for newly added/updated canonical `200` URLs **and deleted/retired (`404`/`410`) URLs**, skipping trivial cosmetic edits to avoid rate limits.
 
 ## Status Codes and Troubleshooting
 
@@ -45,7 +45,7 @@ Negative boundaries: Do not fabricate crawl-speed uplifts, indexing percentages,
 
 ## Verification and deliverable
 
-- Confirm key file returns HTTP `200` with exact plain-text body: `curl -fsSL https://{host}/{key}.txt`
+- Confirm key file returns HTTP `200` directly without redirects and exact plain-text body: `curl -fsS https://{host}/{key}.txt` (avoid `-L` so silent redirects do not hide invalid key hosting).
 - Validate host parity across `host`, `keyLocation`, `urlList`, and **xml-sitemap** canonicals before running CI/CD deploy hooks.
 - Check Bing Webmaster Tools IndexNow logs for `200`/`202` acceptance and source attribution.
 - Present results separated into **observed** (HTTP status, key file response, verified logs), **inferred** (root cause from config/logs), **proposed** (script or CI/CD edits), and **unverified** (pending propagation or downstream crawl timing).

@@ -56,11 +56,11 @@ metadata:
 
 ## Primary references
 
-- https://www.ecfr.gov/current/title-16/part-465 (FTC Rule on the Use of Consumer Reviews and Testimonials, 16 CFR Part 465)
-- https://www.ftc.gov/business-guidance/ (FTC Business Guidance: Endorsements, Influencers, and Reviews)
-- https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context (W3C WCAG 2.2 Understanding SC 2.4.4 Link Purpose)
-- https://support.google.com/adspolicy/answer/6021546 (Google Ads Editorial Standards Policy)
-- https://www.nngroup.com/articles/how-users-read-on-the-web/ (Nielsen Norman Group: How Users Read on the Web)
+- [FTC Rule on the Use of Consumer Reviews and Testimonials (16 CFR Part 465)](https://www.ecfr.gov/current/title-16/part-465)
+- [FTC Business Guidance: Endorsements, Influencers, and Reviews](https://www.ftc.gov/business-guidance/)
+- [W3C WCAG 2.2 Understanding SC 2.4.4: Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context)
+- [Google Ads Editorial Standards Policy](https://support.google.com/adspolicy/answer/6021546)
+- [Nielsen Norman Group: How Users Read on the Web](https://www.nngroup.com/articles/how-users-read-on-the-web/)
 
 ## Related Skills
 

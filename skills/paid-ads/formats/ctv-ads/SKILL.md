@@ -33,7 +33,7 @@ metadata:
 ## VAST 4.x, SSAI, and OM SDK verification
 
 - **VAST 4.2/4.3 for SSAI**: Supply high-bitrate `<Mezzanine>` files so Server-Side Ad Insertion (SSAI) stitchers can transcode per device profile, and pass `[SERVERSIDE]` macros for stream-stitched traffic routing and invalid-traffic (IVT) filtering.
-- **No VPAID on CTV**: VPAID is removed in VAST 4.3 and incompatible with locked-down CTV operating systems; reject VPAID tags and use SIMID only where interactive player layers are explicitly supported.
+- **No VPAID on CTV**: VPAID was deprecated in VAST 4.1 in favor of OM SDK/SIMID (and removed cleanly in VAST 4.3) and is incompatible with locked-down CTV operating systems; reject VPAID tags and use SIMID only where interactive player layers are explicitly supported.
 - **OM SDK verification**: Require IAB Tech Lab Open Measurement (OM) SDK (`apiFramework="omid"`) via `<AdVerifications>` nodes so viewability, quartile progress, and device attestation signals bridge SSAI boundaries securely across standard, pause, menu, and overlay formats.
 
 ## Measurement, attribution, and compliance

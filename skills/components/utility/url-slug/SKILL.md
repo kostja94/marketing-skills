@@ -53,7 +53,7 @@ Do not cite unverified ranking-length percentages or fabricated traffic guarante
 
 ## Verification and deliverable
 
-Validate syntax locally (`python -c "import re; assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug)"`) and verify live redirects before deploying (`curl -I <old-url>` confirms single-hop `301`/`308` to `<new-url>` returning `200`). Structure deliverables into **observed** (existing slugs, HTTP statuses, canonicals), **inferred** (intent overlap or truncation risks), **proposed** (recommended slugs, alternatives, and 1:1 redirect map), and **unverified** (untested server rewrites or live search impact).
+Validate syntax locally (`python -c "import re; assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', slug)"`) and verify live redirects before deploying (`curl -sIL <old-url>` confirms single-hop `301`/`308` to `<new-url>` returning `200`). Structure deliverables into **observed** (existing slugs, HTTP statuses, canonicals), **inferred** (intent overlap or truncation risks), **proposed** (recommended slugs, alternatives, and 1:1 redirect map), and **unverified** (untested server rewrites or live search impact).
 
 ## Primary references
 

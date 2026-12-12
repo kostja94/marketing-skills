@@ -42,9 +42,9 @@ Review edits against Google's people-first standards: complete task resolution, 
 
 ## Primary references
 
-- Google Search Central — Creating helpful, reliable, people-first content: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
-- Google Search Central — SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
-- Google Search Central — Spam policies for Google Web Search: https://developers.google.com/search/docs/essentials/spam-policies
+- [Google Search Central — Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Google Search Central — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google Search Central — Spam policies for Google Web Search](https://developers.google.com/search/docs/essentials/spam-policies)
 
 ## Related Skills
 

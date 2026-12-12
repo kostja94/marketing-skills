@@ -14,9 +14,9 @@ metadata:
 | Concern | Owner |
 |---|---|
 | Path-level crawl rules, user-agent groups, `Sitemap:` declarations, AI crawler policy, live verification | **robots-txt** |
-| Page-level `noindex`, HTTP status codes, and de-indexing workflows | **indexing** |
+| Page-level `noindex`, `X-Robots-Tag` server headers, HTTP status codes, and de-indexing workflows | **indexing** |
 | Sitemap XML architecture, URL eligibility, and delivery | **xml-sitemap** |
-| `<meta name="robots">` and `X-Robots-Tag` implementation | **page-metadata** |
+| `<meta name="robots">` template implementation | **page-metadata** |
 | Crawl budget, URL explosion, and internal discovery | **site-crawlability** |
 | Initial HTML vs. JS rendering availability for crawlers | **rendering-strategies** |
 | Search Console crawl stats and robots reporting | **Open Analytics** (`google-search-console`) |
@@ -35,7 +35,7 @@ Audit every active `(scheme, host, port)` separately (apex, `www`, `blog.`, `doc
 
 - **Location and format**: serve `/robots.txt` at the root of each `(scheme, host, port)` as UTF-8 `text/plain` returning HTTP 200.
 - **Path syntax**: `Allow:` and `Disallow:` accept **root-relative paths** starting with `/` (never full URLs); `Sitemap:` accepts **absolute URLs** and may appear multiple times (e.g., separate main and blog sitemaps).
-- **Matching and precedence**: path matching is **case-sensitive**; the **longest matching rule wins** (`Allow: /shop/shoes/` overrides `Disallow: /shop/`). `*` matches any character sequence (`Disallow: /tmp/*`) and `$` anchors URL end (`Allow: /news/*.html$`).
+- **Matching and precedence**: path matching is **case-sensitive**; the **longest matching rule wins** (`Allow: /shop/shoes/` overrides `Disallow: /shop/`), and per RFC 9309, when an `Allow:` and `Disallow:` rule tie with equal matching path length, **`Allow:` wins**. `*` matches any character sequence (`Disallow: /tmp/*`) and `$` anchors URL end (`Allow: /news/*.html$`).
 - **Group inheritance pitfall**: a specific `User-agent:` group (such as `User-agent: GPTBot`) **does not inherit rules from `User-agent: *`**. Repeat any shared `Disallow:`/`Allow:` rules inside specific groups when needed. Omitting a crawler token does not mean blocked—it falls back to `User-agent: *`.
 - **Non-standard directives**: Googlebot ignores `Crawl-delay`.
 
@@ -43,7 +43,7 @@ Audit every active `(scheme, host, port)` separately (apex, `www`, `blog.`, `doc
 
 - **Mandatory de-indexing order**: never combine `Disallow:` with `noindex` to remove pages—blocking crawl prevents crawlers from reading `noindex`. Follow this sequence: (1) remove from sitemap and serve `noindex` (meta or `X-Robots-Tag`) → (2) confirm de-indexing in Search Console → (3) optionally add `Disallow:` only if crawl budget still requires it.
 - **Assets and functional paths**: evaluate paths by actual rendering and business need rather than blocking `/api/`, `/search/`, or `/account/` mechanically. Never block CSS, JS, images, framework bundles (such as `/_next/`), or public data endpoints required to render public pages; protect private data with real authentication.
-- **AI crawler separation**: distinguish **search/citation bots** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`), **model-training bots/tokens** (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`), and **user-triggered fetchers** (`ChatGPT-User`, `Claude-User`, `Perplexity-User`). Do not claim `robots.txt` enforces rules across all AI fetchers—user-initiated fetchers such as `ChatGPT-User` do not follow `robots.txt` and require server-side/WAF controls if restricted. `Google-Extended` is a robots-only product token that does not affect Google Search indexing or ranking. Load [directives and crawlers reference](references/directives-and-crawlers.md) for current token tables, optional directives (`Content-Signal`, `Clean-param`), and verification commands.
+- **AI crawler separation**: distinguish **search/citation bots** (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`), **model-training bots/tokens** (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`), and **user-triggered fetchers** (`ChatGPT-User`, `Claude-User`, `Perplexity-User`). `Google-Extended` and `Applebot-Extended` are AI training tokens that do not block Google Search (`Googlebot`) or Apple Search (`Applebot`). Never rely solely on `robots.txt` for user-triggered fetchers—behavior varies by vendor and fetchers such as `ChatGPT-User` are not consistently constrained by `robots.txt`; enforce server-side authentication or WAF/edge rules where access restriction is mandatory. Load [directives and crawlers reference](references/directives-and-crawlers.md) for current token tables, optional directives (`Content-Signal`, `Clean-param`), and verification commands.
 
 ## Verification and deliverable
 
@@ -60,8 +60,8 @@ Report scope, observed per-host `/robots.txt` and CDN/source differences, rule c
 
 ## Related Skills
 
-- **indexing**: Page-level `noindex` strategy, HTTP status codes, and indexing diagnosis
+- **indexing**: Page-level `noindex` strategy, `X-Robots-Tag` headers, HTTP status codes, and indexing diagnosis
 - **xml-sitemap**: Sitemap URLs and index architecture declared in `robots.txt`
-- **page-metadata**: Meta `robots` and `X-Robots-Tag` implementation
+- **page-metadata**: `<meta name="robots">` and head tag implementation
 - **site-crawlability**: Crawl budget, parameter explosion, and discovery paths
 - **rendering-strategies**: Initial HTML availability and JS rendering for crawlers

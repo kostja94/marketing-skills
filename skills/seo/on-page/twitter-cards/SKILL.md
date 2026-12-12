@@ -1,6 +1,6 @@
 ---
 name: twitter-cards
-description: When the user wants to add, audit, implement, or optimize Twitter Card metadata for X link previews, including twitter:card, twitter:title, twitter:description, twitter:image, or X previews. For a full metadata lifecycle use page-metadata; for broader social previews use open-graph.
+description: "Adds and audits X (Twitter) Card meta tags (twitter:card, twitter:title, twitter:description, twitter:image) for link previews. For broader social previews use open-graph; for page metadata lifecycle use page-metadata."
 metadata:
   version: 2.0.0
 ---

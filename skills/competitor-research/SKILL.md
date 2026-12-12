@@ -1,6 +1,6 @@
 ---
 name: competitor-research
-description: When the user wants to find competitors for a product or website, assess substitutes, or analyze competition for content, search visibility, backlinks or positioning. Also use when the user mentions "competitor analysis," "competitor research," "competitor keywords," "competitor backlinks," "link gap," "content gap," "competitor content," "competitive analysis," or "competitor comparison." For content roadmap, use content-strategy.
+description: "Analyzes competitors and substitutes across positioning, keywords, content gaps, backlinks, and pricing. For keyword discovery use keyword-research; for backlink audits use backlink-analysis; for roadmaps use content-strategy."
 metadata:
   version: 2.0.0
 ---

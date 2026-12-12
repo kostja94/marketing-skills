@@ -17,6 +17,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [2026-12-12] v2.9.0
+
+### Added
+
+- **Repository validation** - Added `.gitattributes` LF enforcement, `scripts/validate_repo.py`, and `.github/workflows/validate.yml` while keeping `skills/` 100% Markdown-only.
+- **Expanded research and link workflows** - Added `outbound-links` and expanded `competitor-research`, `keyword-discovery`, `keyword-clustering`, `keyword-opportunity`, and `keyword-mapping`.
+
+### Changed
+
+- **v2.0.0 implementation skill refactor** - Upgraded 75+ non-strategy implementation skills across SEO, Content, Paid Ads, Channels, Platforms, and retained Components to direct-execution structure with Scope & boundaries, verifiable commands/gates, `[Title](URL)` Primary references, and explicit separation of observed, inferred, proposed, and unverified findings.
+- **Contextus and compatibility convergence** - Converged all skill Contextus references to root `{project}.md`, decoupled active skills from all 71 `status: moved` stubs (preserving zero-404 legacy paths), made creator attribution strictly opt-in, and synced `README.md`, `CONTRIBUTING.md`, `docs/`, and `templates/`.
+
+### Fixed
+
+- **Technical accuracy and YAML hygiene** - Fixed unquoted `#`-truncated YAML descriptions, replaced broken/404 external URLs with HTTP-verified official docs, repaired GFM table column parity, updated 2025–2026 platform and Search Console rules, and corrected 2025 year typos in `CHANGELOG.md`.
+
 ## [2026-10-06] v2.8.0
 
 ### Changed
@@ -131,7 +147,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [2025-03-12] v2.3.15
+## [2026-03-12] v2.3.15
 
 ### Added
 
@@ -149,7 +165,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [2025-03-11] v2.3.14
+## [2026-03-11] v2.3.14
 
 ### Added
 
@@ -160,7 +176,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [2025-03-11] v2.3.13
+## [2026-03-11] v2.3.13
 
 ### Added
 
@@ -179,7 +195,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [2025-03-11] v2.3.12
+## [2026-03-11] v2.3.12
 
 ### Changed
 

@@ -45,6 +45,11 @@ Run these checks locally before adopting or publishing changes:
    rg -in "\]\(\s*(javascript|data):|href\s*=\s*['\"]?(javascript|data):" skills/
    ```
 
+4. **Automated repository validation** — Run the CI validator from root `scripts/` (while `skills/` remains 100% Markdown-only):
+   ```bash
+   python scripts/validate_repo.py
+   ```
+
 ## Skill Supply Chain & Poisoning
 
 Skills inherit the agent's active permissions (shell execution, file access, network tools, and environment variables). Review third-party skills and diff updates before installing or running scripts; see [OWASP LLM Top 10: Prompt Injection](https://owasp.org/www-project-top-10-for-large-language-model-applications/) and [GitHub Issue #1](https://github.com/kostja94/marketing-skills/issues/1).

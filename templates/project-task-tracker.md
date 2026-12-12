@@ -84,7 +84,7 @@ Link to root `{project}.md` and task-relevant modules. Replace placeholders with
 |------|-------|--------|----------|-------|---------|
 | Keyword research | keyword-research | Pending | P1 | | |
 | Content strategy (clusters, pillar) | content-strategy | Pending | P2 | | |
-| Content optimization (length, H2, density) | content-optimization | Pending | P2 | | |
+| Content optimization (intent, information gain, formatting) | content-optimization | Pending | P2 | | |
 | E-E-A-T signals | eeat-signals | Pending | P2 | | |
 | Competitor research | competitor-research | Pending | P2 | | |
 | Programmatic SEO (template + data pages) | programmatic-seo | Pending | P2 | | |
@@ -100,9 +100,9 @@ Link to root `{project}.md` and task-relevant modules. Replace placeholders with
 
 ---
 
-## 5. Pages
+## 5. Pages (Maintained in Pagina)
 
-Add rows for pages that exist or need creation. Delete rows for page types you don't need. See [skills-reference §Pages](https://github.com/kostja94/marketing-skills/blob/main/docs/skills-reference.md#pages--quick-mapping) for full taxonomy.
+Add rows for pages that exist or need creation; compatibility entries route page construction to [Pagina](https://github.com/kostja94/pagina). See [skills-reference §Pages](https://github.com/kostja94/marketing-skills/blob/main/docs/skills-reference.md#pages--compatibility-entries) for full taxonomy.
 
 **Brand**
 
@@ -153,7 +153,9 @@ Add rows for pages that exist or need creation. Delete rows for page types you d
 
 ---
 
-## 6. Components
+## 6. Components (Maintained in Bricks)
+
+Compatibility entries below route UI component construction to [Bricks](https://github.com/kostja94/bricks); `brand-visual-generator`, `favicon-generator`, and `url-slug-generator` remain in Marketing Skills.
 
 | Task | Skill | Status | Priority | Notes | Updated |
 |------|-------|--------|----------|-------|---------|
@@ -188,7 +190,9 @@ Add rows for pages that exist or need creation. Delete rows for page types you d
 
 ---
 
-## 8. Analytics
+## 8. Analytics (Maintained in Open Analytics)
+
+Compatibility entries below route measurement and reporting workflows to [Open Analytics](https://github.com/kostja94/open-analytics).
 
 | Task | Skill | Status | Priority | Notes | Updated |
 |------|-------|--------|----------|-------|---------|
@@ -204,9 +208,9 @@ Expand complex tasks here. Reference `{project}.md` and its task-relevant module
 
 ### Task: [Task name]
 
-**Problem**: [What's wrong or missing]  
-**Goal**: [Desired outcome]  
-**Actions**: [Steps; link to features/keywords docs]  
+**Problem**: [What's wrong or missing]
+**Goal**: [Desired outcome]
+**Actions**: [Steps; link to features/keywords docs]
 **Reference**: [Related skill or doc]
 
 ---

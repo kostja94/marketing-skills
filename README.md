@@ -47,9 +47,9 @@ Install two or three relevant skills when the task is known instead of loading t
 | Fix crawling, indexing, sitemap, or canonical issues | `robots-txt`, `indexing`, `xml-sitemap`, `canonical-tag` |
 | Audit or implement page metadata end to end | `page-metadata` |
 | Improve one title, description, schema, or internal-link concern | `title-tag`, `meta-description`, `schema-markup`, `internal-links` |
-| Audit citations, third-party destinations and embeds in Blog articles | [outbound-links](skills/seo/on-page/outbound-links/) |
+| Audit citations, third-party destinations and embeds in Blog articles | `outbound-links` |
 | Research keywords, competitors, or content opportunities | `keyword-research`, `competitor-research`, `content-strategy` |
-| Expand, cluster, prioritize, or map keywords | keyword-discovery, keyword-clustering, keyword-opportunity, keyword-mapping |
+| Expand, cluster, prioritize, or map keywords | `keyword-discovery`, `keyword-clustering`, `keyword-opportunity`, `keyword-mapping` |
 | Plan launch, positioning, pricing, or acquisition | `product-launch`, `gtm-strategy`, `pricing-strategy`, `cold-start-strategy` |
 | Plan paid acquisition | `paid-ads-strategy` plus the relevant platform skill |
 | Track search and AI traffic | [Open Analytics](https://github.com/kostja94/open-analytics): `analytics-tracking`, `google-search-console`, `ai-traffic-tracking` |
@@ -151,7 +151,7 @@ Representative use cases include product-site SEO, technical audits, launch plan
 
 ## Security
 
-This repository ships Markdown instructions and templates, not executable skill code. The published audit checks for hidden instructions, prompt-injection patterns, executable URL schemes, and credential-exfiltration directives.
+This repository ships Markdown instructions and templates under `skills/`, with automated repository hygiene and safety validation running via `scripts/validate_repo.py` (`skills/` remains 100% Markdown-only). The published audit checks for hidden instructions, prompt-injection patterns, executable URL schemes, and credential-exfiltration directives.
 
 Individual marketing workflows may still require web research or external platforms. Permissions, credentials, data access, and side effects remain controlled by the host agent and user. Review Skills as trusted context before installation. See the [security model and audit commands](docs/SECURITY.md).
 

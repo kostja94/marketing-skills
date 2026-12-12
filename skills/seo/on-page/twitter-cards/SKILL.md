@@ -9,8 +9,6 @@ metadata:
 
 Owns X/Twitter Card writing and implementation rules. **page-metadata** owns the full-page lifecycle and release verification. Platforms may use Open Graph fallbacks, so define X-specific copy only when it adds value.
 
-**When invoking**: On **first use**, if helpful, open with 1–2 sentences on what this skill covers and why it matters, then provide the main output. On **subsequent use** or when the user asks to skip, go directly to the main output.
-
 ## Scope (Social Sharing)
 
 - **Twitter Cards**: X-specific meta tags; control how links appear when shared on X/Twitter
@@ -20,7 +18,7 @@ Owns X/Twitter Card writing and implementation rules. **page-metadata** owns the
 | Type | Use case |
 |------|----------|
 | **summary** | Small card with thumbnail |
-| **summary_large_image** | Large prominent image (recommended; 1200×675px) |
+| **summary_large_image** | Large prominent image (recommended; `2:1` aspect ratio, e.g., `1200×600px`, or `1200×630px` when sharing OG image) |
 | **app** | Mobile app promotion |
 | **player** | Video/audio content |
 
@@ -44,7 +42,7 @@ Owns X/Twitter Card writing and implementation rules. **page-metadata** owns the
 | **twitter:image** | Absolute URL; unique per page |
 | **twitter:site** | @username of website |
 | **twitter:creator** | @username of content creator |
-| **twitter:image:alt** | Alt text; max 420 chars; accessibility |
+| **twitter:image:alt** | Alt text; max 1,000 chars on X (keep concise `<= 420` chars for cross-platform parity); accessibility |
 
 ## Image Requirements
 
@@ -58,7 +56,7 @@ Owns X/Twitter Card writing and implementation rules. **page-metadata** owns the
 
 ## Common Mistakes
 
-- Missing Twitter Card tags (Twitter won't display images properly without them)
+- Missing `twitter:card` (X falls back to Open Graph for title, description, and image, but will not render a card cleanly when `twitter:card` and valid OG fallbacks are missing)
 - Using relative image URLs instead of absolute https://
 - Images too small or wrong aspect ratio
 - Title/description too long (gets truncated)

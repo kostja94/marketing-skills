@@ -70,7 +70,7 @@ skills/
 |-- paid-ads/              # Paid advertising
 |   |-- platforms/        # Google, Meta, LinkedIn, TikTok, Reddit, YouTube
 |   +-- formats/          # App, CTV, display, native, directory-listing
-|-- pages/                # Page types
+|-- pages/                # Compatibility entries routing complete pages to Pagina
 |-- components/           # Legacy component stubs plus retained non-component brand/SEO skills; new component work lives in Bricks
 |-- channels/             # Acquisition channels
 |   |-- partnerships/     # affiliate-marketing, referral-program, influencer-marketing, creator-program, education-program, public-relations
@@ -156,7 +156,7 @@ description: [What it does]. Also use when the user mentions "[keyword1]," "[key
 
 **Keyword coverage**: Include 5-12 trigger keywords; primary + synonyms + long-tail; task verbs (create, optimize, audit); tool names when relevant.
 
-**Anti-patterns**: Too generic; missing triggers; jargon-only; first/second person; name not reflected; overlong (>300 chars).
+**Anti-patterns**: Too generic; missing triggers; jargon-only; first/second person; name not reflected; overlong (keep concise `<= 260` chars recommended for v2.0.0 skills, `1024` spec max). Always quote YAML `description` values containing `: ` or ` #` so YAML parsers do not truncate them.
 
 ### 3.4 Optional Frontmatter
 
@@ -183,16 +183,14 @@ The Markdown body after the frontmatter has no fixed structure. Recommended sect
 
 **Progressive disclosure**: Keep main `SKILL.md` under **500 lines**; put detailed references in `references/` and link with relative paths; keep reference depth to **one level**.
 
-### 4.1 Output Structure: Context First, Then Action
+### 4.1 Direct Execution Structure
 
-| Tier | Skills | Output |
-|------|--------|--------|
-| **Full structure** | Platform/channel (directories, Grokipedia, etc.) | Introduction, Importance, Methods, [Collaboration Channels], Rules, Avoid, Action |
-| **Brief context** | All other skills | 1-2 sentences on what this covers and why it matters, then main output |
+Active v2.0.0 skills skip boilerplate greetings ("When invoking" / "On each invocation") and go directly to actionable engineering and marketing workflows:
 
-**Platform skills**: On **first use**, output the complete response. On **subsequent use** or when the user asks to skip, go directly to Action.
-
-**Other skills**: On **first use**, open with 1-2 sentences context if helpful, then main output. On **subsequent use** or when user says "skip intro", go directly to the main output.
+- **Context pointer**: `> Read root \`{project}.md\` first if present...` without creating a parallel schema.
+- **Scope and boundaries**: Markdown table separating owned concerns vs. sibling skills/companion repos, plus explicit negative boundaries.
+- **Workflow & Verification**: Concrete verification commands or checks and structured deliverables separated into **observed**, **inferred**, **proposed**, and **unverified**.
+- **Primary references & Related Skills**: Authoritative external docs formatted as `[Title](URL)` Markdown links, followed by active internal skills and companion repos.
 
 ---
 
@@ -242,7 +240,8 @@ Before creating or modifying a skill, verify:
 
 - [ ] **All content in English** - descriptions, instructions, examples, output formats
 - [ ] **Single focus** - only topic-relevant content; overlapping topics use Related Skills references
-- [ ] **Output structure**: Platform/channel skills use full structure with "On each invocation"; other skills include "When invoking" with brief context
+- [ ] **Output structure**: Direct execution structure (root `{project}.md` context note, Scope & boundaries, concrete checks, `observed`/`inferred`/`proposed`/`unverified` separation, `[Title](URL)` Primary references)
+- [ ] **Repo validation**: Run `python scripts/validate_repo.py` with zero errors before submitting changes
 - [ ] `name` follows spec (lowercase, hyphens, <=64 chars)
 - [ ] `description` includes WHAT and WHEN, in third person
 - [ ] `description` includes trigger keywords

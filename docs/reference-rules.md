@@ -14,7 +14,7 @@ Standardization for internal (skill-to-skill) and external (standalone sites) re
 |---------|--------|---------|
 | **Inline (body)** | `see **skill-name**` or `See **skill-name**` | see **keyword-research** for discovery |
 | **With purpose** | `see **skill-name** for [purpose]` | See **site-crawlability** for technical detection |
-| **Multiple** | `see **skill-a** and **skill-b**` | see **article-page-generator** and **generative-engine-optimization** |
+| **Multiple** | `see **skill-a** and **skill-b**` | see **article-content** and **generative-engine-optimization** |
 
 ### 1.2 Rules
 
@@ -62,9 +62,9 @@ Standardization for internal (skill-to-skill) and external (standalone sites) re
 
 | Recommended | Not recommended |
 |-------------|-----------------|
-| [Google URL guidelines](https://developers.google.com/search/docs/crawling-indexing/url-structure) | [click here](url) |
-| [Schema Markup Validator](https://validator.schema.org/) | [validator.schema.org](url) |
-| [MDN Viewport meta](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag) | [MDN](url) (too vague) |
+| [Google URL guidelines](https://developers.google.com/search/docs/crawling-indexing/url-structure) | `[click here](url)` |
+| [Schema Markup Validator](https://validator.schema.org/) | `[validator.schema.org](url)` |
+| [MDN Viewport meta](https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag) | `[MDN](url)` (too vague) |
 
 ### 2.3 References Section
 

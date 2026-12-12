@@ -64,7 +64,7 @@ Complete skill list, page taxonomy, and dependency maps. See [README](../README.
 | [link-building](../skills/seo/off-page/link-building/) | Link building, outreach, link acquisition |
 | [backlink-analysis](../skills/seo/off-page/backlink-analysis/) | Backlink audit, toxic links, competitive analysis |
 | [content-strategy](../skills/seo/content/content-strategy/) | Content clusters, pillar pages, editorial calendar |
-| [content-optimization](../skills/seo/content/content-optimization/) | Word count, H2 keywords, keyword density, tables, lists, multimedia |
+| [content-optimization](../skills/seo/content/content-optimization/) | Search intent, information gain, natural topical coverage, scannable formatting |
 | [eeat-signals](../skills/seo/content/eeat-signals/) | E-E-A-T signals, author bio, citations, YMYL, trust |
 | [local-seo](../skills/seo/local/) | Google Business Profile, NAP consistency, local citations |
 | [entity-seo](../skills/seo/entity-seo/) | Entity SEO: Knowledge Graph, Organization/Person schema, entity signals, Knowledge Panel |
@@ -77,7 +77,7 @@ Paths: Content `skills/content/`. Paid Ads `skills/paid-ads/{platforms,formats}/
 
 | Skill | Description |
 |-------|-------------|
-| [article-content](../skills/content/article/) | Article body creation; intro, body, conclusion; word count by type; writing frameworks; Content Audit Checklist |
+| [article-content](../skills/content/article/) | Article workflow, outlines, information gain, semantic tables, editorial QA |
 | [copywriting](../skills/content/copywriting/) | Headlines, CTAs, ad copy, landing page copy; PAS, AIDA, BAB frameworks; short-form conversion copy |
 | [video-marketing](../skills/content/video/) | Short-form and long-form video scripts; hooks; platform optimization |
 | [visual-content](../skills/content/visual-content/) | Visual content planning; images for social, infographics, repurposing; cross-channel specs |
@@ -88,12 +88,12 @@ Paths: Content `skills/content/`. Paid Ads `skills/paid-ads/{platforms,formats}/
 | [linkedin-ads](../skills/paid-ads/platforms/linkedin-ads/) | LinkedIn Ads: B2B targeting, Lead Gen Forms, job title/company |
 | [reddit-ads](../skills/paid-ads/platforms/reddit-ads/) | Reddit Ads: subreddit targeting, Promoted Posts, native creative |
 | [tiktok-ads](../skills/paid-ads/platforms/tiktok-ads/) | TikTok Ads: video creative, Spark Ads, younger demographics |
-| [youtube-ads](../skills/paid-ads/platforms/youtube-ads/) | TrueView, Bumper, Discovery; video ad campaigns |
+| [youtube-ads](../skills/paid-ads/platforms/youtube-ads/) | In-Stream, In-Feed, Bumper, Shorts, Demand Gen, ABCD creative, Enhanced Conversions |
 | [app-ads](../skills/paid-ads/formats/app-ads/) | App install ads: Google App Campaigns, Apple Search Ads; UA, CPI |
-| [ctv-ads](../skills/paid-ads/formats/ctv-ads/) | CTV/OTT/streaming TV ads: Hulu, Roku; 95% completion; brand awareness |
+| [ctv-ads](../skills/paid-ads/formats/ctv-ads/) | Connected TV / OTT streaming ads, household frequency caps, VAST 4.x/OM SDK, geo-lift |
 | [display-ads](../skills/paid-ads/formats/display-ads/) | Ad networks, banner ads, programmatic display; IAB sizes; CPM/CPC |
-| [directory-listing-ads](../skills/paid-ads/formats/directory-listing-ads/) | Taaft, Shopify App Store, G2, Capterra paid placements; CPC, sponsored |
-| [native-ads](../skills/paid-ads/formats/native-ads/) | Taboola, Outbrain; content recommendation; native ad creative |
+| [directory-listing-ads](../skills/paid-ads/formats/directory-listing-ads/) | G2, my.G2 (Capterra/GetApp/Software Advice), Shopify App Store, Product Hunt paid listings |
+| [native-ads](../skills/paid-ads/formats/native-ads/) | Taboola, Teads (formerly Outbrain), bridge pages, site-ID governance, FTC/ASA compliance |
 
 Strategy (when to use, channel selection, budget) → [paid-ads-strategy](../skills/strategies/commercial/paid-ads/).
 
@@ -249,10 +249,10 @@ Skill dependency maps as ASCII trees. Workflow order: Technical → On-Page → 
                                    │
               ┌────────────────────┼────────────────────┐
               ▼                    ▼                    ▼
-    ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
-    │  schema-markup   │  │ featured-snippet│  │ faq-page-generator│
-    │  JSON-LD · types │◄►│ Position Zero   │◄►│ FAQ schema · PAA │
-    └─────────────────┘  └─────────────────┘  └─────────────────┘
+    ┌─────────────────┐  ┌─────────────────┐  ┌──────────────────────┐
+    │  schema-markup   │  │ featured-snippet│  │ content-optimization │
+    │  JSON-LD · types │◄►│ Position Zero   │◄►│ intent · structure   │
+    └─────────────────┘  └─────────────────┘  └──────────────────────┘
 ```
 
 ### 3.3 Pages

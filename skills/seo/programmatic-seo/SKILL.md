@@ -1,64 +1,102 @@
 ---
 name: programmatic-seo
-description: Audits, designs, and scales programmatic SEO page systems from structured data. Use for data-tier evaluation, Scaled Content Abuse and Doorway compliance, anti-templating gates, pilot rollouts, and GSC pruning. For page construction use Pagina.
+description: Evaluates and improves programmatic SEO (pSEO) page families built from structured data. Use for scaled landing pages, URL eligibility, data quality, anti-templating, launch pilots, indexation and pruning. Use a page builder for UI implementation.
 metadata:
-  version: 2.0.0
+  version: 2.1.0
 ---
 
 # Programmatic SEO
 
-Programmatic SEO scales genuinely differentiated, data-backed pages for distinct search tasks without triggering Google's Scaled Content Abuse, Doorway Abuse, or index bloat.
+Read root `{project}.md` first if present. Establish the product, audience, market, locale, search task, candidate rows, existing URLs, data owners and authorized scope. Work from verified inputs if no project file exists. Record unknowns. The checks below and the two bundled references work without other skills or private project conventions.
 
 ## Scope and boundaries
 
-| Concern | Owner |
+| Request | Decision to make | Limit |
+|---|---|---|
+| Plan a page family | Which tasks warrant new URLs, existing pages or in-page modes? | A keyword list alone does not justify a build |
+| Audit a template or batch | Which rows have reliable data, useful outputs and clear copy? | A good sample cannot clear unchecked rows |
+| Edit existing copy | Apply the [copy review](references/homogenization-and-pruning.md) to the requested fields | Copy approval confers no permission to publish or change URLs |
+| Evaluate a live family | Investigate search visibility, usage and maintenance cost | Missing measurements are unknown, never zero |
+
+Separate the decisions to write copy, create a URL, seek indexing and expand a family. Respect review-only requests. Require explicit authorization for changes to live content, publishing, redirects, canonical or indexing directives, removals and bulk operations. Never promise rankings, traffic gains or a fixed indexing date.
+
+## 1. Map demand to existing assets
+
+1. Group queries by the action, audience, inputs and expected result. Inspect representative search results for the target market and language. Record date, query, dominant page types and exceptions. Use search data, actual user requests and product evidence to test demand. If results or inventory are unavailable, label the map provisional and hold expansion. Continue scoped audits and authorized edits to existing copy.
+2. Inventory existing pages and tools from navigation, sitemaps and available site records. Open relevant pages where possible. Check what users can actually do, the destination after the main action and what a sibling already covers.
+3. Choose a disposition per candidate. **Reuse** a page serving the task. **Improve** it or add a mode when a new input or filter fits the same result. **Review consolidation** when several URLs serve one task. **Propose a URL** only for a supported task with a useful contribution no adequate existing asset supplies. **Defer** unsupported or uncertain rows.
+4. Write a short reason for each proposed URL. Identify who needs it, in what situation, what they can do or decide, and what the closest alternative lacks. A shared dataset can support distinct workflows, constraints, calculations or outputs. A renamed heading alone cannot.
+
+For example, two export formats may fit one converter. A migration guide with field mappings, incompatibilities and a recovery procedure may warrant its own URL when demand and product support are verified.
+
+## 2. Decide whether a pilot is justified
+
+Check the [data tiers, field requirements and eight page patterns](references/data-tiers-and-patterns.md). Assess the source, rights, freshness and coverage of each required field. Verify a representative output for each proposed pattern. Distinguish a required field failure from an optional module with no evidence.
+
+Screen for scaled content abuse and doorway abuse. Investigate large sets made primarily to manipulate rankings with little user value, and near-identical query or location pages that funnel readers through unnecessary intermediate steps. Shared templates or a common checkout alone do not establish abuse. A page promising a usable calculator must provide that utility. Unique prose cannot rescue a missing result.
+
+| Recommendation | Evidence | Next step |
+|---|---|---|
+| Go to pilot preparation | Demand, distinct task, usable evidence and an accountable owner are established | Limit the pilot to eligible rows and run preflight |
+| Hold | Unknown coverage, unavailable sources, missing rights, incomplete utility or unresolved intent overlap | Name the affected rows, missing checks and owner |
+| No-go for this pattern | Only token swaps or an unnecessary funnel remain after comparison | Prefer the existing asset, a mode, or a different product solution |
+
+Keep unresolved rows out of the eligible set. A shared defect blocks every dependent row. A recommendation is not publication approval.
+
+## 3. Design the system and review copy
+
+- Define stable URL keys, locale boundaries and the preferred version of each resource. Use a browsable hub, meaningful category paths and useful sibling links. Prefer a simple subfolder when it fits the site. Avoid generating every combination of attributes or filters.
+- Map each module to its fields, required conditions, fallback and owner. Use a consistent layout for comparison. Change emphasis or module selection when the data changes what the reader needs. Omit empty optional modules. Preserve required notices.
+- Ground claims in verified inputs. Never invent numbers, quotes, customer stories, capabilities or outcomes at any tier. Keep source dates and constraints with the row through rendering.
+- Review every candidate for distinct user value. Titles, hero copy, evidence, evaluation weights, FAQs and calls to action may coincide when justified. Run the [six diagnostic checks and coordinated batch review](references/homogenization-and-pruning.md). Do not rotate synonyms, use Spintax or shuffle sections for novelty.
+- Plan an indexable set separately from navigation-only and campaign variants. Include preferred, indexable URLs in XML sitemaps. Segment by pattern, category or locale when it supports monitoring. Do not rely on excluded variants as the only route to important pages.
+
+## 4. Verify before release
+
+Run row checks over the full proposed batch. Reconcile counts for eligible, held and rejected rows. Inspect rendered examples across common, sparse, boundary and exceptional rows for each template and locale. Expand review when a defect recurs.
+
+| Check | Pass condition |
 |---|---|
-| Programmatic Go/No-Go gates, data defensibility, anti-templating, pilot rollouts, pruning | **programmatic-seo** |
-| Keyword discovery, clustering, and URL-to-intent mapping | **keyword-research**, **keyword-mapping** |
-| Topic clusters and non-programmatic editorial strategy | **content-strategy** |
-| Site IA, subfolders, and URL conventions | **website-structure**, **url-structure** |
-| JSON-LD structured data and internal link graphs | **schema-markup**, **internal-links** |
-| Sub-sitemap segmentation and canonical consolidation | **xml-sitemap**, **canonical-tag** |
-| Complete page and UI component construction | **Pagina**, **Bricks** |
-| Search Console indexing and traffic measurement | **Open Analytics** (`google-search-console`) |
+| Data and utility | Required fields are supported, current and authorized. Test the promised action with valid, invalid and empty inputs and check the actual output |
+| Copy and rendering | The visible promise matches the result, limits and UI. No empty headings, unresolved tokens or unsupported claims. Compare the rendered title and meta description with the page task. Parse any structured data and check each claim against the visible page and source row |
+| Discovery | Intended search pages return the expected success response, are crawlable, lack unintended indexing blocks, use consistent canonical signals and have working internal links |
+| Measurement and recovery | Record baseline, release cohort, success event, guardrails, owner and a rollback path for content, template and URL changes |
 
-Never bulk-publish pages, apply site-wide `noindex`, or delete live URLs without authorization. Separate *observed site/GSC data*, *inferred hypotheses*, and *proposed changes*.
+Report checks that could not run. Do not describe a mock, staging response or proposed fix as live verification. If a template is broken, hold the affected set, repair it and retest before requesting release.
 
-## Pre-build Go/No-Go and policy gates
+## 5. Pilot, evaluate and maintain
 
-Read root `{project}.md` when present and load only relevant modules; otherwise use verified project facts and record unknowns.
+Choose a representative cohort sized to inventory, risk, demand and review capacity. A large catalog might start with 50–100 eligible URLs. A small family may need only a handful. Define the observation period and decision criteria before release. Four to six weeks is an example, adjustable for crawl discovery, seasonality and signal volume. These are planning examples, not search engine requirements.
 
-- **Scaled Content Abuse and Doorway compliance**: Google's Scaled Content Abuse policy is method-agnostic—whether written by humans, scripts, or AI, generating many pages primarily to manipulate rankings without original user value violates spam policy. Doorway abuse includes thin regional, city, or keyword variations funneling to the same generic destination. Never promise fixed ranking timelines or traffic-lift percentages.
-- **Page Existence and Information Gain gate**: validate distinct search demand and SERP page type (for example, an interactive do-intent tool vs. a comparison listicle) via **keyword-research** and **keyword-mapping** before scaling. Every candidate URL must pass the **Existence Test**: state clearly *who* it helps, *when*, *what distinct problem* it solves, and *what unique data or utility* no sibling page provides. Never rely on arbitrary word-count floors or filler paragraphs; merge, reposition, or drop weak rows instead.
-- **Data defensibility first**: prioritize product-generated artifacts (templates, exports, interactive tools) and proprietary telemetry (Tiers 1–2) over commodity scraped facts (Tier 5). Load [data tiers and patterns](references/data-tiers-and-patterns.md) when evaluating data sources or selecting pSEO archetypes.
+After an authorized release, validate live responses and key actions. Compare like cohorts by template, age, locale and query intent. Track submitted and indexed URLs, exclusion reasons, impressions, clicks, completed tasks, conversions and maintenance costs. Record denominators, date range and missing instrumentation. Compare with a prior period or suitable baseline and flag confounders.
 
-## Architecture, AI grounding, and anti-templating
+- **Expand** in stages when the agreed quality and outcome criteria hold, with no unresolved shared failures.
+- **Hold and investigate** when evidence is sparse, queries overlap, or the visible result fails to match expectations.
+- **Pause or recommend rollback** for reproducible regressions. Identify affected rows, obtain authorization, restore the last verified state and recheck it.
+- Assign refresh owners and revisit data expiry, product changes, broken outputs and shared templates. Use the [live URL review matrix](references/homogenization-and-pruning.md) before proposing any removal.
 
-- **Technical IA**: prefer subfolders over subdomains so authority consolidates on the primary domain; link programmatic sets through hub-and-spoke internal linking so pages are not orphaned; segment XML sitemaps by template, category, or locale for isolated GSC tracking; conditionally omit empty modules.
-- **Template multiplicity and AI grounding**: vary layout modules and emphasis based on row attributes rather than freezing one rigid template. Keep facts strictly in the structured data layer—AI may phrase, summarize, and tailor structure from verified JSON/CSV row inputs only, and must never invent stats, quotes, or anonymous customer vignettes when verified Tier 1–3 evidence exists.
-- **Anti-templating discipline**: separate **legitimate contract reuse** (shared product facts, pricing, legal disclosures, consistent card/table schemas—do not rewrite merely to lower text similarity) from **mandatory per-URL differentiation** (H1/Hero, user scenario, decision dimensions/weights, page-specific evidence, FAQs, and CTA rationale). **Never** use synonym rotation or Spintax phrase cycling to fake uniqueness. For batch or multi-agent production, single-page checks do not guarantee batch quality—always run cross-page horizontal review. Load [homogenization and pruning reference](references/homogenization-and-pruning.md) for the five anti-templating tests and batch review protocol.
+## Verification and deliverable
 
-## Phased rollout and GSC pruning
+Return only the relevant parts for the requested scope. Separate **observed** facts and dates, **inferred** explanations, **proposed** actions and **unverified** items. Distinguish recommended, authorized, executed and verified changes.
 
-- **Pilot before scale**: never dump thousands of untested URLs on Day 1. Launch a controlled pilot batch (e.g., 50–100 representative URLs) inside a dedicated sub-sitemap, observe GSC Page Indexing (`Crawled - currently not indexed` vs. indexed) and impressions for 4–6 weeks, and scale only after the pattern validates.
-- **Prune dead weight**: weak, unindexed, zero-impression URLs depress site-level quality evaluation and waste crawl budget. Audit 90-day GSC impressions/clicks, unique substance ratio, and internal link support to triage URLs into **Keep**, **`noindex, follow`** (needed for user navigation/filters, not search—bearing in mind Google treats persistent `noindex, follow` pages as `noindex, nofollow` over time, so never depend on them as link-equity hubs), or **`404`/`410` removal** (use `301` only when a genuinely equivalent target exists).
-
-## Deliverable
-
-Report scope, Go/No-Go judgment and data tier, consistency-vs-differentiation contract, IA/template/sub-sitemap plan, pilot batch criteria, anti-templating and pruning actions, and verification status (*observed* vs. *proposed* vs. *unverified*).
+For a full strategy, include the demand map, family decision, data coverage, page and linking plan, review findings, pilot criteria, measurement gaps and next owner. For each exception give the URL or row, reason, evidence, smallest remedy and retest. Keep copy changes separate from URL and indexing decisions.
 
 ## Primary references
 
-- [Google Search Spam Policies](https://developers.google.com/search/docs/essentials/spam-policies)
-- [Google Search Essentials](https://developers.google.com/search/docs/essentials)
-- [Google: Creating helpful, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Google Search spam policies](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Creating helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
+- [Building and submitting sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+- [Consolidating duplicate URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [Blocking indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [Redirects and Google Search](https://developers.google.com/search/docs/crawling-indexing/301-redirects)
+- [HTTP status codes and Google crawlers](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
 
 ## Related Skills
 
-- **keyword-research**: Demand validation and SERP page-type checks before scaling
-- **keyword-mapping**: Assigning distinct search tasks to canonical URLs without cannibalization
-- **content-strategy**: Hub-and-spoke topic clusters integrating programmatic sets
-- **website-structure**: Subfolder IA and navigation depth before generating URL families
-- **url-structure**: Clean, descriptive URL patterns without parameter bloat
-- **internal-links**: Hub, sibling, and contextual linking across scaled page families
-- **xml-sitemap**: Sub-sitemap segmentation for pilot and category indexation tracking
+Optional handoffs for deeper work when available.
+
+- **keyword-research** and **keyword-mapping** for demand and existing URL coverage
+- **content-strategy** for editorial planning outside programmatic sets
+- **website-structure**, **url-structure** and **internal-links** for navigation and discovery
+- **schema-markup**, **canonical-tag** and **xml-sitemap** for implementation checks
+- Use any suitable page builder, component library and analytics tools. Examples include Pagina, Bricks, Open Analytics and Search Console

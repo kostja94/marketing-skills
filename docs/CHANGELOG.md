@@ -17,6 +17,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **programmatic-seo v2.1.0** - Added per-row eligibility, field validation, proportionate copy review, release checks, pilot decisions and evidence-based URL maintenance.
+
 ## [2026-12-12] v2.9.0
 
 ### Added

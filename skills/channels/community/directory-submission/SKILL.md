@@ -30,7 +30,7 @@ Prioritize editorial quality, buyer intent, and topical fit over bulk volume; ne
 
 | Tier | Platform examples | Fit and submission gate |
 |------|-------------------|-------------------------|
-| Flagship launch & AI catalogs | Product Hunt, DevHunt, AI tool directories | New launches, OSS/dev tools (GitHub-verified), or AI utilities; prepare icon, screenshots, and task taxonomy |
+| Flagship launch & AI catalogs | Product Hunt, DevHunt, RankInPublic (`/llms.txt` & keyless Agent API), AI tool directories | New launches, OSS/dev tools (GitHub-verified), or AI utilities; prepare icon, screenshots, and task taxonomy |
 | Category review & app marketplaces | G2, Capterra, GetApp, Software Advice (`my.G2`); Shopify App Store, Chrome Web Store | B2B SaaS or ecosystem apps; requires corporate domain verification, accurate pricing/features, and strict store compliance |
 | Niche vertical catalogs & roundups | Industry directories, curated Awesome lists, comparison hubs | High-intent vertical discovery; tailor pitch to category rubric and editorial standards |
 

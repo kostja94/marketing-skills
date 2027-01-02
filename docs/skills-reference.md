@@ -89,6 +89,7 @@ Paths: Content `skills/content/`. Paid Ads `skills/paid-ads/{platforms,formats}/
 | [app-ads](../skills/paid-ads/formats/app-ads/) | App install ads: Google App Campaigns, Apple Search Ads; UA, CPI |
 | [ctv-ads](../skills/paid-ads/formats/ctv-ads/) | Connected TV / OTT streaming ads, household frequency caps, VAST 4.x/OM SDK, geo-lift |
 | [display-ads](../skills/paid-ads/formats/display-ads/) | Ad networks, banner ads, programmatic display; IAB sizes; CPM/CPC |
+| [creative-pretesting](../skills/paid-ads/formats/creative-pretesting/) | Blind pre-launch ad & landing-page creative screening; pairwise order-swapped checks; launch prioritization |
 | [directory-listing-ads](../skills/paid-ads/formats/directory-listing-ads/) | G2, my.G2 (Capterra/GetApp/Software Advice), Shopify App Store, Product Hunt paid listings |
 | [native-ads](../skills/paid-ads/formats/native-ads/) | Taboola, Teads (formerly Outbrain), bridge pages, site-ID governance, FTC/ASA compliance |
 
